@@ -9,6 +9,7 @@ import subprocess
 import time
 
 from workflow_paths import relocate_workflow, verify_workflow_relocation, self_test as relocation_self_test
+from risk_policy import PIN as CUTOVER_BASE, verify_cutover, event_plan, self_test as risk_self_test
 
 BASE = "cf273ae6026c48e264c3ef80863abf458dc61fc4"
 STRUCTURAL_BASE = "67e8877b02fc23352306f75c04a40f4085b1f716"
@@ -186,7 +187,9 @@ def inventory():
         now = (REPO_ROOT / path).read_text()
         # Prove legacy parity first, then permit only deterministic structural relocation.
         verify_transition(name, old, legacy)
-        verify_workflow_relocation(name, legacy, now)
+        stable = subprocess.check_output(["git", "show", f"{CUTOVER_BASE}:{path}"], text=True, cwd=REPO_ROOT)
+        verify_workflow_relocation(name, legacy, stable)
+        verify_cutover(name, stable, now)
         group = next((g for g, ns in GROUPS.items() if name in ns), None)
         # Deploy is not a shadow shard. Its pinned structural base already
         # contains the authorized quality gate and explicit checkout ref.
@@ -299,11 +302,19 @@ def execute(group, plan):
     assert not failed, "Quality shard failed"
 
 
-def verify(plan, directory):
+def verify(plan, directory, risk=None):
     sha = git("rev-parse", "HEAD")
     assert not os.environ.get("GITHUB_SHA") or sha == os.environ["GITHUB_SHA"], "Unexpected checked-out SHA"
     summaries = []
-    for group, tasks in plan["shards"].items():
+    groups = list(GROUPS) if risk is None else risk['shards']
+    if risk is not None:
+        candidates = list((Path(directory) / 'quality-inventory').rglob('risk-plan.json'))
+        assert len(candidates) == 1, 'Missing or ambiguous risk plan'
+        assert json.loads(candidates[0].read_text()) == risk, 'Risk plan changed between jobs'
+        found = {p.name.removeprefix('quality-') for p in Path(directory).glob('quality-*') if p.name.removeprefix('quality-') in GROUPS}
+        assert found == set(groups), 'Missing or unexpected shard evidence'
+    for group in groups:
+        tasks = plan['shards'][group]
         report = json.loads((Path(directory) / ("quality-" + group) / "quality" / (group + ".json")).read_text())
         assert report["sha"] == sha and report["group"] == group
         expected = [group + "/build", *(t["id"] for t in tasks)]
@@ -319,8 +330,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--shard", choices=GROUPS)
     parser.add_argument("--verify")
+    parser.add_argument("--risk-selected", action="store_true")
     args = parser.parse_args()
     relocation_self_test()
+    risk_self_test()
     plan = inventory()
     write_json("inventory.json", plan)
     print("QUALITY_COUNTS", json.dumps(plan["counts"], sort_keys=True))
@@ -338,7 +351,7 @@ def main():
     if args.shard:
         execute(args.shard, plan)
     if args.verify:
-        verify(plan, args.verify)
+        verify(plan, args.verify, event_plan() if args.risk_selected else None)
 
 
 if __name__ == "__main__":
