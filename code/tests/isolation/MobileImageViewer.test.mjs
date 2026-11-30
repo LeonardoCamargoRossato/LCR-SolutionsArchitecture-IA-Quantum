@@ -57,13 +57,18 @@ export async function mobileImageViewerTests(browser,base,out,installFixture){
       // CDP dispatches two real simultaneous contacts, not synthetic mouse events.
       await touch('touchStart',[[p.x-d,p.y,1],[p.x+d,p.y,2]])
       await touch('touchMove',[[p.x-2*d,p.y,1],[p.x+2*d,p.y,2]])
-      await touch('touchEnd',[[p.x+2*d,p.y,2]])
+      // CDP's native touch path releases the explicitly identified point;
+      // keep contact 2 active for the pinch-to-pan transition.
+      await waitZoom(page,()=>Number(document.querySelector('.image-lightbox-viewport').dataset.zoom)>1.7)
+      const beforePan=await read(page)
+      await touch('touchEnd',[[p.x-2*d,p.y,1]])
       await touch('touchMove',[[p.x+2*d-25,p.y-25,2]])
       await touch('touchEnd',[])
       await waitZoom(page,()=>Number(document.querySelector('.image-lightbox-viewport').dataset.zoom)>1.7)
       const pinched=await read(page)
       assert.equal(pinched.src,initial.src)
-      assert(Math.abs(pinched.x)>1||Math.abs(pinched.y)>1,'No pan during pinch-to-drag transition')
+      assert(Math.abs(pinched.zoom-beforePan.zoom)<.02,'One remaining contact changed zoom')
+      assert(Math.abs(pinched.x-beforePan.x)>1||Math.abs(pinched.y-beforePan.y)>1,'No pan during pinch-to-drag transition')
       assert.equal(requests.length,n,'Gesture requested an image')
       await page.screenshot({path:out+'/mobile-viewer-'+width+'-portrait.png'})
       // Pan cannot change slide while zoomed.
