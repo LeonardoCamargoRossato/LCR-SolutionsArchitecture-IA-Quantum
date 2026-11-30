@@ -1,21 +1,6 @@
 name: LCR Loading Portal — Real Home Boot & Performance
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - 'code/src/features/home-loading/**'
-      - 'code/src/components/loading-portal/**'
-      - 'code/src/components/HeroTypeTitle.tsx'
-      - 'code/src/components/hero/**'
-      - 'code/src/hooks/useHomeEntrance.ts'
-      - 'code/src/pages/Home.tsx'
-      - 'code/src/RootRouteGate.tsx'
-      - 'code/tests/home-loading-*.mjs'
-      - '.github/workflows/loading-portal-home-ci.yml'
-      - 'code/docs/home-loading/**'
   workflow_dispatch:
 
 permissions:

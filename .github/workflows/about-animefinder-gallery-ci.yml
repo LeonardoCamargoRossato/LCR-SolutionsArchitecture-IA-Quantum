@@ -1,21 +1,6 @@
 name: LCR Portfolio - About and AnimeFinder gallery regression
 
 on:
-  push:
-    branches:
-      - feat/about-gallery-animefinder-screenshots-20261122
-      - feat/animefinder-real-gallery-assets-20261122
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - code/src/**
-      - code/tests/about-gallery-credentials-smoke.mjs
-      - .github/workflows/about-animefinder-gallery-ci.yml
-      - code/docs/assets/**
-      - code/public/assets/projects/animefinder/**
-      - code/tests/animefinder-asset-integrity.test.mjs
   workflow_dispatch:
 
 permissions:

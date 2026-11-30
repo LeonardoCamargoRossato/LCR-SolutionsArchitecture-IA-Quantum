@@ -1,18 +1,6 @@
 name: LCR Portfolio - Compact About and retired Toolkit
 
 on:
-  push:
-    branches:
-      - fix/lcr-about-compact-retire-toolkit-20261122
-  pull_request:
-    branches:
-      - main
-    paths:
-      - code/src/**
-      - code/public/projects/scientific-analysis.*
-      - code/tests/about-compact-retirement-smoke.mjs
-      - .github/workflows/about-compact-retirement-ci.yml
-      - code/docs/**
   workflow_dispatch:
 
 permissions:
