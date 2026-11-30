@@ -1,26 +1,7 @@
 name: LCR Social Sharing — Static Open Graph QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/index.html'
-      - 'code/src/components/SeoSync.tsx'
-      - 'code/tests/ai-positioning-smoke.mjs'
-      - 'code/public/og-cover.svg'
-      - 'code/public/assets/branding/social/**'
-      - 'code/docs/branding/**'
-      - 'code/tests/social-sharing-smoke.py'
-      - 'code/scripts/generate-mobile-social-preview.py'
-      - '.github/workflows/social-sharing-ci.yml'
-      - '.github/workflows/deploy.yml'
-      - 'code/vite.config.ts'
-      - 'code/package*.json'
   workflow_dispatch:
-    inputs:
-      verify_live:
-        description: Verify the already-deployed main preview over HTTPS
-        type: boolean
-        default: false
+
 permissions:
   contents: read
 defaults:

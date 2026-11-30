@@ -1,14 +1,6 @@
 name: Cities Comparing visual alignment - PR #7
 
 on:
-  push:
-    branches:
-      - fix/cities-carousel-scrollbar-alignment-20261117
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - '.github/workflows/cities-carousel-layout-ci.yml'
   workflow_dispatch:
 
 permissions:

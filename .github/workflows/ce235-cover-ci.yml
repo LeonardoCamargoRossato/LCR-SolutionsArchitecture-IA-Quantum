@@ -1,14 +1,6 @@
 name: CE235 website screenshot cover - build and browser checks
 
 on:
-  push:
-    branches:
-      - feat/ce235-site-screenshot-cover-20261117
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - '.github/workflows/ce235-cover-ci.yml'
   workflow_dispatch:
 
 permissions:

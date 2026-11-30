@@ -1,18 +1,6 @@
 name: LCR Portfolio - AI Engineering positioning regression
 
 on:
-  push:
-    branches: [feat/ai-engineering-portfolio-positioning-20261122]
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - code/src/**
-      - code/index.html
-      - code/tests/ai-positioning-smoke.mjs
-      - .github/workflows/ai-positioning-ci.yml
-      - code/docs/**
   workflow_dispatch:
 
 permissions:

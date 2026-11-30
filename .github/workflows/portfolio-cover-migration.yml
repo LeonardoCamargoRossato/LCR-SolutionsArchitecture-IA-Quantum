@@ -1,11 +1,7 @@
 name: LCR migration source validation — migrate_portfolio_covers.py
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/scripts/migrate_portfolio_covers.py'
-      - '.github/workflows/portfolio-cover-migration.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 defaults:

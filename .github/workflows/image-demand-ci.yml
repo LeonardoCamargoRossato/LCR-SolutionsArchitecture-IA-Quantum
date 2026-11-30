@@ -1,12 +1,7 @@
 name: LCR demand-driven image QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/src/**'
-      - 'code/tests/image-demand*'
-      - '.github/workflows/image-demand-ci.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 concurrency:

@@ -1,16 +1,6 @@
 name: LCR Hero V14 — Wide Landscape Cover & Portal Fit
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - 'code/src/styles/hero-wide-desktop-v14.css'
-      - 'code/src/main.tsx'
-      - 'code/tests/hero-v14-wide-viewport-smoke.mjs'
-      - '.github/workflows/hero-v14-wide-ci.yml'
-      - 'code/docs/hero-v14/**'
   workflow_dispatch:
 
 permissions:

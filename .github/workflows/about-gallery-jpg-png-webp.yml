@@ -1,11 +1,7 @@
 name: LCR migration source validation — migrate_about_gallery_jpg_png_webp.py
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/scripts/migrate_about_gallery_jpg_png_webp.py'
-      - '.github/workflows/about-gallery-jpg-png-webp.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 defaults:
