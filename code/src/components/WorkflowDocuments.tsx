@@ -5,7 +5,7 @@ import type { Locale } from '../i18n/types'
 import { localizedWorkflowDiagram, workflowDiagrams } from '../data/workflowResources'
 import { ImageLightbox } from './ImageLightbox'
 
-type DragStart = { x: number; y: number }
+type DragStart = { id: number; x: number; y: number }
 
 export function WorkflowDocuments({ locale }: { locale: Locale }) {
   const pt = locale === 'pt-BR'
@@ -27,13 +27,15 @@ export function WorkflowDocuments({ locale }: { locale: Locale }) {
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
-    dragStart.current = { x: event.clientX, y: event.clientY }
+    if (!event.isPrimary) { dragStart.current = null; return }
+    suppressClick.current = false
+    dragStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
   }
 
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
     const start = dragStart.current
     dragStart.current = null
-    if (!start) return
+    if (!start || start.id !== event.pointerId) return
     const dx = event.clientX - start.x
     const dy = event.clientY - start.y
     if (Math.abs(dx) < 55 || Math.abs(dx) <= Math.abs(dy)) return

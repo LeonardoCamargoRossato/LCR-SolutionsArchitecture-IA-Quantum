@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ImageViewerLab } from '../features/test-component-lab/components/ImageViewerLab'
 import { ArrowLeft, Download, FileInput, FileOutput, FileArchive, FlaskConical, ImagePlus, Maximize, Minus, Plus, Save, Type, UploadCloud, ZoomIn, ZoomOut } from 'lucide-react'
 import { EditorProperties } from '../features/test-component-lab/editor/EditorProperties'
 import { LabPreview } from '../features/test-component-lab/components/LabPreview'
@@ -17,6 +18,8 @@ import '../features/test-component-lab/styles/editor-v2.css'
 
 type Dialog = 'background' | 'import' | 'preset' | null
 export function TestComponentLab() {
+  const [query]=useSearchParams()
+  const viewerMode=query.get('viewer')==='1'
   const [activeComponent,setActiveComponent] = useState<'particle-wave' | 'loading-portal'>('particle-wave')
   const [doc,setDoc] = useState<CompositionDocument>(()=>structuredClone(defaultDocument))
   const [displayedCount,setDisplayedCount] = useState(doc.settings.particleCount)
@@ -182,6 +185,7 @@ export function TestComponentLab() {
           <div><h1>LCR Test Component Lab</h1><p>Visual Composition &amp; Animation Editor · V2</p></div></div>
         <Link to="/" className="lcr-lab-back"><ArrowLeft size={16}/> Retornar ao LCR Portfolio</Link>
       </header>
+      {viewerMode?<ImageViewerLab/>:<>
       <div className="lcr-lab-component-switch" role="group" aria-label="Componente do laboratório" data-testid="lab-component-switch">
         <button type="button" aria-pressed={activeComponent==='particle-wave'}
           onClick={()=>{setActiveComponent('particle-wave');setDialog(null)}}>Particle Wave</button>
@@ -247,6 +251,7 @@ export function TestComponentLab() {
           onPreset={choosePreset} onSetting={updateSetting} onRemoveBackground={removeBackground} onEdit={enterEditing}/>
       </div>
       </> : <LoadingPortalLab />}
+      </>}
       <footer className="lcr-lab-footer"><span>Local rendering · IndexedDB · No authentication · Imported code never executes</span><span>V2 / LCR Workflow</span></footer>
     </div>
     {dialog==='background'&&<AddBackgroundDialog initial={fileCandidate} onClose={()=>{setDialog(null);setFileCandidate(null)}} onApply={applyBackground}/>}

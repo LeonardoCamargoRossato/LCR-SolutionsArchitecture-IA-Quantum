@@ -116,7 +116,7 @@ export function WorkflowManual({ markdown, locale }: { markdown: string; locale:
       <span>LCR_AGENT_ORCHESTRATION.md</span>
       <div className="workflow-manual-links">
         <a
-          href="https://github.com/LeonardoCamargoRossato/LCR-SolutionsArchitecture-IA-Quantum/blob/main/docs/LCR_AGENT_ORCHESTRATION.md"
+          href="https://github.com/LeonardoCamargoRossato/LCR-SolutionsArchitecture-IA-Quantum/blob/main/code/docs/LCR_AGENT_ORCHESTRATION.md"
           target="_blank"
           rel="noopener noreferrer"
         >

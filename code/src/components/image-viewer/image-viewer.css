@@ -13,7 +13,7 @@
 .image-lightbox-actions span { min-width:37px; }
 .image-lightbox-counter:empty { display:none; }
 .image-lightbox-body { padding-bottom:env(safe-area-inset-bottom); }
-.image-lightbox-viewport { position:relative; overscroll-behavior:contain; touch-action:none; }
+.image-lightbox-viewport { position:relative; grid-template: minmax(0,1fr) / minmax(0,1fr); overscroll-behavior:contain; touch-action:none; }
 .image-lightbox-viewport img { grid-area:1 / 1; max-width:100%; max-height:100%; object-fit:contain; transition:none; pointer-events:none; user-select:none; -webkit-user-drag:none; }
 .image-lightbox-error { position:absolute; color:white; background:#0d1724; padding:12px; }
 .image-lightbox button:focus-visible,.image-lightbox a:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }

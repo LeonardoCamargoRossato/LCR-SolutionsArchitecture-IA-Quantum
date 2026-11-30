@@ -96,6 +96,9 @@ function ViewerSlide({current,index,count,hasNavigation,go,pt,allowDownload,deta
   const [failed,setFailed]=useState(false)
   const zoom=g.view.zoom
   useLayoutEffect(()=>{
+    if(!document.activeElement?.closest('.image-lightbox'))closeRef.current?.focus({preventScroll:true})
+  },[closeRef])
+  useLayoutEffect(()=>{
     const key=(event:KeyboardEvent)=>{
       if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return
       if(event.key==='+'||event.key==='='){event.preventDefault();g.zoomBy(.25)}

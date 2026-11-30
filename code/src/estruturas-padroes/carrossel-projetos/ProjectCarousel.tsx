@@ -43,7 +43,7 @@ function centerSelectedThumbnail(
 export function ProjectCarousel({ projectTitle, images }: Props) {
   const [index, setIndex] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const pointerStart = useRef<number | null>(null)
+  const pointerStart = useRef<{id:number;x:number;y:number}|null>(null)
   const swiped = useRef(false)
   const thumbnailRailRef = useRef<HTMLDivElement>(null)
   const previousIndexRef = useRef<number | null>(null)
@@ -121,14 +121,17 @@ export function ProjectCarousel({ projectTitle, images }: Props) {
         }}
         aria-label={`Open ${projectTitle} image ${index + 1}`}
         onPointerDown={(event) => {
-          pointerStart.current = event.clientX
+          if (!event.isPrimary) { pointerStart.current = null; return }
+          pointerStart.current = {id:event.pointerId,x:event.clientX,y:event.clientY}
           swiped.current = false
         }}
         onPointerUp={(event) => {
           if (pointerStart.current === null) return
-          const distance = event.clientX - pointerStart.current
+          const start = pointerStart.current
           pointerStart.current = null
-          if (hasCarousel && Math.abs(distance) > 48) {
+          if(start.id!==event.pointerId)return
+          const distance = event.clientX - start.x
+          if (hasCarousel && Math.abs(distance) > 48 && Math.abs(distance)>Math.abs(event.clientY-start.y)*1.35) {
             swiped.current = true
             changeSlide(index + (distance < 0 ? 1 : -1))
           }

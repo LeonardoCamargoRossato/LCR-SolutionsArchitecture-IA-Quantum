@@ -16,6 +16,7 @@ export function useImageGestures(onSwipe: (direction: -1 | 1) => void) {
   const [dragging,setDragging] = useState(false)
   const contacts = useRef(new Map<number,Contact>())
   const multi = useRef(false)
+  const lastPointerType=useRef('mouse')
   const tap = useRef<{point:Point;time:number}|null>(null)
   const swipe = useRef(onSwipe)
   swipe.current=onSwipe
@@ -84,6 +85,7 @@ export function useImageGestures(onSwipe: (direction: -1 | 1) => void) {
   }
   const onPointerDown=(event:PointerEvent<HTMLDivElement>)=>{
     if(event.button!==0||!geometry.current)return
+    lastPointerType.current=event.pointerType
     const p=point(event)
     if(!contacts.current.size)multi.current=false
     contacts.current.set(event.pointerId,{point:p,start:p,time:performance.now(),type:event.pointerType})
@@ -136,5 +138,5 @@ export function useImageGestures(onSwipe: (direction: -1 | 1) => void) {
   return {viewportRef,imageRef,view,bounds,dragging,measure,zoomBy,reset,panBy,
     handlers:{onPointerDown,onPointerMove,onPointerUp:(e:PointerEvent<HTMLDivElement>)=>finish(e,false),
       onPointerCancel:(e:PointerEvent<HTMLDivElement>)=>finish(e,true),onLostPointerCapture:(e:PointerEvent<HTMLDivElement>)=>finish(e,true),
-      onDoubleClick:(e:React.MouseEvent<HTMLDivElement>)=>{if(!contacts.current.size){const r=e.currentTarget.getBoundingClientRect();toggle({x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2})}}}}
+      onDoubleClick:(e:React.MouseEvent<HTMLDivElement>)=>{if(lastPointerType.current==='mouse'&&!contacts.current.size){const r=e.currentTarget.getBoundingClientRect();toggle({x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2})}}}}
 }

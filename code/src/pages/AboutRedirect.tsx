@@ -1,2 +1,7 @@
-import { useEffect } from 'react';import { useNavigate } from 'react-router-dom'
-export function AboutRedirect(){const nav=useNavigate();useEffect(()=>{nav('/',{replace:true});window.setTimeout(()=>document.getElementById('about')?.scrollIntoView({behavior:'smooth'}),100)},[nav]);return null}
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+export function AboutRedirect(){
+  const navigate=useNavigate()
+  useEffect(()=>{navigate('/',{replace:true,state:{scrollSection:'about'}})},[navigate])
+  return null
+}
