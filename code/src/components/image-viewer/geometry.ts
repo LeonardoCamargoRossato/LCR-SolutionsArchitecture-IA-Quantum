@@ -18,7 +18,7 @@ export function constrain(view: View, geometry: Geometry): View {
   const zoom = Math.max(1,Math.min(geometry.maxZoom,view.zoom))
   const x = Math.max(0,(geometry.image.width*zoom-geometry.viewport.width)/2)
   const y = Math.max(0,(geometry.image.height*zoom-geometry.viewport.height)/2)
-  return { zoom, x: Math.max(-x,Math.min(x,view.x)), y: Math.max(-y,Math.min(y,view.y)) }
+  return { zoom, x: x === 0 ? 0 : Math.max(-x,Math.min(x,view.x)), y: y === 0 ? 0 : Math.max(-y,Math.min(y,view.y)) }
 }
 export function zoomAt(view: View, zoom: number, from: Point, to: Point, geometry: Geometry): View {
   const next = Math.max(1,Math.min(geometry.maxZoom,zoom))
