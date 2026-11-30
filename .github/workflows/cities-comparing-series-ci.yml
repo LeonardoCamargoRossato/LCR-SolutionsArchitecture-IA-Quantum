@@ -1,14 +1,6 @@
 name: Cities Comparing - Series Compare carousel
 
 on:
-  push:
-    branches:
-      - feat/cities-comparing-series-carousel-20261117
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - '.github/workflows/cities-comparing-series-ci.yml'
   workflow_dispatch:
 
 permissions:

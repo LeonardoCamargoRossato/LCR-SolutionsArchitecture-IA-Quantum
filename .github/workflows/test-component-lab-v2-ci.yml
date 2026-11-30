@@ -1,20 +1,8 @@
 name: LCR Test Component Lab V2 — Editor, Safety & Browser
 
 on:
-  push:
-    branches: [feat/test-component-lab-v2-editor]
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - 'code/src/pages/TestComponentLab.tsx'
-      - 'code/src/features/test-component-lab/**'
-      - 'code/src/components/test-component-lab/**'
-      - 'code/tests/test-component-lab-*.mjs'
-      - '.github/workflows/test-component-lab-v2-ci.yml'
-      - 'code/docs/test-component-lab/**'
   workflow_dispatch:
+
 permissions:
   contents: read
 

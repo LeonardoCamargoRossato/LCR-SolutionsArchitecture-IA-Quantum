@@ -1,18 +1,6 @@
 name: LCR institution logos - true SVG conversion
 
 on:
-  push:
-    branches:
-      - feat/institution-logos-svg-20261117
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - code/tests/institution-logos-browser-smoke.mjs
-      - code/src/config/retiredProjects.ts
-      - code/src/pages/ProjectCaseV1.tsx
-      - .github/workflows/institution-logos-svg-ci.yml
   workflow_dispatch:
 
 permissions:

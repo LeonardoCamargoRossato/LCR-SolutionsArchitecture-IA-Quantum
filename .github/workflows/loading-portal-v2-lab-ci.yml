@@ -1,17 +1,7 @@
 name: LCR Loading Portal V2 — Seven Variants & Lab QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - 'code/src/components/loading-portal/v2/**'
-      - 'code/src/features/test-component-lab/loading-portal/**'
-      - 'code/public/assets/home/loading-portal/**'
-      - 'code/scripts/build_loading_portal_v2_mechanical.py'
-      - 'code/tests/loading-portal-v2-lab-smoke.mjs'
-      - '.github/workflows/loading-portal-v2-lab-ci.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 defaults:

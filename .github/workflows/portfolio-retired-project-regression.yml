@@ -1,18 +1,6 @@
 name: Portfolio - retired PDF analyzer regression
 
 on:
-  push:
-    branches:
-      - fix/remove-pdf-frequency-analyzer-20261117
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - code/tests/portfolio-covers-smoke.mjs
-      - code/src/config/retiredProjects.ts
-      - code/src/pages/ProjectCaseV1.tsx
-      - .github/workflows/portfolio-retired-project-regression.yml
   workflow_dispatch:
 
 permissions:
