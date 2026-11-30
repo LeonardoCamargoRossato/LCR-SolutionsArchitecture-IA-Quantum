@@ -74,7 +74,11 @@ const calibration={
   // 2859 pixels, max 38, mean 2.2831 in the reduced-motion decorative
   // Hero layer. Rounded limits are local, conditional on exact source,
   // foreground screenshot, dimensions and Canvas bitmap equality.
-  'hero-static-raster':{max:40,mean:2.30,countMax:3000}
+  'hero-static-raster':{max:40,mean:2.30,countMax:3000},
+  // Main deploy 46495401454 / artifact 15413783798: same WebP, four
+  // 16px rounded portrait corners, 43 pixels each; max 13, mean 2.974807.
+  // Only same-asset desktop dark Home online/offline, never a page tolerance.
+  'profile-about-corner-raster':{max:13,mean:2.98,countMax:172}
 }
 const pairs=[
   {old:'assets/about/profile/'+profileStem+'.jpeg',next:'assets/about/profile/'+profileStem+'.webp'},
@@ -103,6 +107,28 @@ async function conversionRegions(page,route){
     return [{kind,src,alt:img.alt,width:img.naturalWidth,height:img.naturalHeight,
       rect:[Math.floor(r.left+scrollX),Math.floor(r.top+scrollY),Math.ceil(r.right+scrollX),Math.ceil(r.bottom+scrollY)]}]
     })
+    // This exception is for the exact approved local portrait, on desktop
+    // dark Home only. Record source, intrinsic geometry, clip geometry and
+    // computed paint; pairedRegions requires all evidence to match.
+    if(!route&&innerWidth===1440&&document.documentElement.dataset.theme==='dark'&&document.documentElement.lang==='en-US'){
+      const frame=document.querySelector('.home-about .profile-frame')
+      const img=frame?.querySelector('img[data-testid="official-profile-photo"]')
+      const src=img?.currentSrc
+      if(img instanceof HTMLImageElement&&img.complete&&img.naturalWidth>0&&img.naturalHeight>0&&src&&
+          new URL(src).pathname.endsWith('/assets/about/profile/'+profileStem+'.webp')){
+        const r=frame.getBoundingClientRect(),ir=img.getBoundingClientRect(),f=getComputedStyle(frame),i=getComputedStyle(img)
+        const radii=[f.borderTopLeftRadius,f.borderTopRightRadius,f.borderBottomRightRadius,f.borderBottomLeftRadius]
+        const box=r=>[r.left+scrollX,r.top+scrollY,r.width,r.height]
+        if(radii.every(v=>v==='16px')&&f.overflowX==='hidden'&&f.overflowY==='hidden'&&r.width===300&&r.height===375){
+          rows.push({kind:'profile-about-corner-raster',src,alt:img.alt,width:img.naturalWidth,height:img.naturalHeight,
+            rect:[Math.floor(r.left+scrollX),Math.floor(r.top+scrollY),Math.ceil(r.right+scrollX),Math.ceil(r.bottom+scrollY)],
+            geometry:box(r),imageGeometry:box(ir),radius:16,
+            paint:[...radii,f.border,f.borderTop,f.borderRight,f.borderBottom,f.borderLeft,f.backgroundColor,f.boxShadow,f.opacity,f.transform,f.overflowX,f.overflowY,
+              i.objectFit,i.objectPosition,i.opacity,i.transform,i.filter,i.borderRadius,i.clipPath,frame.matches(':hover'),img.matches(':hover')],
+            markup:frame.outerHTML})
+        }
+      }
+    }
     // Both rounded controls were affected; only their outlines may differ.
     if(route==='projects/animefinder'&&innerWidth===1440){
       for(const [kind,selector] of [['language-border','.language-picker-trigger'],['theme-border','.theme-toggle']]){
@@ -120,6 +146,11 @@ function pairedRegions(left,right,exactAssets=false){
   for(const a of left){
     const expected=a.kind==='metcompb'?pairs[1]:a.kind.startsWith('workflow-')?{old:diagram+'.webp',next:diagram+'.webp'}:pairs[0]
     const b=right.find(b=>b.kind===a.kind&&b.alt===a.alt&&JSON.stringify(b.rect)===JSON.stringify(a.rect))
+    if(a.kind==='profile-about-corner-raster'){
+      // Never extend the existing historical JPEG/WebP conversion policy.
+      if(exactAssets&&b&&JSON.stringify(a)===JSON.stringify(b))rows.unshift({...a,...calibration[a.kind]})
+      continue
+    }
     if(['language-border','theme-border','hero-static-raster'].includes(a.kind)){
       if(b&&JSON.stringify(a)===JSON.stringify(b))rows.push({...a,...calibration[a.kind]})
       continue
@@ -149,6 +180,13 @@ async function comparePixels(page,left,right,label,regions=[]){
     const measurements=regions.map(r=>({...r,changedPixels:0,rgbError:0,maxChannelDelta:0}))
     function contains(r,px,py){
       if(!(px>=r.rect[0]&&px<r.rect[2]&&py>=r.rect[1]&&py<r.rect[3]))return false
+      if(r.kind==='profile-about-corner-raster'){
+        const [left,top,w,h]=r.geometry,rad=r.radius
+        const dx=Math.min(px+.5-left,left+w-px-.5),dy=Math.min(py+.5-top,top+h-py-.5)
+        // Strictly the four corner squares and 2px arc fringe, not straight
+        // borders or image interior. No allowance outside the frame.
+        return dx>=0&&dy>=0&&dx<rad&&dy<rad&&Math.abs(Math.hypot(rad-dx,rad-dy)-rad)<=2
+      }
       if(!['language-border','theme-border'].includes(r.kind))return true
       const [left,top,w,h]=r.geometry,rad=Math.min(w,h)/2
       const qx=Math.abs(px+0.5-left-w/2)-(w/2-rad),qy=Math.abs(py+0.5-top-h/2)-(h/2-rad)
@@ -159,6 +197,10 @@ async function comparePixels(page,left,right,label,regions=[]){
     // Negative controls exercise the SAME pixel policy on every run.
     const test={kind:'theme-border',rect:[-1,-1,35,35],geometry:[0,0,34,34],max:2}
     if(!contains(test,17,0)||contains(test,17,17)||contains(test,60,60)||!approved(test,2,true)||approved(test,3,true)||approved(test,1,false)||approved(undefined,1,true))throw Error('Visual policy negative control failed')
+    const portrait={kind:'profile-about-corner-raster',rect:[130,5832,430,6207],geometry:[130,5832,300,375],radius:16,max:13}
+    if(!contains(portrait,142,5832)||!contains(portrait,417,6206)||contains(portrait,280,5832)||
+      contains(portrait,145,5847)||contains(portrait,129,5832)||contains(portrait,130,5832)||
+      !approved(portrait,13,true)||approved(portrait,14,true)||approved(portrait,1,false))throw Error('Portrait corner policy negative control failed')
     for(let i=0;i<x.data.length;i+=4){
       let changed=false,pixelDelta=0,rgbError=0
       for(let j=0;j<4;j++){const d=Math.abs(x.data[i+j]-y.data[i+j]);absoluteError+=d;maxChannelDelta=Math.max(maxChannelDelta,d);pixelDelta=Math.max(pixelDelta,d);changed||=d!==0;if(j<3)rgbError+=d}
@@ -197,7 +239,14 @@ for(const changed of [{maxChannelDelta:41},{meanChangedRgbDelta:2.31},{changedPi
 const synthetic={kind:'hero-static-raster',rect:[0,0,390,844],bitmap:'same',foreground:'same',geometry:[0,0,390,844]}
 assert.equal(pairedRegions([synthetic],[synthetic],true).length,1)
 for(const changed of [{bitmap:'missing'},{foreground:'changed text or control'},{rect:[1,0,390,844]}])assert.equal(pairedRegions([synthetic],[{...synthetic,...changed}],true).length,0)
-console.log('PASS visual comparison negative controls: outside area, control interior, alpha, channel, mean, count, dimensions, bitmap and foreground identity')
+const portraitControl={kind:'profile-about-corner-raster',rect:[130,5832,430,6207],geometry:[130,5832,300,375],radius:16,src:'same.webp',paint:['16px'],markup:'same',width:100,height:125}
+assert.equal(pairedRegions([portraitControl],[portraitControl],true).length,1)
+assert.equal(pairedRegions([portraitControl],[portraitControl],false).length,0)
+for(const change of [{src:'other.webp'},{paint:['17px']},{width:101},{markup:'changed'},{geometry:[131,5832,300,375]}])assert.equal(pairedRegions([portraitControl],[{...portraitControl,...change}],true).length,0)
+const portraitMetrics={...control,first:[1440,7971],second:[1440,7971],regions:[{...calibration['profile-about-corner-raster'],maxChannelDelta:13,meanChangedRgbDelta:2.974807,changedPixels:172}]}
+assert(visualMatch(portraitMetrics))
+for(const change of [{maxChannelDelta:14},{meanChangedRgbDelta:2.99},{changedPixels:173}])assert(!visualMatch({...portraitMetrics,regions:[{...portraitMetrics.regions[0],...change}]}))
+console.log('PASS visual comparison negative controls: outside area, control interior, alpha, channel, mean, count, dimensions, bitmap and foreground identity; exact portrait corner policy')
 
 // Admit only actually visible image elements; do not assign src or preload
 // clipped thumbnails. Test every visible image's natural dimensions.
