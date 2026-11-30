@@ -1,15 +1,7 @@
 name: LCR Portal V2 — performance hotfix comparison
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - 'code/src/components/loading-portal/v2/**'
-      - 'code/src/features/home-loading/**'
-      - 'code/tests/portal-performance-hotfix*'
-      - '.github/workflows/portal-performance-hotfix.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 defaults:
