@@ -8,6 +8,7 @@ import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {chromium} from './Browser.mjs'
 import {approvedMainPerformance} from './ApprovedMainPerformance.mjs'
+import {mobileImageViewerTests} from './MobileImageViewer.test.mjs'
 const prefix='/LCR-SolutionsArchitecture-IA-Quantum/'
 const fixture=JSON.parse(await readFile('tests/isolation/ApprovedMainFixture.json','utf8'))
 const inventory=JSON.parse(await readFile('docs/assets/supabase-public-assets-inventory.json','utf8'))
@@ -401,6 +402,8 @@ try{
  await mkdir(out,{recursive:true})
  for(const t of targets.slice(0,2))for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:'+t.port+prefix)).ok)break}catch{}if(i===99)throw Error('Preview unavailable '+t.name);await new Promise(r=>setTimeout(r,250))}
  browser=await chromium.launch({headless:true,args:['--no-sandbox']})
+ try{report.mobileViewer=await mobileImageViewerTests(browser,'http://127.0.0.1:5192'+prefix,out,installFixture)}
+ catch(e){report.differences.push({field:'mobile-image-viewer',error:String(e),stack:e.stack})}
  try{await approvedMainPerformance(browser,targets.slice(0,2),prefix,out,report.mainSha,report.candidateSha)}
  catch(e){report.differences.push({field:'approved-main-performance',error:String(e)})}
  for(const [viewport,locale,theme] of [[{width:1440,height:900},'en-US','dark'],[{width:390,height:844},'pt-BR','light']]){
@@ -417,7 +420,10 @@ try{
      for(const field of fields){
        // Only the explicitly approved AnimeFinder phrase is normalized.
        const value=x=>normalized(JSON.stringify(x[field]))
-       if(approvedMainText(value(a),route)!==value(b))diffs.push({field,comparison:'main-candidate',main:a[field],candidate:b[field]})
+       const historical=approvedMainText(value(a),route)
+       // Owner-authorized exact correction of the original Markdown link.
+       const expected=route==='workflow'&&field==='links'?historical.replace('/blob/main/docs/LCR_AGENT_ORCHESTRATION.md','/blob/main/code/docs/LCR_AGENT_ORCHESTRATION.md'):historical
+       if(expected!==value(b))diffs.push({field,comparison:'main-candidate',main:a[field],candidate:b[field]})
        if(value(b)!==value(c))diffs.push({field,comparison:'candidate-offline',candidate:b[field],offline:c[field]})
      }
      const visualPage=await browser.newPage()

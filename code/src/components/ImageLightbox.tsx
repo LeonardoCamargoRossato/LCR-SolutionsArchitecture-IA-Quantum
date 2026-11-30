@@ -69,6 +69,9 @@ function OpenViewer({items,index,current,onClose,onChange,allowDownload=false,de
       window.scrollTo({left:scroll.x,top:scroll.y,behavior:'instant'})
     }
   },[])
+  useLayoutEffect(()=>{
+    if(!modalRef.current?.contains(document.activeElement))closeRef.current?.focus({preventScroll:true})
+  },[index])
   const fullscreen=async()=>{
     if(expanded||document.fullscreenElement===modalRef.current){
       setExpanded(false)
@@ -96,16 +99,13 @@ function ViewerSlide({current,index,count,hasNavigation,go,pt,allowDownload,deta
   const [failed,setFailed]=useState(false)
   const zoom=g.view.zoom
   useLayoutEffect(()=>{
-    if(!document.activeElement?.closest('.image-lightbox'))closeRef.current?.focus({preventScroll:true})
-  },[closeRef])
-  useLayoutEffect(()=>{
     const key=(event:KeyboardEvent)=>{
       if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return
       if(event.key==='+'||event.key==='='){event.preventDefault();g.zoomBy(.25)}
       else if(event.key==='-'){event.preventDefault();g.zoomBy(-.25)}
       else if(event.key==='0'){event.preventDefault();g.reset()}
       else if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
-        if(zoom>1.001){event.preventDefault();g.panBy(event.key==='ArrowLeft'?50:-50,0)}
+        if(zoom>1.001&&(event.shiftKey||!hasNavigation)){event.preventDefault();g.panBy(event.key==='ArrowLeft'?50:-50,0)}
         else if(hasNavigation){event.preventDefault();go(event.key==='ArrowLeft'?-1:1)}
       }else if(zoom>1.001&&(event.key==='ArrowUp'||event.key==='ArrowDown')){event.preventDefault();g.panBy(0,event.key==='ArrowUp'?50:-50)}
     }
