@@ -127,7 +127,7 @@ export async function mobileImageViewerTests(browser,base,out,installFixture){
     await frame(page)
     const previous=await page.evaluate(()=>scrollY)
     assert(previous>100)
-    await page.evaluate(()=>{location.hash='/workflow'})
+    await page.locator('a[href="#/workflow"]').first().evaluate(el=>el.click())
     await page.locator('main.workflow-page').waitFor()
     await page.waitForFunction(()=>scrollY<3)
     assert((await page.locator('.workflow-manual-links a').first().getAttribute('href')).includes('/blob/main/code/docs/'))

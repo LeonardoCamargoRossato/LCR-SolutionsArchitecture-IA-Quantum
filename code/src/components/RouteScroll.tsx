@@ -7,7 +7,8 @@ const positions=new Map<string,{x:number;y:number}>()
  * history entry, not URL. Explicit section navigation overrides top reset.
  * The polling is bounded and stops on direct user interaction. */
 export function RouteScroll(){
-  const {key,pathname,hash,state}=useLocation()
+  const {key,pathname,search,hash,state}=useLocation()
+  const entry=key+':'+pathname+search+hash
   const navigation=useNavigationType()
   useLayoutEffect(()=>{
     const previous=window.history.scrollRestoration
@@ -17,11 +18,11 @@ export function RouteScroll(){
   useLayoutEffect(()=>{
     let frame=0,settled=false,active=true
     const start=performance.now()
-    const saved=navigation==='POP'?positions.get(key):undefined
+    const saved=navigation==='POP'?positions.get(entry):undefined
     const section=state?.scrollSection||(hash?hash.slice(1):null)
     const remember=()=>{
       if(settled){
-        positions.set(key,{x:window.scrollX,y:window.scrollY})
+        positions.set(entry,{x:window.scrollX,y:window.scrollY})
         if(positions.size>100)positions.delete(positions.keys().next().value!)
       }
     }
@@ -54,7 +55,10 @@ export function RouteScroll(){
     window.addEventListener('wheel',finish,{passive:true})
     window.addEventListener('touchstart',finish,{passive:true})
     window.addEventListener('keydown',finish)
-    frame=requestAnimationFrame(restore)
+    // New pages must reset synchronously, not on a later frame that can
+    // undo a visitor's scroll or the first demand-image intersection.
+    if(!saved&&!section){window.scrollTo({left:0,top:0,behavior:'instant'});finish()}
+    else restore()
     return()=>{
       active=false
       cancelAnimationFrame(frame)
@@ -63,6 +67,6 @@ export function RouteScroll(){
       window.removeEventListener('touchstart',finish)
       window.removeEventListener('keydown',finish)
     }
-  },[key,pathname,hash,state,navigation])
+  },[entry,pathname,hash,state,navigation])
   return null
 }
