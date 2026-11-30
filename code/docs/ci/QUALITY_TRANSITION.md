@@ -47,3 +47,5 @@ Pinned stable release: `70b8ca742c478c41323fdfd31890dae37ccc7ab7`, [healthy depl
 Every scope retains source/asset and workflow policy, isolated preflight, build, Auth/Contact contract, quick offline route smoke, metadata and dependency audit. Standard selects mapped groups and the existing multi-touch contract when applicable. Unknown/shared paths, CI/test changes and deletions require complete historical gate. The previous structural verifier validates the pinned release; the new verifier permits explicit trigger/core transformations only. Parity recomputes scope and checks SHA-bound evidence. Separate shard builds remain where contexts are not proven equivalent.
 
 Status: candidate implementation, not yet approved or merged. Benchmark savings and rollout require CI and independent review of the critical gate change. Rollback: revert all cutover commits together.
+
+Scheduled/manual runs have distinct concurrency groups from push deploys; only obsolete PR runs may be cancelled. Full release validation remains mandatory for this cutover itself.

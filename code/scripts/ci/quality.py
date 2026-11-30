@@ -322,7 +322,7 @@ def verify(plan, directory, risk=None):
         assert all(r["exit"] == 0 for r in report["results"]), "Failed assertion"
         summaries.append({"group":group,"commands":len(expected),"seconds":report["seconds"]})
         print(f"PASS {group}: {len(expected)} commands, {report['seconds']} seconds")
-    write_json("summary.json", {"sha":sha,"counts":plan["counts"],"shards":summaries,"total_shard_seconds":round(sum(r["seconds"] for r in summaries),2)})
+    write_json("summary.json", {"sha":sha,"risk":risk,"counts":plan["counts"],"shards":summaries,"total_shard_seconds":round(sum(r["seconds"] for r in summaries),2)})
     print("PASS all shadow shards at exact checkout SHA; core and dependency checks required separately")
 
 

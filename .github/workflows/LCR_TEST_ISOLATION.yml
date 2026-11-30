@@ -9,8 +9,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: isolation-${{ github.ref }}
-  cancel-in-progress: true
+  group: isolation-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 defaults:
   run:
     working-directory: code
