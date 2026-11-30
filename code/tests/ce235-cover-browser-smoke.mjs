@@ -33,6 +33,9 @@ async function verify(name,viewport){
   const errors=[]
   page.on('response',r=>{if(r.url().includes(folder)&&r.status()>=400)errors.push({code:r.status(),url:r.url()})})
   await page.goto(base+'#/',{waitUntil:'domcontentloaded'})
+  // The Home remains inert while the entry portal is open. Do not attempt
+  // viewport admission behind the portal; wait for actual user interaction readiness.
+  await page.locator('.home-boot-app:not([inert])').waitFor({state:'attached',timeout:30000})
   const card=page.locator('a.project-card-compact[href*="'+projectSlug+'"]')
   await card.waitFor({state:'attached',timeout:30000})
   await card.scrollIntoViewIfNeeded()

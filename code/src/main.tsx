@@ -3,6 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import { RootRouteGate } from './RootRouteGate'
+import { RouteScroll } from './components/RouteScroll'
 import { ThemeProvider } from './providers/ThemeProvider'
 import './styles/theme.css'
 import './styles/global.css'
@@ -34,6 +35,7 @@ if (supabaseUrl && !window.location.hash.startsWith('#/test-component-lab')) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
+      <RouteScroll />
       <ThemeProvider>
         <RootRouteGate />
       </ThemeProvider>

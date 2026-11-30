@@ -61,6 +61,9 @@ async function viewportTest(type, viewport) {
     }
   })
   await page.goto(BASE + '#/', { waitUntil: 'domcontentloaded' })
+  // The Home remains inert while the entry portal is open. Do not attempt
+  // viewport admission behind the portal; wait for actual user interaction readiness.
+  await page.locator('.home-boot-app:not([inert])').waitFor({state:'attached',timeout:30000})
   const cards = page.locator('button.about-gallery-card')
   await cards.first().waitFor({ state: 'attached', timeout: 30000 })
   const count = await cards.count()

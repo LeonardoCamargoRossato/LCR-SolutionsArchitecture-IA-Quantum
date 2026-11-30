@@ -21,6 +21,9 @@ async function ready() {
 
 async function check(page, label) {
   await page.goto(base + '#/', { waitUntil: 'domcontentloaded' })
+  // The Home remains inert while the entry portal is open. Do not attempt
+  // viewport admission behind the portal; wait for actual user interaction readiness.
+  await page.locator('.home-boot-app:not([inert])').waitFor({state:'attached',timeout:30000})
   const gallery = page.locator('.about-gallery-section')
   await gallery.waitFor({ state: 'visible', timeout: 30000 })
   const cards = gallery.locator('.about-gallery-card')

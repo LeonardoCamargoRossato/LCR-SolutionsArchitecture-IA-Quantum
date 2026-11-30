@@ -54,6 +54,9 @@ async function testViewport(label,width,height) {
         /\/(PNG|WebP)\//.test(r.url()) && r.status()>=400) bad.push(r.status())
   })
   await page.goto(BASE+'#/',{waitUntil:'domcontentloaded'})
+  // The Home remains inert while the entry portal is open. Do not attempt
+  // viewport admission behind the portal; wait for actual user interaction readiness.
+  await page.locator('.home-boot-app:not([inert])').waitFor({state:'attached',timeout:30000})
   console.log('BROWSER',label,'Home loaded; waiting for Foton Hub card')
   const homeCard=page.locator('a.project-card[href$="/projects/foton-hub"]')
   await homeCard.waitFor({state:'attached',timeout:30000})

@@ -67,8 +67,7 @@ export function Header() {
     }
 
     if (location.pathname !== '/') {
-      navigate('/')
-      scroll()
+      navigate('/', { state: { scrollSection: sectionId } })
     } else {
       scroll()
     }
