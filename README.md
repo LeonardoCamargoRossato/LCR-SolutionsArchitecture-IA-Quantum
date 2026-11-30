@@ -1,5 +1,7 @@
 # Leonardo Rossato — Software & AI Portfolio
 
+**[Open LCR Portfolio](https://leonardocamargorossato.github.io/LCR-SolutionsArchitecture-IA-Quantum/#/)**
+
 Professional portfolio focused on **Software Engineering, Applied AI, AI Agents, Data & Optimization, and Quantum Technologies**.
 
 ## Professional focus
