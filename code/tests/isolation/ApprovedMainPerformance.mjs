@@ -181,7 +181,8 @@ export async function approvedMainPerformance(browser,targets,prefix,out,mainSha
           for(const key of ['first','second']){
             const expectedCaption=slug==='cities-comparing'?'Series Compare':reference[key].caption
             assert.equal(delivery[key].caption,expectedCaption,'Unexpected slide caption')
-            assert.equal(delivery[key].alt,reference[key].alt,'Different slide identity')
+            const expectedAlt=slug==='cities-comparing'?'Series Compare project cover':reference[key].alt
+            assert.equal(delivery[key].alt,expectedAlt,'Unexpected slide identity')
             assert(/\.(webp|svg|avif)$/i.test(delivery[key].url),'Non-optimized first-view project image')
           }
           assert.equal(delivery.full.width*reference.full.height,reference.full.width*delivery.full.height,'Viewer aspect ratio changed')
