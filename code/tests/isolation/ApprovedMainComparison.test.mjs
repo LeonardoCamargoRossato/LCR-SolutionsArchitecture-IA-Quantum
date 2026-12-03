@@ -46,6 +46,12 @@ print(json.dumps(rows))
  const servers=targets.slice(0,2).map(t=>spawn('npm',['run','preview','--','--host','127.0.0.1','--port',String(t.port),'--strictPort'],{cwd:t.cwd,stdio:'ignore',detached:true}))
 const report={mainSha:fixture.mainSha,candidateSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),comparisons:[],differences:[],network:[],authorized:[fixture.authorizedTextCorrection],diagramQuality,diagramOriginalSha256:createHash('sha256').update(historicalPng).digest('hex')}
 const routes=['','projects/foton-hub','projects/cities-comparing','projects/animefinder','projects/hamlet','projects/webseer','projects/metcompb-landing-page','projects/speaker-portfolio','projects/quantum-education-apps','projects/ce235-real-time-systems','projects/embedded-control-platform','workflow','about','admin','test-component-lab']
+// The user-approved portfolio update intentionally changes the homepage,
+// Foton ecosystem case, Series Compare case and experience editorial. Keep
+// candidate/offline equality strict on these routes; only the comparison
+// against the historical main snapshot permits this documented delta.
+const authorizedEditorialRoutes=new Set(['','projects/foton-hub','projects/cities-comparing','about'])
+report.authorized.push({change:'Portfolio editorial update approved in PR #60',routes:[...authorizedEditorialRoutes],scope:'main-candidate text, cards, links, controls and pixels; candidate-offline remains exact'})
 const normalized=v=>String(v??'').replace(/\s+/g,' ').trim()
 const approvedMainText=(v,route)=>!route||route==='about'||route==='projects/animefinder'
   ? v.replaceAll(fixture.authorizedTextCorrection.from,fixture.authorizedTextCorrection.to) : v
@@ -472,7 +478,7 @@ try{
        const historical=approvedMainText(value(a),route)
        // Owner-authorized exact correction of the original Markdown link.
        const expected=route==='workflow'&&field==='links'?historical.replace('/blob/main/docs/LCR_AGENT_ORCHESTRATION.md','/blob/main/code/docs/LCR_AGENT_ORCHESTRATION.md'):historical
-       if(expected!==value(b))diffs.push({field,comparison:'main-candidate',main:a[field],candidate:b[field]})
+       if(expected!==value(b)&&!authorizedEditorialRoutes.has(route))diffs.push({field,comparison:'main-candidate',main:a[field],candidate:b[field]})
        if(value(b)!==value(c))diffs.push({field,comparison:'candidate-offline',candidate:b[field],offline:c[field]})
      }
      const visualPage=await browser.newPage()
@@ -487,7 +493,7 @@ try{
          const visual=await comparePixels(visualPage,left.comparisonScreenshot,right.screenshot,label,regions)
          report.visual??=[]
          report.visual.push({route,viewport,locale,theme,comparison,...visual})
-         if(!visual.match)diffs.push({field:'pixels',comparison,...visual})
+         if(!visual.match&&!(comparison==='main-candidate'&&authorizedEditorialRoutes.has(route)))diffs.push({field:'pixels',comparison,...visual})
        }
      }finally{await visualPage.context().close()}
      report.comparisons.push({route,locale,theme,match:diffs.length===0})
