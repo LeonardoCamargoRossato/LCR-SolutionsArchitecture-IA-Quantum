@@ -23,13 +23,19 @@
     },
     {
       "slug": "foton-hub",
-      "slides": 1,
-      "additionalGallery": 0,
+      "slides": 6,
+      "additionalGallery": 5,
       "order": [
-        "cover"
+        "cover",
+        "instituto-foton-foundation",
+        "instituto-foton-home",
+        "instituto-foton-quantum-manifesto",
+        "lcr-researchhub-databases",
+        "researchflow-foton-login"
       ],
       "publicCmsGalleryCount": 0,
-      "unverifiedAdditionalImages": "No approved public references found in main, public CMS row, portfolio-media project prefix or relevant Drive name search. Do not migrate unverified private files."
+      "unverifiedAdditionalImages": "No approved public references found in main, public CMS row, portfolio-media project prefix or relevant Drive name search. Do not migrate unverified private files.",
+      "approvedUserProvidedScreenshots": 5
     }
   ],
   "files": [
@@ -142,6 +148,31 @@
       "path": "public/projects/cities-comparing/series-compare/WebP/Research_Platform_Series_Compare_07.webp",
       "gitBlob": "e5154a9d3a98fc05a9b41201622b6de7102ea10f",
       "bytes": 122754
+    },
+    {
+      "path": "public/projects/foton-ecosystem/instituto-foton-foundation.webp",
+      "gitBlob": "d82c6b04c19025dc55fc3c4f63bed18cfff4e39c",
+      "bytes": 73132
+    },
+    {
+      "path": "public/projects/foton-ecosystem/instituto-foton-home.webp",
+      "gitBlob": "128d2d65026de1980ef8e4aa5d46422468481551",
+      "bytes": 80276
+    },
+    {
+      "path": "public/projects/foton-ecosystem/instituto-foton-quantum-manifesto.webp",
+      "gitBlob": "102fa65585132922d92c1fb0229e8c8c339b3945",
+      "bytes": 91938
+    },
+    {
+      "path": "public/projects/foton-ecosystem/lcr-researchhub-databases.webp",
+      "gitBlob": "f6ff143517a78565701c2111dd6df1dfa859e0be",
+      "bytes": 72868
+    },
+    {
+      "path": "public/projects/foton-ecosystem/researchflow-foton-login.webp",
+      "gitBlob": "740dc9e48053381afc5e1a7aa68f09de9803246c",
+      "bytes": 57838
     }
   ],
   "animeFinder": "unchanged"

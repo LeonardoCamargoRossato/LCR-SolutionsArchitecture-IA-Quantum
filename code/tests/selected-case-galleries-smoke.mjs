@@ -14,7 +14,8 @@ const cover=slug=>{
 }
 const cities=[cover('cities-comparing'),{webp:find('graphical-abstract-card.webp'),full:find('graphical-abstract-full.webp')},
   ...Array.from({length:7},(_,i)=>{const n=String(i+1).padStart(2,'0');return {webp:find('/WebP/Research_Platform_Series_Compare_'+n+'.webp'),full:find('/PNG/Research_Platform_Series_Compare_'+n+'.png')}})]
-const cases=[['cities-comparing',cities],['foton-hub',[cover('foton-hub')]]]
+const fotonAdditional=['instituto-foton-foundation.webp','instituto-foton-home.webp','instituto-foton-quantum-manifesto.webp','lcr-researchhub-databases.webp','researchflow-foton-login.webp'].map(file=>{const image=find('/projects/foton-ecosystem/'+file);return {webp:image,full:image}})
+const cases=[['cities-comparing',cities],['foton-hub',[cover('foton-hub'),...fotonAdditional]]]
 const pathOf=file=>projectRoot+file.path.slice('public/'.length)
 const sha=bytes=>createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')
 const isGallery=u=>/\/(?:assets\/)?projects\/(?:cities-comparing|foton-hub)\//.test(u)&&/\.(?:png|webp|jpe?g|svg)(?:[?#]|$)/i.test(u)
