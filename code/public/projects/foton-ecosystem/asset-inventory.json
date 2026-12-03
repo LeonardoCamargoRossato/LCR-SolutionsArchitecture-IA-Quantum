@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "project": "Foton Technology Ecosystem",
+  "assets": [
+    {
+      "asset_id": "instituto-foton-foundation",
+      "description": "Instituto Foton — foundation page",
+      "function": "Foton Technology Ecosystem case gallery and component card",
+      "source_file": "print_siteFoton2.webp",
+      "git_path": "code/public/projects/foton-ecosystem/instituto-foton-foundation.webp",
+      "format": "WebP",
+      "dimensions": "1920x1080",
+      "size_bytes": 73132,
+      "sha256": "51270395c7cc4870c43976ae80440514389a3cd6114901c922c1fa777845bec2",
+      "origin": "User-provided screenshot",
+      "approval_state": "Approved for portfolio publication",
+      "rights": "User supplied",
+      "references": [
+        "code/src/data/selectedCaseGalleries.ts",
+        "code/src/data/fotonEcosystem.ts"
+      ],
+      "access": "Public screenshot; app access status remains per component"
+    },
+    {
+      "asset_id": "instituto-foton-home",
+      "description": "Instituto Foton — homepage",
+      "function": "Foton Technology Ecosystem case gallery and component card",
+      "source_file": "print_siteFoton3.webp",
+      "git_path": "code/public/projects/foton-ecosystem/instituto-foton-home.webp",
+      "format": "WebP",
+      "dimensions": "1920x1080",
+      "size_bytes": 80276,
+      "sha256": "35331c2eeb80b76d5e8c4c3806dc53d4115019d0b55616457e4b0f258efb9466",
+      "origin": "User-provided screenshot",
+      "approval_state": "Approved for portfolio publication",
+      "rights": "User supplied",
+      "references": [
+        "code/src/data/selectedCaseGalleries.ts",
+        "code/src/data/fotonEcosystem.ts"
+      ],
+      "access": "Public screenshot; app access status remains per component"
+    },
+    {
+      "asset_id": "instituto-foton-quantum-manifesto",
+      "description": "Instituto Foton — Quantum Manifesto",
+      "function": "Foton Technology Ecosystem case gallery and component card",
+      "source_file": "print_siteFoton4.webp",
+      "git_path": "code/public/projects/foton-ecosystem/instituto-foton-quantum-manifesto.webp",
+      "format": "WebP",
+      "dimensions": "1920x1080",
+      "size_bytes": 91938,
+      "sha256": "2deab6dfae92b321ff08e53d341e1beb82c5abec353cae6161f0ab19ef29cfb0",
+      "origin": "User-provided screenshot",
+      "approval_state": "Approved for portfolio publication",
+      "rights": "User supplied",
+      "references": [
+        "code/src/data/selectedCaseGalleries.ts",
+        "code/src/data/fotonEcosystem.ts"
+      ],
+      "access": "Public screenshot; app access status remains per component"
+    },
+    {
+      "asset_id": "lcr-researchhub-databases",
+      "description": "LCR ResearchHub — database selection",
+      "function": "Foton Technology Ecosystem case gallery and component card",
+      "source_file": "print_siteFoton_ResearchHub.webp",
+      "git_path": "code/public/projects/foton-ecosystem/lcr-researchhub-databases.webp",
+      "format": "WebP",
+      "dimensions": "1280x720",
+      "size_bytes": 72868,
+      "sha256": "88d80965b2ae9b810a5035623251ca1bc18b4a8e6a6be944c654d5d5b94a1bf8",
+      "origin": "User-provided screenshot",
+      "approval_state": "Approved for portfolio publication",
+      "rights": "User supplied",
+      "references": [
+        "code/src/data/selectedCaseGalleries.ts",
+        "code/src/data/fotonEcosystem.ts"
+      ],
+      "access": "Public screenshot; app access status remains per component"
+    },
+    {
+      "asset_id": "researchflow-foton-login",
+      "description": "ResearchFlow Foton — sign-in",
+      "function": "Foton Technology Ecosystem case gallery and component card",
+      "source_file": "print_siteFoton_ResearchFlow.webp",
+      "git_path": "code/public/projects/foton-ecosystem/researchflow-foton-login.webp",
+      "format": "WebP",
+      "dimensions": "1920x1080",
+      "size_bytes": 57838,
+      "sha256": "53942f553820792bd045043f222cc0533250e7ce8457ca8a446846385d274bdc",
+      "origin": "User-provided screenshot",
+      "approval_state": "Approved for portfolio publication",
+      "rights": "User supplied",
+      "references": [
+        "code/src/data/selectedCaseGalleries.ts",
+        "code/src/data/fotonEcosystem.ts"
+      ],
+      "access": "Public screenshot; app access status remains per component"
+    }
+  ]
+}

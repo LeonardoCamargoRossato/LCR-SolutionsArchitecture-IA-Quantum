@@ -1,9 +1,7 @@
-import { Building2, Database, Globe2, Workflow, ExternalLink, LockKeyhole, Github } from 'lucide-react'
+import { ExternalLink, LockKeyhole, Github, Globe } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { fotonEcosystemContent } from '../../data/fotonEcosystem'
 import { useI18n } from '../../i18n/I18nProvider'
-
-const iconById = { hub: Building2, website: Globe2, researchhub: Database, researchflow: Workflow } as const
 
 export function FotonEcosystemSection() {
   const { locale } = useI18n()
@@ -18,17 +16,19 @@ export function FotonEcosystemSection() {
       </div>
       <div className="case-ecosystem-grid">
         {copy.components.map((component) => {
-          const Icon = iconById[component.id as keyof typeof iconById]
           return (
             <article className="case-ecosystem-card" key={component.id}>
-              <div className={`case-ecosystem-identity case-ecosystem-identity-${component.id}`} role="img" aria-label={`${component.name} — ${copy.identityLabel}`}>
-                <Icon size={30} aria-hidden="true" />
-                <span>{copy.identityLabel}</span>
+              <div className={`case-ecosystem-identity case-ecosystem-identity-${component.id}`} aria-label={`${component.name} — ${copy.identityLabel}`}>
+                <div className={`case-ecosystem-visuals${component.imagePaths.length > 1 ? ' is-multiple' : ''}`}>
+                  {component.imagePaths.map((src, index) => (
+                    <img key={src} src={src} alt={`${component.name} — ${copy.identityLabel} ${index + 1}`} loading="lazy" decoding="async" />
+                  ))}
+                </div>
               </div>
               <div className="case-ecosystem-card-body">
                 <div className="case-ecosystem-meta">
                   <span>{component.type}</span>
-                  {component.private && <span className="case-ecosystem-private"><LockKeyhole size={13} />{locale === 'pt-BR' ? 'Plataforma privada' : 'Private platform'}</span>}
+                  {component.private && <span className="case-ecosystem-private"><LockKeyhole size={13} />{locale === 'pt-BR' ? 'Plataforma privada' : 'Private platform'}</span>}{component.publicWebsite && <span className="case-ecosystem-public"><Globe size={13} />{locale === 'pt-BR' ? 'Site público' : 'Public website'}</span>}
                 </div>
                 <h3>{component.name}</h3>
                 <p>{component.problem}</p>

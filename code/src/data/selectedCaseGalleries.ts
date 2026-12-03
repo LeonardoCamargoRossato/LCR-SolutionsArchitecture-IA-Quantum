@@ -37,7 +37,37 @@ const abstract: ProjectGalleryItem = {
 export const citiesComparingCaseGallery: readonly ProjectGalleryItem[] = [
   abstract, ...citiesComparingSeriesGallery,
 ]
-export const fotonHubCaseGallery: readonly ProjectGalleryItem[] = []
+const fotonAssetBase = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'projects/foton-ecosystem/'
+const fotonScreenshotItems = [
+  { id: 'instituto-foton-foundation', file: 'instituto-foton-foundation.webp', caption: 'Instituto Foton — foundation page', captionPt: 'Instituto Foton — página da fundação', altText: 'Instituto Foton foundation page', altTextPt: 'Página da fundação do Instituto Foton' },
+  { id: 'instituto-foton-home', file: 'instituto-foton-home.webp', caption: 'Instituto Foton — homepage', captionPt: 'Instituto Foton — página inicial', altText: 'Instituto Foton public homepage', altTextPt: 'Página inicial pública do Instituto Foton' },
+  { id: 'instituto-foton-quantum-manifesto', file: 'instituto-foton-quantum-manifesto.webp', caption: 'Instituto Foton — Quantum Manifesto', captionPt: 'Instituto Foton — Manifesto Quântico', altText: 'Instituto Foton Quantum Manifesto page', altTextPt: 'Página do Manifesto Quântico do Instituto Foton' },
+  { id: 'lcr-researchhub-databases', file: 'lcr-researchhub-databases.webp', caption: 'LCR ResearchHub — database selection', captionPt: 'LCR ResearchHub — seleção de bases', altText: 'LCR ResearchHub database selection screen', altTextPt: 'Tela de seleção de bases do LCR ResearchHub' },
+  { id: 'researchflow-foton-login', file: 'researchflow-foton-login.webp', caption: 'ResearchFlow Foton — sign-in', captionPt: 'ResearchFlow Foton — entrada', altText: 'ResearchFlow Foton sign-in screen', altTextPt: 'Tela de entrada do ResearchFlow Foton' },
+] as const
+
+export const fotonHubCaseGallery: readonly ProjectGalleryItem[] = fotonScreenshotItems.map((item, index) => {
+  const imageUrl = fotonAssetBase + item.file
+  return {
+    id: item.id,
+    image: { id: item.id, url: imageUrl, path: imageUrl, name: item.caption, mimeType: 'image/webp', category: 'Projects', altText: item.altText, imageType: 'real-screenshot' },
+    caption: item.caption,
+    captionPt: item.captionPt,
+    altText: item.altText,
+    altTextPt: item.altTextPt,
+    previewUrl: imageUrl,
+    thumbnailUrl: imageUrl,
+    cardUrl: imageUrl,
+    fullUrl: imageUrl,
+    downloadName: item.file,
+    imageClassification: 'real-screenshot',
+    order: index + 1,
+    sortOrder: index + 1,
+    visible: true,
+    placement: 'main',
+    source: 'main',
+  }
+})
 
 /** Cover is a separate slide in ProjectCarousel; never duplicate it in gallery.
  * The catalogue wins over every CMS/cache response for image presentation,

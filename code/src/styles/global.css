@@ -1878,6 +1878,26 @@ select:focus-visible,
   background: linear-gradient(135deg, #102238, #1a3450);
 }
 
+.case-ecosystem-visuals {
+  width: 100%;
+  min-height: 150px;
+  display: flex;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.case-ecosystem-visuals img {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.case-ecosystem-visuals.is-multiple { gap: 3px; }
+.case-ecosystem-visuals.is-multiple img { width: calc((100% - 6px) / 3); }
+
 .case-ecosystem-identity-website {
   color: #b6e7ce;
   background: linear-gradient(135deg, #10291f, #1b4437);
@@ -1918,12 +1938,15 @@ select:focus-visible,
   text-transform: uppercase;
 }
 
-.case-ecosystem-private {
+.case-ecosystem-private,
+.case-ecosystem-public {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   color: #e7c98e;
 }
+
+.case-ecosystem-public { display: inline-flex; align-items: center; gap: 5px; color: #9ddbb9; }
 
 .case-ecosystem-card h3 {
   margin: 10px 0 8px;
@@ -2057,6 +2080,7 @@ select:focus-visible,
   .case-ecosystem-grid { grid-template-columns: minmax(0, 1fr); }
   .case-ecosystem-card-body { padding: 18px; }
   .case-ecosystem-identity { min-height: 126px; }
+  .case-ecosystem-visuals, .case-ecosystem-visuals img { min-height: 126px; height: 156px; }
 }
 
 @media (max-width: 420px) {
