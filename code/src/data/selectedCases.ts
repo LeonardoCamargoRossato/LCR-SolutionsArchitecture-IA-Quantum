@@ -3,6 +3,7 @@ import { getSelectedWork } from './selectedWork'
 import { enrichPublishedProject } from './projectEditorial'
 import { animeFinderProject } from './animeFinderProject'
 import { withAnimeFinderScreenshots } from './animeFinderGallery'
+import { applySelectedCaseEditorial } from './fotonEcosystem'
 import type { Project } from '../domain/models/Project'
 
 const base=import.meta.env.BASE_URL.replace(/\/?$/, '/')
@@ -13,7 +14,7 @@ const local=(path?:string)=>path?base+path:undefined
 const cases: readonly Project[]=getSelectedWork().map(card=>{
   const raw=selectedCaseSnapshot.find(p=>p.id===card.id)
   if(!raw)throw new Error('Missing selected case snapshot '+card.id)
-  const enriched=enrichPublishedProject({...raw,coverImage:card.coverImage,imageType:card.imageType})
+  const enriched=applySelectedCaseEditorial(enrichPublishedProject({...raw,coverImage:card.coverImage,imageType:card.imageType}))
   const project={...enriched,institutionLogoUrl:local(enriched.institutionLogoUrl),reportPdfUrl:local(enriched.reportPdfUrl)}
   if(project.slug!=='animefinder')return project
   return withAnimeFinderScreenshots({...project,description:animeFinderProject.description,

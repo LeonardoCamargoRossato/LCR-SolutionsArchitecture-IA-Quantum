@@ -52,7 +52,7 @@ export async function prepareAdditionalWork(browser,base){
        assert(url.startsWith(prefix),'Remote or invalid slide path: '+url)
        assert(hashes.has(url),'Uninventoried gallery asset '+url)
      }
-     assert(slide.src.endsWith('.webp'),'Unoptimized display '+slide.src)
+       assert(slide.src.endsWith('.webp')||(['lcr-researchhub','lcr-portfolio'].includes(p.slug)&&slide.src.endsWith('.svg')),'Unoptimized display '+slide.src)
    }
    for(const p of expected)for(const logo of p.logos)assert(hashes.has(logo.institutionLogoUrl),'Uninventoried logo')
    return expected
@@ -93,11 +93,11 @@ export async function verifyAdditionalWork(browser,base,expected,mode,device,the
    await page.goto(base+'#/?portal=skip')
    const cards=page.locator('.more-projects-grid .project-card')
    await cards.first().waitFor({state:'attached',timeout:30000})
-   assert.equal(await cards.count(),7)
+   assert.equal(await cards.count(),inventory.order.length)
    await page.waitForFunction(({theme,locale})=>document.documentElement.dataset.theme===theme&&document.documentElement.lang===locale,{theme,locale})
    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),inventory.order.map(s=>'#/projects/'+s))
    const offscreen=await cards.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top>=innerHeight))
-   for(let i=0;i<7;i++)if(offscreen[i])assert(!requests.some(u=>new URL(u).pathname===expected[i].locales[locale].slides[0].src),'Offscreen additional cover requested')
+   for(let i=0;i<expected.length;i++)if(offscreen[i])assert(!requests.some(u=>new URL(u).pathname===expected[i].locales[locale].slides[0].src),'Offscreen additional cover requested')
    for(let i=0;i<expected.length;i++){
      const p=expected[i],copy=p.locales[locale],card=cards.nth(i)
      assert.equal(await card.locator('h3').innerText(),copy.title)

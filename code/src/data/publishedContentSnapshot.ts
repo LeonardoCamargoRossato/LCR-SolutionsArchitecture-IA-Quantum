@@ -93,7 +93,7 @@ const published = {
         "period": "2025 — 2026",
         "description": "Led multidisciplinary R&D&I at the interface of scientific research, technology development and industrial application; acted as Project Manager across multidisciplinary teams, guiding system architecture, PoC/MVP development, optimization and data-driven operational decision-making. Applied a structured AI-assisted development workflow separating requirements and architecture planning from implementation, testing and iterative refinement with AI coding assistants.",
         "organization": "Institute of Quantum Sciences and Technologies — Foton Institute",
-        "organizationUrl": "https://institutofoton.com.br/"
+        "organizationUrl": "https://institutofoton.org/"
       },
       {
         "id": "quantum-leagues",
@@ -312,7 +312,7 @@ const published = {
             "period": "2025 — 2026",
             "description": "Liderei P&D&I multidisciplinar na interface entre pesquisa científica, desenvolvimento tecnológico e aplicação industrial; atuei como Project Manager em equipes multidisciplinares, orientando arquitetura de sistemas, desenvolvimento de PoCs/MVPs, otimização e tomada de decisão operacional orientada por dados.",
             "organization": "Instituto de Ciências e Tecnologias Quânticas — Instituto Foton",
-            "organizationUrl": "https://institutofoton.com.br/"
+            "organizationUrl": "https://institutofoton.org/"
           },
           {
             "id": "quantum-leagues",

@@ -4,6 +4,6 @@ export const externalLinks = {
   github: 'https://github.com/LeonardoCamargoRossato/',
   instagram: 'https://www.instagram.com/leonardo.camargo.rossato/',
   speaker: 'https://leonardocamargorossato.github.io/LCR-Speaking-Portfolio/',
-  foton: 'https://institutofoton.com.br/',
+  foton: 'https://institutofoton.org/',
   email: 'mailto:leo.c.rossato@gmail.com',
 }
