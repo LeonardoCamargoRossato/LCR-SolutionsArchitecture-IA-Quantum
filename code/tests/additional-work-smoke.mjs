@@ -157,7 +157,8 @@ export async function verifyAdditionalWork(browser,base,expected,mode,device,the
        }
        const [download]=await Promise.all([page.waitForEvent('download',{timeout:25000}),modal.getByRole('button',{name:locale==='pt-BR'?'Baixar imagem':'Download',exact:true}).click()])
        const bytes=await readFile(await download.path());assert.equal(blob(bytes),hashes.get(slide.fullSrc),'Original bytes changed')
-       assert(download.suggestedFilename().endsWith(slide.fullSrc.endsWith('.png')?'.png':'.webp'))
+     const expectedExtension=slide.fullSrc.endsWith('.png')?'.png':slide.fullSrc.endsWith('.svg')?'.svg':'.webp'
+     assert(download.suggestedFilename().endsWith(expectedExtension))
        if(j===0||j===slides.length-1)await page.screenshot({path:dir+'/'+name+'-'+p.slug+'-'+(j+1)+'-zoom.png'})
        await page.keyboard.press('Escape');await modal.waitFor({state:'hidden'})
        items.push({position:j+1,display,full,download:download.suggestedFilename(),gitBlob:blob(bytes)})
