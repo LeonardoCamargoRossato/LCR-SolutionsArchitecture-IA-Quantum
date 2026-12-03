@@ -178,7 +178,7 @@ export async function verifySelectedWork(browser,fixtureBase){
       await svc.delete('unmanaged-fixture')
       return {blocked,writes}
     },fixtureBase)
-    assert.deepEqual(guard,{blocked:30,writes:1})
+    assert.deepEqual(guard,{blocked:36,writes:1})
     await page.screenshot({path:dir+'/admin.png'})
     report.admin={...guard,selectedReadOnly:3,additionalReadOnly:7,otherEditable:true}
     await ctx.close()
