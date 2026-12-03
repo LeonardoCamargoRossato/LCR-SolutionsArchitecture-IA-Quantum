@@ -16,7 +16,6 @@ export function FotonEcosystemSection() {
       </div>
       <div className="case-ecosystem-grid">
         {copy.components.map((component) => {
-          const Icon = iconById[component.id as keyof typeof iconById]
           return (
             <article className="case-ecosystem-card" key={component.id}>
               <div className={`case-ecosystem-identity case-ecosystem-identity-${component.id}`} aria-label={`${component.name} — ${copy.identityLabel}`}>

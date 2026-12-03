@@ -58,7 +58,7 @@ export const fotonEcosystemContent: Record<Locale, { label: string; intro: strin
         problem: 'A governed workspace for researchers, laboratories, reports and access requests.',
         features: ['Researcher and laboratory roles', 'Scoped access and activity reports', 'Audio recording and transcript management', 'Google OAuth and institutional membership'],
         technologies: ['React', 'TypeScript', 'Supabase Auth', 'PostgreSQL', 'Row Level Security'], private: true, imagePaths: ecosystemImages.researchFlow,
-
+        
       },
     ],
   },
