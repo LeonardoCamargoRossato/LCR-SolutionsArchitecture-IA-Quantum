@@ -11,73 +11,87 @@ export type FotonComponent = {
   repositoryUrl?: string
   internalCase?: string
   private?: boolean
+  publicWebsite?: boolean
+  imagePaths: string[]
+}
+
+const assetBase = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const ecosystemImages = {
+  hub: [assetBase + 'assets/projects/foton-hub/WebP/1789395184532-2e274ccc-e2ad-4c41-b7b8-a795f181f84b-FotonHub_CapaCard.webp'],
+  institute: [
+    assetBase + 'projects/foton-ecosystem/instituto-foton-foundation.webp',
+    assetBase + 'projects/foton-ecosystem/instituto-foton-home.webp',
+    assetBase + 'projects/foton-ecosystem/instituto-foton-quantum-manifesto.webp',
+  ],
+  researchHub: [assetBase + 'projects/foton-ecosystem/lcr-researchhub-databases.webp'],
+  researchFlow: [assetBase + 'projects/foton-ecosystem/researchflow-foton-login.webp'],
 }
 
 export const fotonEcosystemContent: Record<Locale, { label: string; intro: string; identityLabel: string; components: FotonComponent[] }> = {
   'en-US': {
     label: 'THE TECHNOLOGY ECOSYSTEM',
     intro: 'Four complementary products address institutional operations, public communication, research acquisition and research governance. Each remains an independent application; the diagram does not imply automatic integrations between them.',
-    identityLabel: 'Visual identity · not a product screenshot',
+    identityLabel: 'Project image',
     components: [
       {
         id: 'hub', name: 'Foton Hub', type: 'Enterprise Platform',
         problem: 'A private institutional workspace for governance, documents, resources, data and internal processes.',
         features: ['Institutional governance', 'Document and resource organization', 'Microsoft 365 integration', 'Workflow automation'],
-        technologies: ['SPFx', 'React', 'TypeScript', 'Microsoft 365', 'SharePoint', 'APIs'], private: true,
+        technologies: ['SPFx', 'React', 'TypeScript', 'Microsoft 365', 'SharePoint', 'APIs'], private: true, imagePaths: ecosystemImages.hub,
       },
       {
         id: 'website', name: 'Instituto Foton', type: 'Institutional Website',
         problem: 'A public portal for scientific and institutional communication.',
         features: ['Responsive frontend', 'Content architecture', 'Asset management', 'Performance and maintenance'],
-        technologies: ['React', 'Vite', 'Frontend development'],
+        technologies: ['React', 'Vite', 'Frontend development'], publicWebsite: true, imagePaths: ecosystemImages.institute,
         publicUrl: 'https://institutofoton.org/', repositoryUrl: 'https://github.com/LeonardoCamargoRossato/InstitutoFoton.org',
       },
       {
         id: 'researchhub', name: 'LCR ResearchHub', type: 'Scientific Data Acquisition',
         problem: 'A local application for preparing research and collecting records through supported official database APIs.',
         features: ['Scopus and Web of Science connectors', 'Credential validation', 'Quota errors surfaced to the user', 'Per-source CSV/XLSX export and acquisition reports'],
-        technologies: ['Python', 'FastAPI', 'Official APIs', 'CSV / XLSX'],
-        publicUrl: 'https://leonardocamargorossato.github.io/LCR-ResearchHub/', internalCase: 'lcr-researchhub',
+        technologies: ['Python', 'FastAPI', 'Official APIs', 'CSV / XLSX'], private: true, imagePaths: ecosystemImages.researchHub,
+        internalCase: 'lcr-researchhub',
       },
       {
         id: 'researchflow', name: 'ResearchFlow Foton', type: 'Research Activity Management',
         problem: 'A governed workspace for researchers, laboratories, reports and access requests.',
         features: ['Researcher and laboratory roles', 'Scoped access and activity reports', 'Audio recording and transcript management', 'Google OAuth and institutional membership'],
-        technologies: ['React', 'TypeScript', 'Supabase Auth', 'PostgreSQL', 'Row Level Security'],
-        publicUrl: 'https://leonardocamargorossato.github.io/ResearchFlow-Foton/',
+        technologies: ['React', 'TypeScript', 'Supabase Auth', 'PostgreSQL', 'Row Level Security'], private: true, imagePaths: ecosystemImages.researchFlow,
+        
       },
     ],
   },
   'pt-BR': {
     label: 'O ECOSSISTEMA TECNOLÓGICO',
     intro: 'Quatro produtos complementares atendem às operações institucionais, comunicação pública, aquisição para pesquisa e governança de atividades científicas. Cada um permanece uma aplicação independente; a apresentação não implica integrações automáticas entre eles.',
-    identityLabel: 'Identidade visual · não é captura do produto',
+    identityLabel: 'Imagem do projeto',
     components: [
       {
         id: 'hub', name: 'Foton Hub', type: 'Plataforma Corporativa',
         problem: 'Ambiente institucional privado para governança, documentos, recursos, dados e processos internos.',
         features: ['Governança institucional', 'Organização de documentos e recursos', 'Integração com Microsoft 365', 'Automação de fluxos'],
-        technologies: ['SPFx', 'React', 'TypeScript', 'Microsoft 365', 'SharePoint', 'APIs'], private: true,
+        technologies: ['SPFx', 'React', 'TypeScript', 'Microsoft 365', 'SharePoint', 'APIs'], private: true, imagePaths: ecosystemImages.hub,
       },
       {
         id: 'website', name: 'Instituto Foton', type: 'Site Institucional',
         problem: 'Portal público de comunicação científica e institucional.',
         features: ['Frontend responsivo', 'Arquitetura de conteúdo', 'Gestão de assets', 'Performance e manutenção'],
-        technologies: ['React', 'Vite', 'Desenvolvimento frontend'],
+        technologies: ['React', 'Vite', 'Desenvolvimento frontend'], publicWebsite: true, imagePaths: ecosystemImages.institute,
         publicUrl: 'https://institutofoton.org/', repositoryUrl: 'https://github.com/LeonardoCamargoRossato/InstitutoFoton.org',
       },
       {
         id: 'researchhub', name: 'LCR ResearchHub', type: 'Aquisição de Dados Científicos',
         problem: 'Aplicação local para preparar pesquisas e coletar registros por meio de APIs oficiais de bases atualmente suportadas.',
         features: ['Conectores Scopus e Web of Science', 'Validação de credenciais', 'Erros de cota informados ao usuário', 'Exportação CSV/XLSX por base e relatórios de aquisição'],
-        technologies: ['Python', 'FastAPI', 'APIs oficiais', 'CSV / XLSX'],
+        technologies: ['Python', 'FastAPI', 'APIs oficiais', 'CSV / XLSX'], private: true, imagePaths: ecosystemImages.researchHub,
         publicUrl: 'https://leonardocamargorossato.github.io/LCR-ResearchHub/', internalCase: 'lcr-researchhub',
       },
       {
         id: 'researchflow', name: 'ResearchFlow Foton', type: 'Gestão de Atividades de Pesquisa',
         problem: 'Ambiente com governança para pesquisadores, laboratórios, relatórios e solicitações de acesso.',
         features: ['Papéis de pesquisadores e laboratórios', 'Acesso escopado e relatórios de atividades', 'Gravação de áudio e gestão de transcrições', 'Google OAuth e vínculo institucional'],
-        technologies: ['React', 'TypeScript', 'Supabase Auth', 'PostgreSQL', 'Row Level Security'],
+        technologies: ['React', 'TypeScript', 'Supabase Auth', 'PostgreSQL', 'Row Level Security'], private: true, imagePaths: ecosystemImages.researchFlow,
         publicUrl: 'https://leonardocamargorossato.github.io/ResearchFlow-Foton/',
       },
     ],
