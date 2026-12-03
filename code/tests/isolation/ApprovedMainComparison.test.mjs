@@ -320,7 +320,7 @@ async function collect(browser,t,route,viewport,locale,theme){
  page.on('requestfailed',r=>{if(r.resourceType()==='image')errors.push({url:r.url(),error:r.failure()?.errorText})})
  await ctx.addInitScript(({locale,theme,staticHero})=>{
    localStorage.setItem('portfolio-locale',locale);localStorage.setItem('portfolio-theme',theme)
-   // Use synchronous Canvas rasterization only for the reduced-motion mobile
+   // Use synchronous Canvas rasterization for every reduced-motion screenshot.
    // screenshot harness; performance and normal animation tests are unchanged.
    if(staticHero){const get=HTMLCanvasElement.prototype.getContext
      HTMLCanvasElement.prototype.getContext=function(type,options){
@@ -328,7 +328,7 @@ async function collect(browser,t,route,viewport,locale,theme){
        return get.call(this,type,options)
      }
    }
- },{locale,theme,staticHero:!route&&viewport.width===390})
+ },{locale,theme,staticHero:!route})
  await installFixture(page,t.offline)
  const url='http://127.0.0.1:'+t.port+prefix+'#/'+route+(route?'':'?portal=skip')
  try{
