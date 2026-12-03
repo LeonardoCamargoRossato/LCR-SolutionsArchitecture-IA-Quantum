@@ -153,7 +153,7 @@ export async function verifySelectedWork(browser,fixtureBase){
     await page.goto(fixtureBase+'tests/selected-work-admin-harness.html')
     const cards=page.locator('.project-admin-card')
     await cards.first().waitFor()
-    assert.equal(await cards.count(),11)
+    assert.equal(await cards.count(),13)
     for(let i=0;i<3;i++){
       const card=cards.filter({has:page.getByRole('heading',{name:names[i],exact:true})})
       assert.equal(await card.locator('input,select,button').count(),0)
