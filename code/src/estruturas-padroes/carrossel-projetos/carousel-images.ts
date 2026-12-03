@@ -18,15 +18,20 @@ export type ProjectCarouselImage = {
  * Card/WebP first; original/PNG on zoom where the catalogue provides them.
  */
 export function buildProjectCarouselImages(project: Project): ProjectCarouselImage[] {
+  const downloadExtension = (path: string | undefined, fallback = 'png') => {
+    const extension = path?.split(/[?#]/)[0].split('.').pop()?.toLowerCase()
+    return extension && /^[a-z0-9]+$/.test(extension) ? extension : fallback
+  }
   const cover = project.coverImage?.cardUrl || project.coverImage?.url || './projects/foton-hub.svg'
+  const fullCover = project.coverImage?.fullUrl || project.coverImage?.url || cover
   const coverImage: ProjectCarouselImage = {
     src: cover,
-    fullSrc: project.coverImage?.fullUrl || project.coverImage?.url || cover,
+    fullSrc: fullCover,
     previewSrc: project.coverImage?.previewUrl,
     thumbnailSrc: project.coverImage?.thumbnailUrl || cover,
     alt: project.coverImage?.altText || `${project.title} project cover`,
     caption: project.title,
-    downloadName: `${project.slug}-cover.png`,
+    downloadName: `${project.slug}-cover.${downloadExtension(fullCover)}`,
   }
 
   const gallery = (project.gallery ?? [])
@@ -39,7 +44,7 @@ export function buildProjectCarouselImages(project: Project): ProjectCarouselIma
       thumbnailSrc: item.thumbnailUrl || item.cardUrl || item.image!.url,
       alt: item.altText || item.image!.altText || item.caption || `${project.title} project image`,
       caption: item.caption,
-      downloadName: item.downloadName ?? `${project.slug}-${item.id}${(item.fullUrl ?? '').toLowerCase().endsWith('.png') ? '.png' : ''}`,
+      downloadName: item.downloadName ?? `${project.slug}-${item.id}.${downloadExtension(item.fullUrl || item.image!.url)}`,
     }))
 
   const normalizePath = (path: string) => path.replace(/^\.\//, '/')
