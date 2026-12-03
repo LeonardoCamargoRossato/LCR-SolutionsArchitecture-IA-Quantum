@@ -12,8 +12,8 @@ import { prepareAdditionalWork, verifyAdditionalWork } from './additional-work-s
 
 const prefix='/LCR-SolutionsArchitecture-IA-Quantum/'
 const dir='test-results/selected-work'
-const slugs=['foton-hub','cities-comparing','animefinder']
-const names=['Foton Hub','Cities Comparing','AnimeFinder']
+const slugs=['foton-hub','animefinder','cities-comparing']
+const names=['Foton Technology Ecosystem','AnimeFinder','Series Compare']
 const ports={dev:5186,preview:5187}
 const offlineEnv={...process.env,LCR_PROFILE_NO_BACKEND:'1'}
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
@@ -153,7 +153,7 @@ export async function verifySelectedWork(browser,fixtureBase){
     await page.goto(fixtureBase+'tests/selected-work-admin-harness.html')
     const cards=page.locator('.project-admin-card')
     await cards.first().waitFor()
-    assert.equal(await cards.count(),11)
+    assert.equal(await cards.count(),13)
     for(let i=0;i<3;i++){
       const card=cards.filter({has:page.getByRole('heading',{name:names[i],exact:true})})
       assert.equal(await card.locator('input,select,button').count(),0)
@@ -178,7 +178,7 @@ export async function verifySelectedWork(browser,fixtureBase){
       await svc.delete('unmanaged-fixture')
       return {blocked,writes}
     },fixtureBase)
-    assert.deepEqual(guard,{blocked:30,writes:1})
+    assert.deepEqual(guard,{blocked:36,writes:1})
     await page.screenshot({path:dir+'/admin.png'})
     report.admin={...guard,selectedReadOnly:3,additionalReadOnly:7,otherEditable:true}
     await ctx.close()

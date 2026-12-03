@@ -3,6 +3,7 @@ import { Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink } from 'luc
 import { resourcesForExperience } from '../data/experienceResources'
 import type { Experience } from '../domain/models/About'
 import { useI18n } from '../i18n/I18nProvider'
+import { fotonCtoEditorial, proNextEditorial } from '../data/proNextEditorial'
 
 export function ExperienceSection({ experiences }: { experiences?: Experience[] }) {
   const { t, locale } = useI18n()
@@ -12,9 +13,16 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const swipeStartX = useRef<number | null>(null)
 
-  const items = Array.isArray(experiences)
-    ? [...experiences].sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-    : []
+  const experienceRows = Array.isArray(experiences) ? [...experiences] : []
+  if (!experienceRows.some((experience) => experience.id === 'foton-cto')) {
+    experienceRows.push({ id: 'foton-cto', ...fotonCtoEditorial[locale], organizationUrl: 'https://institutofoton.org/' })
+  }
+  const items = experienceRows.map((experience) => {
+    if (experience.id === 'pronext') return { ...experience, ...proNextEditorial[locale] }
+    if (experience.id === 'foton-cto') return { ...experience, ...fotonCtoEditorial[locale], organizationUrl: 'https://institutofoton.org/' }
+    if (experience.id === 'foton') return { ...experience, order: 4 }
+    return experience.order > 2 ? { ...experience, order: experience.order + 1 } : experience
+  }).sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
 
   const selected = items.find((item) => item.id === selectedId) ?? items[0]
   const selectedIndex = Math.max(0, items.findIndex((item) => item.id === selected.id))
@@ -33,6 +41,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
   if (!selected) return null
 
   const resources = resourcesForExperience(selected, locale)
+  const featuredSkills = selected.id === 'pronext' ? proNextEditorial[locale].skills : []
 
   const tabId = (id: string) => `${prefix}-experience-${id}`
   const panelId = `${prefix}-experience-panel`
@@ -130,7 +139,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
             >
               {items.map((item, index) => (
                 <button
-                  className="experience-tab"
+                  className={`experience-tab${item.id === 'pronext' ? ' experience-tab-featured' : ''}`}
                   key={item.id}
                   id={tabId(item.id)}
                   type="button"
@@ -149,8 +158,9 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
           </div>
 
           <article
-            className={`experience-panel ${selectedTone}`}
+            className={`experience-panel ${selectedTone}${selected.id === 'pronext' ? ' experience-panel-featured' : ''}`}
             id={panelId}
+            data-experience-id={selected.id}
             role="tabpanel"
             aria-labelledby={tabId(selected.id)}
             tabIndex={0}
@@ -185,6 +195,13 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
             )}
 
             <p className="experience-panel-description">{selected.description}</p>
+
+            {featuredSkills.length > 0 && (
+              <div className="experience-featured-skills" aria-label={locale === 'pt-BR' ? 'Competências da experiência na ProNext, em ordem de prioridade' : 'ProNext experience skills, ordered by priority'}>
+                <strong>{locale === 'pt-BR' ? 'Foco principal' : 'Core focus'}</strong>
+                <div>{featuredSkills.map((skill, index) => <span className={index === 0 ? 'is-primary' : undefined} key={skill}>{skill}</span>)}</div>
+              </div>
+            )}
 
             {resources.length > 0 && (
               <div

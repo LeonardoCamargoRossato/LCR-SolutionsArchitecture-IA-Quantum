@@ -16,6 +16,7 @@ import { CaseResults } from '../components/case/CaseResults'
 import { CaseSection } from '../components/case/CaseSection'
 import { CaseSystemFlow } from '../components/case/CaseSystemFlow'
 import { CaseTags } from '../components/case/CaseTags'
+import { FotonEcosystemSection } from '../components/case/FotonEcosystemSection'
 import type { Project } from '../domain/models/Project'
 import type { ProjectInstitution } from '../domain/models/ProjectInstitution'
 import { localizedProject, localizedProjectStatus } from '../i18n/content'
@@ -149,12 +150,15 @@ export function ProjectCaseV1() {
   const isCe235 = project.slug === 'ce235-real-time-systems'
   const isCitiesComparing = project.slug === 'cities-comparing'
   const isWebSeer = project.slug === 'webseer'
+  const isFotonEcosystem = project.slug === 'foton-hub'
   const primaryLabel = isCe235
     ? locale === 'pt-BR' ? 'Abrir portal acadêmico' : 'Open academic portal'
     : isCitiesComparing
     ? locale === 'pt-BR' ? 'Conheça mais a Plataforma' : 'Learn more about the Platform'
     : isWebSeer
     ? locale === 'pt-BR' ? 'Acessar WebSeer' : 'Visit WebSeer'
+    : project.slug === 'lcr-researchhub'
+    ? locale === 'pt-BR' ? 'Acessar LCR ResearchHub' : 'Open LCR ResearchHub'
     : sourceGroup === 'more' && project.links.liveUrl
     ? t('openApplication')
     : project.slug === 'hamlet'
@@ -213,6 +217,7 @@ export function ProjectCaseV1() {
       institutions={institutions}
     />
     <CaseFacts facts={facts}/>
+    {isFotonEcosystem && <div className="site-container"><FotonEcosystemSection /></div>}
     <div className="case-story-content">
       {hasCaseSection(narrative.overview)&&<CaseSection id="overview" label={labels.overview} section={narrative.overview}/>}
       {hasCaseSection(narrative.challenge)&&<CaseSection id="challenge" label={labels.challenge} section={narrative.challenge}/>} 

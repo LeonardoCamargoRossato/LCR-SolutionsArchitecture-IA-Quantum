@@ -6,10 +6,12 @@ import { enrichPublishedProject } from './projectEditorial'
 import { ce235Project } from './ce235Project'
 import { metCompBProject } from './metCompBProject'
 import { RETIRED_PROJECT_SLUGS } from '../config/retiredProjects'
+import { researchHubProject } from './researchHubProject'
+import { lcrPortfolioProject } from './lcrPortfolioProject'
 
 /** Fixed public composition, matching main's priority and final-project rules.
  * Remote records are provenance, not a source of runtime visibility. */
-export const additionalWorkOrder = ["hamlet","webseer","metcompb-landing-page","speaker-portfolio","quantum-education-apps","ce235-real-time-systems","embedded-control-platform"] as const
+export const additionalWorkOrder = ["hamlet","webseer","lcr-researchhub","lcr-portfolio","metcompb-landing-page","speaker-portfolio","quantum-education-apps","ce235-real-time-systems","embedded-control-platform"] as const
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 function local(value?: string) {
   if (!value) return undefined
@@ -28,12 +30,12 @@ function localGallery(item: ProjectGalleryItem): ProjectGalleryItem {
     cardUrl:local(item.cardUrl),thumbnailUrl:local(item.thumbnailUrl),previewUrl:local(item.previewUrl),fullUrl,
     downloadName:item.downloadName ?? (fullUrl?.endsWith('.webp')?item.id+'.webp':undefined) }
 }
-const sources = [...additionalWorkSnapshot.map(enrichPublishedProject), ce235Project, metCompBProject]
+const sources = [...additionalWorkSnapshot.map(enrichPublishedProject), researchHubProject, lcrPortfolioProject, ce235Project, metCompBProject]
 /** Only approved rows; no hidden/retired defaults can enter this catalogue. */
-export const additionalWorkCatalog: readonly Project[] = additionalWorkOrder.map(slug=>{
+export const additionalWorkCatalog: readonly Project[] = additionalWorkOrder.map((slug,index)=>{
   const p=sources.find(item=>item.slug===slug)
   if (!p || RETIRED_PROJECT_SLUGS.has(slug) || p.visible===false) throw new Error('Missing approved project: '+slug)
-  return {...p,visible:true,placement:'more',coverImage:p.coverImage?localMedia(p.coverImage):undefined,
+  return {...p,order:index+1,sortOrder:index+1,visible:true,placement:'more',coverImage:p.coverImage?localMedia(p.coverImage):undefined,
     gallery:p.gallery.filter(item=>item.visible!==false).map(localGallery),
     institutionLogoUrl:local(p.institutionLogoUrl),reportPdfUrl:local(p.reportPdfUrl)}
 })

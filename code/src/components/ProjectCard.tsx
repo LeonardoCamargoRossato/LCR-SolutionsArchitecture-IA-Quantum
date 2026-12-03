@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nProvider'
 import { SafeImage } from './SafeImage'
 import { animeFinderAssetPaths, animeFinderScreenshots } from '../data/animeFinderGallery'
 import { useAnimeFinderAssetsReady } from '../hooks/useAnimeFinderAssetsReady'
+import { Database, PanelsTopLeft } from 'lucide-react'
 
 type ProjectCardVariant = 'primary' | 'compact'
 
@@ -53,9 +54,15 @@ export function ProjectCard({ project, variant = 'primary', reveal, revealDelay 
           <div
             className="project-image-placeholder"
             role="img"
-            aria-label={locale === 'pt-BR' ? `Imagem ilustrativa de ${current.title}` : `${current.title} image placeholder`}
+            aria-label={locale === 'pt-BR' ? `Identidade gráfica de ${current.title}, não é captura do produto` : `${current.title} visual identity, not a product screenshot`}
           >
-            {current.slug === 'quantum-education-apps' ? (
+            {current.slug === 'lcr-researchhub' || current.slug === 'lcr-portfolio' ? (
+              <div className={`project-identity-mark project-identity-${current.slug}`}>
+                {current.slug === 'lcr-researchhub' ? <Database size={36} aria-hidden="true" /> : <PanelsTopLeft size={36} aria-hidden="true" />}
+                <strong>{current.title}</strong>
+                <span>{locale === 'pt-BR' ? 'Identidade gráfica · não é captura do produto' : 'Visual identity · not a product screenshot'}</span>
+              </div>
+            ) : current.slug === 'quantum-education-apps' ? (
               <div className="project-image-placeholder-content">
                 <span className="project-image-placeholder-icon" aria-hidden="true">⚛</span>
                 <strong>{current.title ?? 'Quantum Computing Educational Apps'}</strong>

@@ -5,6 +5,8 @@
   "order": [
     "hamlet",
     "webseer",
+    "lcr-researchhub",
+    "lcr-portfolio",
     "metcompb-landing-page",
     "speaker-portfolio",
     "quantum-education-apps",
@@ -14,6 +16,8 @@
   "slides": [
     1,
     10,
+    1,
+    1,
     1,
     1,
     1,
@@ -491,6 +495,16 @@
       "path": "public/projects/webseer-gallery/capa9.png",
       "gitBlob": "a1836e3deddc2e106d43a55585721469d6abf6ff",
       "bytes": 395566
+    },
+    {
+      "path": "public/assets/projects/lcr-researchhub/lcr-researchhub-identity.svg",
+      "gitBlob": "a23d591847f650d105d176b3b6a63720f84ba2c5",
+      "bytes": 1783
+    },
+    {
+      "path": "public/assets/projects/lcr-portfolio/lcr-portfolio-identity.svg",
+      "gitBlob": "d5b52722a8816977caba4f42c6b3d208f238f365",
+      "bytes": 1768
     }
   ],
   "notes": [

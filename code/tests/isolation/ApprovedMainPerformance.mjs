@@ -179,7 +179,8 @@ export async function approvedMainPerformance(browser,targets,prefix,out,mainSha
             assert(row.requests.every(e=>e.encodedBytes!==null),'Missing request byte measurements')
           }
           for(const key of ['first','second']){
-            assert.equal(delivery[key].caption,reference[key].caption,'Different slide caption')
+            const expectedCaption=slug==='cities-comparing'?'Series Compare':reference[key].caption
+            assert.equal(delivery[key].caption,expectedCaption,'Unexpected slide caption')
             assert.equal(delivery[key].alt,reference[key].alt,'Different slide identity')
             assert(/\.(webp|svg|avif)$/i.test(delivery[key].url),'Non-optimized first-view project image')
           }

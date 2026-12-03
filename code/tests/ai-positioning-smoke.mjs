@@ -7,8 +7,8 @@ const base = 'http://127.0.0.1:5173/LCR-SolutionsArchitecture-IA-Quantum/'
 const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '5173', '--strictPort'], {
   env: process.env, stdio: 'ignore', detached: true,
 })
-const MAIN = ['Foton Hub', 'Cities Comparing', 'AnimeFinder']
-const MORE = ['Hamlet', 'WebSeer', 'MetCompB']
+const MAIN = ['Foton Technology Ecosystem', 'AnimeFinder', 'Series Compare']
+const MORE = ['Hamlet', 'WebSeer', 'LCR ResearchHub', 'LCR Portfolio', 'MetCompB']
 const H1 = 'AI Engineering & Software Development'
 const SUBTITLE = 'Building Intelligent Solutions.'
 const report = { tests: [], failures: [] }
@@ -27,7 +27,7 @@ async function checkHomepage(page, label) {
   await page.locator('.hero-type-title[data-typing-complete="true"]').waitFor({ timeout: 20000 })
   await page.waitForFunction(() => {
     const names = [...document.querySelectorAll('.selected-grid .project-card-primary h3')].map((x) => x.textContent?.trim())
-    return names.length === 3 && names[0] === 'Foton Hub' && names[1] === 'Cities Comparing' && names[2] === 'AnimeFinder'
+    return names.length === 3 && names[0] === 'Foton Technology Ecosystem' && names[1] === 'AnimeFinder' && names[2] === 'Series Compare'
   }, null, { timeout: 30000 })
 
   const info = await page.evaluate(() => {
@@ -62,6 +62,7 @@ async function checkHomepage(page, label) {
   assert.equal(info.moreCards[0]?.includes(MORE[0]), true)
   assert.equal(info.moreCards[1]?.includes(MORE[1]), true)
   assert.equal(info.moreCards[2]?.includes(MORE[2]), true)
+  assert.equal(info.moreCards[3]?.includes(MORE[3]), true)
   assert.equal(new Set([...info.mainCards, ...info.moreCards]).size, info.mainCards.length + info.moreCards.length)
   assert.deepEqual(info.specializations, info.locale === 'pt-BR' ? ['LLMs e Agentes de IA','RAG e Recuperação Híbrida','Dados e Otimização','Computação Quântica'] : ['LLMs & AI Agents', 'RAG & Hybrid Retrieval', 'Data & Optimization', 'Quantum Computing'])
   assert(info.homeSeo.includes(expectedH1), 'SEO reverted after loading remote content: '+info.homeSeo)
@@ -101,7 +102,7 @@ async function testViewport(name, viewport, reducedMotion) {
   await checkHomepage(page, name+'-reload')
 
   // Case routes must continue to work using the shared existing components.
-  for (const slug of ['animefinder', 'hamlet', 'foton-hub', 'cities-comparing', 'webseer']) {
+  for (const slug of ['animefinder', 'hamlet', 'foton-hub', 'cities-comparing', 'webseer', 'lcr-researchhub', 'lcr-portfolio']) {
     await page.goto(base + '#/projects/' + slug, { waitUntil: 'domcontentloaded' })
     await page.locator('.case-story-hero h1').waitFor({ timeout: 16000 })
     assert(!(await page.locator('.not-found').count()), 'Case is missing: '+slug)

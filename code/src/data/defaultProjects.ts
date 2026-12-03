@@ -61,7 +61,7 @@ export const defaultProjects: Project[] = [
       ],
       technologies: ['React', 'TypeScript', 'SPFx', 'SharePoint Framework', 'SharePoint CLI', 'Microsoft 365', 'SharePoint', 'APIs', 'Automated Workflows', 'GPT Integrations'],
     },
-    links: { institutionUrl: 'https://institutofoton.com.br/' },
+    links: { institutionUrl: 'https://institutofoton.org/' },
     gallery: [],
     order: 1,
     sortOrder: 1,

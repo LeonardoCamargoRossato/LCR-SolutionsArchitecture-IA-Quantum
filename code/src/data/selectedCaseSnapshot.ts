@@ -93,7 +93,7 @@ export const selectedCaseSnapshot: readonly Project[] = [
       ]
     },
     "links": {
-      "institutionUrl": "https://institutofoton.com.br/"
+      "institutionUrl": "https://institutofoton.org/"
     },
     "gallery": [],
     "order": 1,

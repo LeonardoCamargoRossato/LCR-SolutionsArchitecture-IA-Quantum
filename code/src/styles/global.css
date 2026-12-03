@@ -1832,6 +1832,233 @@ select:focus-visible,
   }
 }
 
+/* Focused case study presentation for the Instituto Foton ecosystem. */
+.case-ecosystem-section {
+  margin: 62px auto;
+}
+
+.case-ecosystem-heading {
+  max-width: 780px;
+  margin-bottom: 24px;
+}
+
+.case-ecosystem-heading h2 {
+  margin: 10px 0;
+  color: var(--text);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.case-ecosystem-heading p {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.case-ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.case-ecosystem-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.case-ecosystem-identity {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  color: #c0eff4;
+  background: linear-gradient(135deg, #102238, #1a3450);
+}
+
+.case-ecosystem-identity-website {
+  color: #b6e7ce;
+  background: linear-gradient(135deg, #10291f, #1b4437);
+}
+
+.case-ecosystem-identity-researchhub {
+  color: #b7e9e2;
+  background: linear-gradient(135deg, #0d2630, #1d3e54);
+}
+
+.case-ecosystem-identity-researchflow {
+  color: #ded1ff;
+  background: linear-gradient(135deg, #211d3a, #3b3159);
+}
+
+.case-ecosystem-identity span {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-align: center;
+}
+
+.case-ecosystem-card-body {
+  padding: 22px;
+}
+
+.case-ecosystem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.case-ecosystem-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e7c98e;
+}
+
+.case-ecosystem-card h3 {
+  margin: 10px 0 8px;
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.case-ecosystem-card p,
+.case-ecosystem-card li {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.case-ecosystem-card ul {
+  padding-left: 20px;
+  margin: 8px 0 20px;
+}
+
+.case-ecosystem-list-label {
+  display: block;
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.case-ecosystem-card .tech-list {
+  margin-top: 9px;
+}
+
+.case-ecosystem-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin-top: 20px;
+}
+
+.case-ecosystem-links a,
+.case-ecosystem-links > span {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.case-ecosystem-links > span {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.experience-panel-featured {
+  border-color: color-mix(in srgb, var(--primary) 48%, var(--border)) !important;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 9%, var(--surface)), var(--surface)) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+
+.experience-tab-featured {
+  border-inline-start: 3px solid var(--primary);
+}
+
+.experience-featured-skills {
+  margin-top: 22px;
+}
+
+.experience-featured-skills > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.experience-featured-skills > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.experience-featured-skills span {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface) 86%, var(--primary) 14%);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.experience-featured-skills span.is-primary {
+  border-color: color-mix(in srgb, var(--primary) 70%, white 8%);
+  color: var(--text);
+  background: color-mix(in srgb, var(--primary) 26%, var(--surface));
+  font-weight: 800;
+}
+
+.project-identity-mark {
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 24px;
+  color: #a7eee5;
+  background: linear-gradient(140deg, #0c2029, #16364e);
+  text-align: center;
+}
+
+.project-identity-lcr-portfolio {
+  color: #d2c8ff;
+  background: linear-gradient(140deg, #17162b, #30284b);
+}
+
+.project-identity-mark strong {
+  color: #f3f7ff;
+  font-size: clamp(17px, 2vw, 24px);
+}
+
+.project-identity-mark span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .case-ecosystem-section { margin: 42px auto; }
+  .case-ecosystem-grid { grid-template-columns: minmax(0, 1fr); }
+  .case-ecosystem-card-body { padding: 18px; }
+  .case-ecosystem-identity { min-height: 126px; }
+}
+
 @media (max-width: 420px) {
   .brand-name {
     display: none;
