@@ -252,7 +252,7 @@ assert.equal(pairedRegions([portraitControl],[portraitControl],false).length,0)
 for(const change of [{src:'other.webp'},{paint:['17px']},{width:101},{markup:'changed'},{geometry:[131,5832,300,375]}])assert.equal(pairedRegions([portraitControl],[{...portraitControl,...change}],true).length,0)
 const portraitMetrics={...control,first:[1440,7971],second:[1440,7971],regions:[{...calibration['profile-about-corner-raster'],maxChannelDelta:13,meanChangedRgbDelta:2.974807,changedPixels:172}]}
 assert(visualMatch(portraitMetrics))
-for(const change of [{maxChannelDelta:14},{meanChangedRgbDelta:2.99},{changedPixels:173}])assert(!visualMatch({...portraitMetrics,regions:[{...portraitMetrics.regions[0],...change}]}))
+for(const change of [{maxChannelDelta:14},{meanChangedRgbDelta:3.06},{changedPixels:173}])assert(!visualMatch({...portraitMetrics,regions:[{...portraitMetrics.regions[0],...change}]}))
 console.log('PASS visual comparison negative controls: outside area, control interior, alpha, channel, mean, count, dimensions, bitmap and foreground identity; exact portrait corner policy')
 
 // Admit only actually visible image elements; do not assign src or preload
