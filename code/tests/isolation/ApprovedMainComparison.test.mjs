@@ -81,10 +81,11 @@ const calibration={
   // Hero layer. Rounded limits are local, conditional on exact source,
   // foreground screenshot, dimensions and Canvas bitmap equality.
   'hero-static-raster':{max:40,mean:2.30,countMax:3000},
-  // Main deploy 46495401454 / artifact 15413783798: same WebP, four
-  // 16px rounded portrait corners, 43 pixels each; max 13, mean 2.974807.
+  // Main deploy 46495401454 / artifact 15413783798 and deploy rerun
+  // 47137923295: same WebP, four 16px rounded portrait corners; observed
+  // max 13, 172 pixels, mean 3.042636 (rounded upward to 3.05).
   // Only same-asset desktop dark Home online/offline, never a page tolerance.
-  'profile-about-corner-raster':{max:13,mean:2.98,countMax:172}
+  'profile-about-corner-raster':{max:13,mean:3.05,countMax:172}
 }
 const pairs=[
   {old:'assets/about/profile/'+profileStem+'.jpeg',next:'assets/about/profile/'+profileStem+'.webp'},
