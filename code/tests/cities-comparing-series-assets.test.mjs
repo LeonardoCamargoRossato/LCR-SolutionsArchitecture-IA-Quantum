@@ -51,8 +51,8 @@ for(const item of selected.files){
 console.log('PASS: 22 existing selected-case asset blobs, unchanged; 9 Cities slides and 1 verified Foton cover.')
 
 const additional=JSON.parse(await readFile('docs/assets/additional-work-inventory.json','utf8'))
-assert.equal(additional.files.length,93)
-assert.deepEqual(additional.slides,[1,10,1,1,1,8,1])
+assert.equal(additional.files.length,95)
+assert.deepEqual(additional.slides,[1,10,1,1,1,1,1,8,1])
 for(const item of additional.files){
   const bytes=await readFile(item.path)
   assert.equal(bytes.length,item.bytes,item.path)
