@@ -34,8 +34,8 @@
         "researchflow-foton-login"
       ],
       "publicCmsGalleryCount": 0,
-      "unverifiedAdditionalImages": "No approved public references found in main, public CMS row, portfolio-media project prefix or relevant Drive name search. Do not migrate unverified private files.",
-      "approvedUserProvidedScreenshots": 5
+      "approvedUserProvidedScreenshots": 5,
+      "accessStatus": "Private platform; screenshots approved by the user for the public portfolio gallery"
     }
   ],
   "files": [
