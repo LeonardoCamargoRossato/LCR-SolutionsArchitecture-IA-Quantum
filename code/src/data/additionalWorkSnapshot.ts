@@ -592,17 +592,19 @@ export const additionalWorkSnapshot: readonly Project[] = [
   {
     "id": "quantum-education-apps",
     "slug": "quantum-education-apps",
-    "title": "Quantum Computing Educational Apps",
-    "subtitle": "Interactive quantum computing education developed in academic environments",
-    "category": "Educational Software / Quantum Computing",
+    "title": "Quantum Education & Games",
+    "subtitle": "Educational Software, Computational Thinking & Quantum-Inspired Games",
+    "category": "Educational Software / Computational Thinking / Quantum Games",
     "status": "Academic Project",
-    "description": "Collection of interactive quantum computing educational applications developed in academic contexts connected to UFRGS, LACQ Feynman and university teaching/outreach activities.",
+    "description": "An ecosystem of educational applications and quantum-inspired games designed to make computational thinking, quantum computing and emerging technologies more accessible through interactive experiences, symbolic representations, storytelling and progressive learning. It combines software engineering, game development and scientific knowledge with an original block-based educational approach later refined after recognizing its convergence with Singapore’s Concrete–Pictorial–Abstract (CPA) method. The work explores learning for primary and secondary education, computational logic, quantum circuits, post-quantum cryptography and quantum-themed entertainment.",
     "technologies": [
+      "React",
+      "TypeScript",
+      "Canvas",
+      "JavaScript",
       "Python",
       "Streamlit",
-      "Jupyter Notebook",
-      "Computação Quântica",
-      "Software Educacional"
+      "Jupyter Notebook"
     ],
     "coverImage": {
       "id": "remote-quantum-education-apps-image",
@@ -618,59 +620,44 @@ export const additionalWorkSnapshot: readonly Project[] = [
     },
     "imageType": "real-screenshot",
     "sections": {
-      "role": [
-        "Solution architecture",
-        "Software development",
-        "Scientific modeling",
-        "Educational experience design",
-        "Quantum technology communication"
+      "overview": [
+        "An ecosystem of educational applications and quantum-inspired games designed to make computational thinking, quantum computing and emerging technologies more accessible through interactive experiences, symbolic representations, storytelling and progressive learning. It combines software engineering, game development and scientific knowledge with an original block-based educational approach later refined after recognizing its convergence with Singapore’s Concrete–Pictorial–Abstract (CPA) method. The work explores learning for primary and secondary education, computational logic, quantum circuits, post-quantum cryptography and quantum-themed entertainment."
       ],
       "context": [
-        "This initiative brings together interactive educational applications developed and presented in academic contexts connected to UFRGS, LACQ Feynman and other university environments.",
-        "The objective is to transform theoretical quantum concepts into software experiences that users can explore step by step."
-      ],
-      "results": [
-        "Interactive visualization of quantum computing concepts.",
-        "Step-by-step learning flow instead of a purely theoretical presentation.",
-        "Reusable software demonstrations for classes, presentations and academic outreach.",
-        "A foundation for expanding the collection into additional quantum education applications."
-      ],
-      "approach": [
-        "The experience guides the user through state preparation, quantum circuit execution, measurement, classical communication, corrections and final verification.",
-        "The interface was designed to reduce the abstraction barrier while preserving the conceptual sequence of the protocol."
-      ],
-      "features": [
-        "Interactive quantum teleportation demonstration",
-        "Alice-to-Bob educational workflow",
-        "Quantum state selection",
-        "Circuit execution and measurement",
-        "Classical communication step",
-        "Final-state verification"
+        "The ecosystem includes a public arcade demonstration and separate educational initiatives at different stages. Private projects remain private; no source code, full course outline or proprietary game designs are published."
       ],
       "solution": [
-        "A collection of lightweight interactive applications was designed to combine conceptual explanations, visual feedback and executable demonstrations of quantum computing phenomena.",
-        "The first application presents the quantum teleportation protocol through the interaction between Alice and Bob."
+        "The public Quantum Balls Brick Breaker is a 2D entertainment game. Its particle and tunnelling mechanics are abstractions inspired by physics, not a scientific simulation.",
+        "Quantum Teleportation remains an earlier educational experience built with Python, Streamlit and Jupyter Notebook."
       ],
-      "challenge": [
-        "Quantum computing concepts are often introduced through highly abstract mathematical descriptions, which can make the first contact with the field difficult for students and non-specialist audiences."
+      "approach": [
+        "The block-based learning proposal was initially conceived by the author and later refined after recognizing convergence with the Concrete–Pictorial–Abstract (CPA) approach. CPA and Jerome Bruner’s theories are not attributed to the author.",
+        "Learning progression: manipulate, visualize, understand, formalize and program — from Q-Blocks through circuits and linear algebra/Dirac notation to Qiskit."
       ],
-      "experience": [
-        "Users interact directly with parameters and follow the evolution of the quantum protocol instead of only reading a static explanation."
+      "features": [
+        "Public demo: Quantum Balls Brick Breaker",
+        "Private repository: Circuit Quantum Memory",
+        "Private development: Circuit Logic (planned in the documentation reviewed)",
+        "Private development: Quantum Tower Defense"
       ],
-      "architecture": [
-        "The solution combines Python-based computational logic with Streamlit interfaces and notebook-oriented experimentation.",
-        "The applications are structured as independent educational modules that can be expanded to cover additional quantum algorithms, protocols and communication concepts."
+      "results": [
+        "Working public arcade demonstration with responsive controls and audio.",
+        "A preserved Quantum Teleportation experience that predates the broader game and education ecosystem."
       ],
       "technologies": [
+        "React",
+        "TypeScript",
+        "Canvas",
+        "JavaScript",
         "Python",
         "Streamlit",
-        "Jupyter Notebook",
-        "Quantum Computing",
-        "Educational Software"
+        "Jupyter Notebook"
       ]
     },
     "links": {
-      "liveUrl": "https://teleport-quantum-communication.streamlit.app"
+      "liveUrl": "https://leonardocamargorossato.github.io/QuantumBalls-BrickBreaker/",
+      "githubUrl": "https://github.com/LeonardoCamargoRossato/QuantumBalls-BrickBreaker",
+      "researchUrl": "https://teleport-quantum-communication.streamlit.app"
     },
     "gallery": [],
     "order": 5,
@@ -685,68 +672,53 @@ export const additionalWorkSnapshot: readonly Project[] = [
     "isAcademic": false,
     "translations": {
       "pt-BR": {
-        "title": "Apps Educacionais para Computação Quântica",
-        "subtitle": "Educação interativa em computação quântica desenvolvida em ambientes acadêmicos",
-        "category": "Software Educacional / Computação Quântica",
+        "title": "Educação Quântica & Jogos",
+        "subtitle": "Software Educacional, Pensamento Computacional e Jogos Inspirados em Física Quântica",
+        "category": "Software Educacional / Pensamento Computacional / Jogos Quânticos",
         "status": "Projeto Acadêmico",
-        "description": "Coleção de aplicações educacionais interativas de computação quântica desenvolvidas em contextos acadêmicos ligados à UFRGS, à LACQ Feynman e a atividades universitárias de ensino e extensão.",
+        "description": "Ecossistema de aplicações educacionais e jogos inspirados em física quântica, concebido para tornar o pensamento computacional, a computação quântica e as tecnologias emergentes mais acessíveis por meio de experiências interativas, representações simbólicas, narrativas e aprendizagem progressiva. Combina engenharia de software, desenvolvimento de jogos e conhecimento científico com uma abordagem educacional autoral baseada em blocos, posteriormente refinada após a identificação de convergências com a metodologia Concreto–Pictórico–Abstrato (CPA) de Singapura. O trabalho explora experiências para o ensino fundamental e médio, lógica computacional, circuitos quânticos, criptografia pós-quântica e entretenimento com temática quântica.",
         "technologies": [
+          "React",
+          "TypeScript",
+          "Canvas",
+          "JavaScript",
           "Python",
           "Streamlit",
-          "Jupyter Notebook",
-          "Computação Quântica",
-          "Software Educacional"
+          "Jupyter Notebook"
         ],
         "sections": {
-          "role": [
-            "Arquitetura da solução",
-            "Desenvolvimento de software",
-            "Modelagem científica",
-            "Design da experiência educacional",
-            "Comunicação de tecnologias quânticas"
+          "overview": [
+            "Ecossistema de aplicações educacionais e jogos inspirados em física quântica, concebido para tornar o pensamento computacional, a computação quântica e as tecnologias emergentes mais acessíveis por meio de experiências interativas, representações simbólicas, narrativas e aprendizagem progressiva. Combina engenharia de software, desenvolvimento de jogos e conhecimento científico com uma abordagem educacional autoral baseada em blocos, posteriormente refinada após a identificação de convergências com a metodologia Concreto–Pictórico–Abstrato (CPA) de Singapura. O trabalho explora experiências para o ensino fundamental e médio, lógica computacional, circuitos quânticos, criptografia pós-quântica e entretenimento com temática quântica."
           ],
           "context": [
-            "Esta iniciativa reúne aplicações educacionais interativas desenvolvidas e apresentadas em contextos acadêmicos ligados à UFRGS, ao LACQ Feynman e a outros ambientes universitários.",
-            "O objetivo é transformar conceitos teóricos de computação quântica em experiências de software que possam ser exploradas passo a passo."
-          ],
-          "results": [
-            "Visualização interativa de conceitos de computação quântica.",
-            "Aprendizado passo a passo em vez de uma apresentação exclusivamente teórica.",
-            "Demonstrações reutilizáveis em aulas, palestras e atividades acadêmicas.",
-            "Base para expansão da coleção com novas aplicações de educação quântica."
-          ],
-          "approach": [
-            "A experiência conduz o usuário pela preparação do estado, execução do circuito quântico, medição, comunicação clássica, aplicação das correções e verificação final.",
-            "A interface foi projetada para reduzir a barreira de abstração sem perder a sequência conceitual do protocolo."
-          ],
-          "features": [
-            "Demonstração interativa de teleporte quântico",
-            "Fluxo educacional Alice → Bob",
-            "Seleção do estado quântico",
-            "Execução e medição do circuito",
-            "Etapa de comunicação clássica",
-            "Verificação do estado final"
+            "O ecossistema reúne uma demonstração arcade pública e iniciativas educacionais em diferentes estágios. Os projetos privados continuam privados; código-fonte, ementa completa e designs proprietários não são publicados."
           ],
           "solution": [
-            "Foi desenvolvida uma coleção de aplicações interativas leves que combinam explicações conceituais, feedback visual e demonstrações executáveis de fenômenos da computação quântica.",
-            "A primeira aplicação apresenta o protocolo de teleporte quântico por meio da interação entre Alice e Bob."
+            "Quantum Balls Brick Breaker é um jogo de entretenimento 2D. Suas mecânicas de partículas e tunelamento são abstrações inspiradas em física, não uma simulação científica.",
+            "A aplicação de teleporte quântico permanece como experiência educacional anterior, desenvolvida com Python, Streamlit e Jupyter Notebook."
           ],
-          "challenge": [
-            "Conceitos de computação quântica normalmente são apresentados por meio de descrições matemáticas bastante abstratas, o que pode tornar o primeiro contato com a área difícil para estudantes e públicos não especializados."
+          "approach": [
+            "A proposta de aprendizagem baseada em blocos foi inicialmente concebida pelo autor e depois refinada ao reconhecer convergências com a abordagem Concreto–Pictórico–Abstrato (CPA). O CPA e as teorias de Jerome Bruner não são atribuídos ao autor.",
+            "Progressão de aprendizagem: manipular, visualizar, compreender, formalizar e programar — de Q-Blocks a circuitos, álgebra linear/notação de Dirac e Qiskit."
           ],
-          "experience": [
-            "O usuário interage diretamente com parâmetros e acompanha a evolução do protocolo quântico, em vez de apenas consumir uma explicação estática."
+          "features": [
+            "Demonstração pública: Quantum Balls Brick Breaker",
+            "Repositório privado: Circuit Quantum Memory",
+            "Desenvolvimento privado: Circuit Logic (a documentação consultada ainda o identifica como planejado)",
+            "Desenvolvimento privado: Quantum Tower Defense"
           ],
-          "architecture": [
-            "A solução combina lógica computacional baseada em Python com interfaces Streamlit e experimentação orientada por notebooks.",
-            "As aplicações são estruturadas como módulos educacionais independentes que podem ser expandidos para novos algoritmos, protocolos e conceitos de comunicação quântica."
+          "results": [
+            "Demonstração arcade pública funcional, com controles responsivos e áudio.",
+            "Experiência de teleporte quântico preservada como trabalho anterior à expansão do ecossistema."
           ],
           "technologies": [
+            "React",
+            "TypeScript",
+            "Canvas",
+            "JavaScript",
             "Python",
             "Streamlit",
-            "Jupyter Notebook",
-            "Computação Quântica",
-            "Software Educacional"
+            "Jupyter Notebook"
           ]
         }
       }
