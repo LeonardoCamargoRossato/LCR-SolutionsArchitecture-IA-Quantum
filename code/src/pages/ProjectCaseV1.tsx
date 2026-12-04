@@ -16,6 +16,7 @@ import { CaseResults } from '../components/case/CaseResults'
 import { CaseSection } from '../components/case/CaseSection'
 import { CaseSystemFlow } from '../components/case/CaseSystemFlow'
 import { CaseTags } from '../components/case/CaseTags'
+import { QuantumEducationExperience } from '../components/case/QuantumEducationExperience'
 import { FotonEcosystemSection } from '../components/case/FotonEcosystemSection'
 import type { Project } from '../domain/models/Project'
 import type { ProjectInstitution } from '../domain/models/ProjectInstitution'
@@ -151,6 +152,7 @@ export function ProjectCaseV1() {
   const isCitiesComparing = project.slug === 'cities-comparing'
   const isWebSeer = project.slug === 'webseer'
   const isFotonEcosystem = project.slug === 'foton-hub'
+  const isQuantumEducation = project.slug === 'quantum-education-apps'
   const primaryLabel = isCe235
     ? locale === 'pt-BR' ? 'Abrir portal acadêmico' : 'Open academic portal'
     : isCitiesComparing
@@ -218,7 +220,7 @@ export function ProjectCaseV1() {
     />
     <CaseFacts facts={facts}/>
     {isFotonEcosystem && <div className="site-container"><FotonEcosystemSection /></div>}
-    <div className="case-story-content">
+    {isQuantumEducation ? <QuantumEducationExperience locale={locale} /> : <div className="case-story-content">
       {hasCaseSection(narrative.overview)&&<CaseSection id="overview" label={labels.overview} section={narrative.overview}/>}
       {hasCaseSection(narrative.challenge)&&<CaseSection id="challenge" label={labels.challenge} section={narrative.challenge}/>} 
       {hasCaseSection(narrative.context)&&<CaseSection id="context" label={labels.context} section={narrative.context}/>} 
@@ -270,7 +272,7 @@ export function ProjectCaseV1() {
           label={labels.github}
         />
       )}
-    </div>
+    </div>}
     <section className="case-story-closing"><div className="case-content-column"><Link className="case-closing-link" to="/">← {labels.back}</Link><Link className="case-closing-link case-closing-link-primary" to="/#projects">{labels.explore} →</Link></div></section>
   </main>
 }
