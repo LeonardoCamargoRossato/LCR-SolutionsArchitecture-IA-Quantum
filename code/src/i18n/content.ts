@@ -23,20 +23,21 @@ export function localizedSiteSettings(
 }
 
 export function localizedProject(project: Project, locale: Locale): Project {
-  const translation = locale === 'en-US' ? undefined : project.translations?.[locale]
-  const localized = {
-    ...project,
-    ...(translation ?? {}),
-    gallery: project.gallery.map((item) => ({
-      ...item,
-      caption: item.captionPt ?? item.caption,
-      altText: item.altTextPt ?? item.altText,
-    })),
-    sections: {
-      ...project.sections,
-      ...(translation?.sections ?? {}),
-    },
-  }
+  const localized = locale === 'en-US'
+    ? project
+    : {
+        ...project,
+        ...(project.translations?.[locale] ?? {}),
+        gallery: project.gallery.map((item) => ({
+          ...item,
+          caption: item.captionPt ?? item.caption,
+          altText: item.altTextPt ?? item.altText,
+        })),
+        sections: {
+          ...project.sections,
+          ...(project.translations?.[locale]?.sections ?? {}),
+        },
+      }
 
   // Keep the approved public name stable even if an older CMS translation is loaded.
   if (localized.slug === 'cities-comparing' || localized.id === 'city-comparing') {
