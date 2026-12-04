@@ -1,6 +1,8 @@
 .qe-case .case-story-section:first-child { padding-top: 46px; }
-.qe-public-panel { overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: #06142f; box-shadow: 0 22px 60px color-mix(in srgb, var(--text) 12%, transparent); }
-.qe-game-frame { display: block; width: 100%; height: clamp(620px, 72vw, 860px); border: 0; background: #06142f; }
+.qe-public-panel { display: grid; justify-items: start; gap: 12px; padding: clamp(22px, 4vw, 34px); border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border)); border-radius: 20px; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, var(--surface)), var(--surface) 72%); }
+.qe-live-badge { padding: 6px 10px; border-radius: 999px; color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); font-size: 10px; font-weight: 900; letter-spacing: .09em; }
+.qe-public-panel > strong { color: var(--text); font-size: clamp(18px, 2vw, 23px); line-height: 1.35; }
+.qe-public-panel > p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
 .qe-game-facts, .qe-tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
 .qe-game-facts li, .qe-tag-list li { padding: 9px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); background: var(--surface); font-size: 13px; line-height: 1.45; }
 .qe-note, .qe-privacy { margin: 18px 0; color: var(--text-muted); font-size: 13px; line-height: 1.65; }
@@ -32,7 +34,6 @@
 .qe-skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .qe-skills li { padding: 9px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--surface); font-size: 13px; }
 @media (max-width: 760px) {
-  .qe-game-frame { height: 680px; }
   .qe-project-grid { grid-template-columns: 1fr; }
   .qe-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qe-progression { align-items: stretch; flex-direction: column; }
