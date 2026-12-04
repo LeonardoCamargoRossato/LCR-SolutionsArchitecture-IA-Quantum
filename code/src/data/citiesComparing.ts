@@ -13,7 +13,7 @@ export const citiesComparingContent = {
   },
   sections: {
     overview: [
-      'Cities Comparing is a research platform derived from MSc research at UFRGS, combining Econophysics, Visual Analytics and Data Science to compare socioeconomic indicators across cities, regions and countries.',
+      'Series Compare is a research platform derived from MSc research at UFRGS, combining Econophysics, Visual Analytics and Data Science to compare socioeconomic indicators across cities, regions and countries.',
       'The current platform brings together scientific publications, the dissertation, datasets, presentations and research notebooks, alongside documentation of the original Streamlit Alpha application.',
     ],
     challenge: [
@@ -62,7 +62,7 @@ export const citiesComparingContent = {
       technologies: ['React', 'Vite', 'Python', 'Jupyter', 'Pandas', 'Plotly', 'Streamlit', 'Econofísica', 'Visual Analytics', 'Binscatter', 'B-GCA', 'Engenharia de Dados'],
       sections: {
         overview: [
-          'O Cities Comparing é uma plataforma de pesquisa derivada do mestrado na UFRGS que combina Econofísica, Visual Analytics e Ciência de Dados para comparar indicadores socioeconômicos de cidades, regiões e países.',
+          'O Series Compare é uma plataforma de pesquisa derivada do mestrado na UFRGS que combina Econofísica, Visual Analytics e Ciência de Dados para comparar indicadores socioeconômicos de cidades, regiões e países.',
           'A plataforma atual reúne publicações científicas, dissertação, datasets, apresentações e notebooks de pesquisa, além da documentação da aplicação original Alpha em Streamlit.',
         ],
         challenge: [
