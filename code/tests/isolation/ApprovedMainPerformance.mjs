@@ -180,9 +180,9 @@ export async function approvedMainPerformance(browser,targets,prefix,out,mainSha
           }
           for(const key of ['first','second']){
             const renamedCover=slug==='cities-comparing'&&key==='first'
-            const expectedCaption=renamedCover?'Series Compare':reference[key].caption
+            const expectedCaption=renamedCover?'Cities Comparison':reference[key].caption
             assert.equal(delivery[key].caption,expectedCaption,'Unexpected slide caption')
-            const expectedAlt=renamedCover?'Series Compare project cover':reference[key].alt
+            const expectedAlt=renamedCover?'Graphical abstract for the Cities Comparison research platform':reference[key].alt
             assert.equal(delivery[key].alt,expectedAlt,'Unexpected slide identity')
             assert(/\.(webp|svg|avif)$/i.test(delivery[key].url),'Non-optimized first-view project image')
           }
