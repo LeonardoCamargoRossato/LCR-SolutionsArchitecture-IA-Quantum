@@ -174,7 +174,7 @@ export function QuantumEducationExperience({ locale }: { locale: Locale }) {
           <p className="case-story-body">{pt ? 'O banner documenta uma proposta de aplicativo educacional para introduzir comunicação quântica por etapas interativas. A imagem apresenta o objetivo do projeto sem expor telas de Alice e Bob nem links de repositórios.' : 'This banner documents an educational app proposal for introducing quantum communication through interactive steps. It presents the project goal without exposing Alice and Bob screens or repository links.'}</p>
           <figure className="qe-banner-figure">
             <img src={educationAsset('quantum-communication-banner.svg')} alt={pt ? 'Banner do projeto Interactive Quantum Teleportation App e seu objetivo educacional' : 'Interactive Quantum Teleportation App banner and its educational goal'} loading="lazy" decoding="async" />
-            <figcaption>{pt ? 'Recorte do banner educacional original, preservando o título e o objetivo do projeto.' : 'A crop of the original educational banner, retaining the project title and objective.'}</figcaption>
+            <figcaption>{pt ? 'Recorte do banner educacional original, preservando o título e o objetivo do projeto.' : 'Project banner in focus: the educational objective is visible, while Alice and Bob screens and repository QR codes stay out of view.'}</figcaption>
           </figure>
           <div className="qe-certificate-card">
             <span className="qe-status">{pt ? 'CERTIFICADO · UFSC · 2024' : 'CERTIFICATE · UFSC · 2024'}</span>
