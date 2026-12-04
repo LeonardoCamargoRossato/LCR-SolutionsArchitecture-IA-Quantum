@@ -199,7 +199,7 @@ export const selectedCaseSnapshot: readonly Project[] = [
   {
     "id": "city-comparing",
     "slug": "cities-comparing",
-    "title": "Cities Comparing",
+    "title": "Series Compare",
     "subtitle": "Quantitative & Data Platform",
     "category": "Data Engineering / Quantitative Analysis",
     "status": "Research Software",
@@ -243,11 +243,11 @@ export const selectedCaseSnapshot: readonly Project[] = [
         "Reproducible research workflows"
       ],
       "overview": [
-        "Cities Comparing is a quantitative and data platform derived from MSc research at UFRGS for socioeconomic analysis across heterogeneous datasets from Brazil, the United States and Latin America.",
+        "Series Compare is a quantitative and data platform derived from MSc research at UFRGS for socioeconomic analysis across heterogeneous datasets from Brazil, the United States and Latin America.",
         "It combines data engineering, quantitative methods, clustering, statistical analysis and interactive visualization in a browser-accessible analytical environment."
       ],
       "solution": {
-        "body": "Cities Comparing transforms this research workflow into an interactive exploratory analysis platform. Different comparison and visualization methods are brought into a single interface so socioeconomic indicators can be investigated directly in the browser.",
+        "body": "Series Compare transforms this research workflow into an interactive exploratory analysis platform. Different comparison and visualization methods are brought into a single interface so socioeconomic indicators can be investigated directly in the browser.",
         "title": "Solution"
       },
       "challenge": [
@@ -304,7 +304,7 @@ export const selectedCaseSnapshot: readonly Project[] = [
     "isAcademic": false,
     "translations": {
       "pt-BR": {
-        "title": "Cities Comparing",
+        "title": "Series Compare",
         "subtitle": "Plataforma Quantitativa & de Dados",
         "category": "Engenharia de Dados / Análise Quantitativa",
         "status": "Research Software",
@@ -348,11 +348,11 @@ export const selectedCaseSnapshot: readonly Project[] = [
             "Fluxos reprodutíveis de pesquisa"
           ],
           "overview": [
-            "O Cities Comparing é uma plataforma quantitativa e de dados derivada da pesquisa de mestrado na UFRGS para análise socioeconômica de bases heterogêneas do Brasil, Estados Unidos e América Latina.",
+            "O Series Compare é uma plataforma quantitativa e de dados derivada da pesquisa de mestrado na UFRGS para análise socioeconômica de bases heterogêneas do Brasil, Estados Unidos e América Latina.",
             "Combina engenharia de dados, métodos quantitativos, clustering, análise estatística e visualização interativa em um ambiente analítico acessível pelo navegador."
           ],
           "solution": {
-            "body": "Cities Comparing transforma esse fluxo de pesquisa em uma plataforma interativa de análise exploratória. A ferramenta reúne diferentes formas de comparação e visualização em uma mesma interface, permitindo investigar indicadores socioeconômicos diretamente pelo navegador.",
+            "body": "Series Compare transforma esse fluxo de pesquisa em uma plataforma interativa de análise exploratória. A ferramenta reúne diferentes formas de comparação e visualização em uma mesma interface, permitindo investigar indicadores socioeconômicos diretamente pelo navegador.",
             "title": "Solução"
           },
           "challenge": [
