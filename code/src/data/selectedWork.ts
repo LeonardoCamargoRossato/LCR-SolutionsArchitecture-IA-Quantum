@@ -67,7 +67,7 @@ export const selectedWorkCatalog: ReadonlyArray<Entry> = [
   {
     id: 'city-comparing',
     slug: 'cities-comparing',
-    title: 'Series Compare',
+    title: 'Cities Comparison',
     subtitle: 'Data Engineering, Quantitative Analysis & Interactive Comparison',
     category: 'Data Engineering / Quantitative Research',
     status: 'Research Software',
@@ -81,7 +81,7 @@ export const selectedWorkCatalog: ReadonlyArray<Entry> = [
     featured: false,
     translations: {
       'pt-BR': {
-        title: 'Series Compare',
+        title: 'Cities Comparison',
         subtitle: 'Engenharia de Dados, Análise Quantitativa e Comparação Interativa',
         category: 'Engenharia de Dados / Pesquisa Quantitativa',
         status: 'Research Software',
