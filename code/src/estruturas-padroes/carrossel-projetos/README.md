@@ -53,7 +53,7 @@ Se o projeto utilizar uma origem de imagens diferente, converta **os dados** par
 - `npm run build`
 - `node tests/cities-carousel-alignment-smoke.mjs`
 - `node tests/portfolio-carousel-unified-smoke.mjs`
-- Validar CE235, Cities Comparing, WebSeer e cada novo carrossel de projeto, no desktop, mobile e tema escuro.
+- Validar CE235, Series Compare, WebSeer e cada novo carrossel de projeto, no desktop, mobile e tema escuro.
 - Tests de navegador exigem Playwright Chromium instalado; a CI prepara as dependências.
 - Revisar efeitos de mudanças do catálogo (URLs externas, visibilidade, ordenação, qualidade e origem dos arquivos).
 
