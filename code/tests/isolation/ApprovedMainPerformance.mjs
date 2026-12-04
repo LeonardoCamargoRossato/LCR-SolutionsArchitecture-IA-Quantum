@@ -182,7 +182,11 @@ export async function approvedMainPerformance(browser,targets,prefix,out,mainSha
             const renamedCover=slug==='cities-comparing'&&key==='first'
             const expectedCaption=renamedCover?'Cities Comparison':reference[key].caption
             assert.equal(delivery[key].caption,expectedCaption,'Unexpected slide caption')
-            const expectedAlt=renamedCover?'Graphical abstract for the Cities Comparison research platform':reference[key].alt
+            const renamedAbstract = slug === 'cities-comparing'
+              && /Graphical abstract for the Cities Comparing research platform/i.test(reference[key].alt)
+            const expectedAlt = renamedCover || renamedAbstract
+              ? 'Graphical abstract for the Cities Comparison research platform'
+              : reference[key].alt
             assert.equal(delivery[key].alt,expectedAlt,'Unexpected slide identity')
             assert(/\.(webp|svg|avif)$/i.test(delivery[key].url),'Non-optimized first-view project image')
           }
