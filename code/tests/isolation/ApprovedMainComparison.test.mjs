@@ -47,7 +47,7 @@ print(json.dumps(rows))
 const report={mainSha:fixture.mainSha,candidateSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),comparisons:[],differences:[],network:[],authorized:[fixture.authorizedTextCorrection],diagramQuality,diagramOriginalSha256:createHash('sha256').update(historicalPng).digest('hex')}
 const routes=['','projects/foton-hub','projects/cities-comparing','projects/animefinder','projects/hamlet','projects/webseer','projects/metcompb-landing-page','projects/speaker-portfolio','projects/quantum-education-apps','projects/ce235-real-time-systems','projects/embedded-control-platform','workflow','about','admin','test-component-lab']
 // The user-approved portfolio update intentionally changes the homepage,
-// Foton ecosystem case, Series Compare case and experience editorial. Keep
+// Foton ecosystem case, Cities Comparison case and experience editorial. Keep
 // candidate/offline equality strict on these routes; only the comparison
 // against the historical main snapshot permits this documented delta.
 const authorizedEditorialRoutes=new Set(['','projects/foton-hub','projects/cities-comparing','about','projects/quantum-education-apps'])

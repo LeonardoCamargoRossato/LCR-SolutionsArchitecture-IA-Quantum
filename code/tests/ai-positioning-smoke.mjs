@@ -7,7 +7,7 @@ const base = 'http://127.0.0.1:5173/LCR-SolutionsArchitecture-IA-Quantum/'
 const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '5173', '--strictPort'], {
   env: process.env, stdio: 'ignore', detached: true,
 })
-const MAIN = ['Foton Technology Ecosystem', 'AnimeFinder', 'Series Compare']
+const MAIN = ['Foton Technology Ecosystem', 'AnimeFinder', 'Cities Comparison']
 const MORE = ['Hamlet', 'WebSeer', 'LCR ResearchHub', 'LCR Portfolio', 'MetCompB']
 const H1 = 'AI Engineering & Software Development'
 const SUBTITLE = 'Building Intelligent Solutions.'
@@ -27,7 +27,7 @@ async function checkHomepage(page, label) {
   await page.locator('.hero-type-title[data-typing-complete="true"]').waitFor({ timeout: 20000 })
   await page.waitForFunction(() => {
     const names = [...document.querySelectorAll('.selected-grid .project-card-primary h3')].map((x) => x.textContent?.trim())
-    return names.length === 3 && names[0] === 'Foton Technology Ecosystem' && names[1] === 'AnimeFinder' && names[2] === 'Series Compare'
+    return names.length === 3 && names[0] === 'Foton Technology Ecosystem' && names[1] === 'AnimeFinder' && names[2] === 'Cities Comparison'
   }, null, { timeout: 30000 })
 
   const info = await page.evaluate(() => {

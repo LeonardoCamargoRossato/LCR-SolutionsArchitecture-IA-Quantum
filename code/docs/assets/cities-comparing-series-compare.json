@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "project": "Cities Comparing",
-  "asset_group": "Research Platform Series Compare",
+  "project": "Cities Comparison",
+  "asset_group": "Research Platform Cities Comparison",
   "source_drive": "LCR Apps/LCR-SolutionsArchitecture-IA-Quantum/cities-comparing-series-compare",
   "published_via": "GitHub Pages static public assets",
   "existing_slides_preserved": 2,

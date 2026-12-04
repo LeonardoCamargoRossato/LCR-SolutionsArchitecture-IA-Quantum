@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Adicionar as **sete capturas de tela fornecidas pelo responsável** ao carrossel do estudo de caso Cities Comparing no portfólio LCR, **depois da capa e do resumo gráfico** já publicados. A sequência aprovada contém nove slides (2 existentes + 7 novos). Esta alteração não modifica a aplicação CitiesComparing-ResearchPlatform original.
+Adicionar as **sete capturas de tela fornecidas pelo responsável** ao carrossel do estudo de caso Cities Comparison no portfólio LCR, **depois da capa e do resumo gráfico** já publicados. A sequência aprovada contém nove slides (2 existentes + 7 novos). Esta alteração não modifica a aplicação CitiesComparing-ResearchPlatform original.
 
 ## Hierarquia e contratos de mídia
 
@@ -24,7 +24,7 @@ public/projects/cities-comparing/
 |---|---|---|---|
 | 1 | Capa oficial atual, Supabase | WebP existente | Capa original atual |
 | 2 | Graphical abstract | WebP existente | Arquivo existente |
-| 3 a 9 | Research Platform Series Compare 01 a 07 | WebP de cada item | PNG do mesmo número |
+| 3 a 9 | Research Platform Cities Comparison 01 a 07 | WebP de cada item | PNG do mesmo número |
 
 - Resolutor central da série: `src/data/citiesComparingSeriesGallery.ts`.
 - Montagem de carrossel: `src/application/services/ProjectService.ts`; preserva os slides existentes e evita duplicações por ID nas futuras edições.

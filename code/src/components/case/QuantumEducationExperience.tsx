@@ -4,6 +4,9 @@ import './QuantumEducationExperience.css'
 const gameUrl = 'https://leonardocamargorossato.github.io/QuantumBalls-BrickBreaker/'
 const gameRepository = 'https://github.com/LeonardoCamargoRossato/QuantumBalls-BrickBreaker'
 const teleportUrl = 'https://teleport-quantum-communication.streamlit.app'
+const contactEmail = 'mailto:leo.c.rossato@gmail.com?subject=POC%20de%20jogos%20qu%C3%A2nticos%20educacionais'
+const instituteContact = 'https://leonardocamargorossato.github.io/InstitutoFoton.org/contato#contato-intro'
+const educationAsset = (name: string) => `${import.meta.env.BASE_URL}assets/projects/quantum-education-apps/${name}`
 
 export function QuantumEducationExperience({ locale }: { locale: Locale }) {
   const pt = locale === 'pt-BR'
@@ -157,9 +160,28 @@ export function QuantumEducationExperience({ locale }: { locale: Locale }) {
             <article className="qe-project-card" key={game.name}>
               <span className="qe-status">{game.status}</span>
               <h3>{game.name}</h3>
+              {game.name === "Circuit Quantum Memory" && <img className="qe-game-cover" src={educationAsset("circuit-memory-cover.svg")} alt={pt ? "Arte de fundo do Circuit Quantum Memory" : "Circuit Quantum Memory game background artwork"} loading="lazy" decoding="async" />}
               <p>{game.detail}</p>
             </article>
           ))}</div>
+        </div>
+      </section>
+
+      <section className="case-story-section qe-education-banner">
+        <div className="case-content-column">
+          <div className="case-story-label">{pt ? 'COMUNICAÇÃO QUÂNTICA · PROJETO EDUCACIONAL' : 'QUANTUM COMMUNICATION · EDUCATIONAL PROJECT'}</div>
+          <h2>{pt ? 'Uma experiência interativa para aproximar ciência e aprendizagem' : 'An interactive experience connecting science and learning'}</h2>
+          <p className="case-story-body">{pt ? 'O banner documenta uma proposta de aplicativo educacional para introduzir comunicação quântica por etapas interativas. A imagem apresenta o objetivo do projeto sem expor telas de Alice e Bob nem links de repositórios.' : 'This banner documents an educational app proposal for introducing quantum communication through interactive steps. It presents the project goal without exposing Alice and Bob screens or repository links.'}</p>
+          <figure className="qe-banner-figure">
+            <img src={educationAsset('quantum-communication-banner.svg')} alt={pt ? 'Banner do projeto Interactive Quantum Teleportation App e seu objetivo educacional' : 'Interactive Quantum Teleportation App banner and its educational goal'} loading="lazy" decoding="async" />
+            <figcaption>{pt ? 'Recorte do banner educacional original, preservando o título e o objetivo do projeto.' : 'A crop of the original educational banner, retaining the project title and objective.'}</figcaption>
+          </figure>
+          <div className="qe-certificate-card">
+            <span className="qe-status">{pt ? 'CERTIFICADO · UFSC · 2024' : 'CERTIFICATE · UFSC · 2024'}</span>
+            <h3>{pt ? 'Desenvolvimento de Apps Educacionais sobre Comunicação Quântica' : 'Development of Educational Apps about Quantum Communication'}</h3>
+            <p>{pt ? 'O certificado registra a apresentação deste trabalho na sessão de pôsteres do VII Workshop de Computação Quântica da Universidade Federal de Santa Catarina, em 2024.' : 'The certificate documents the presentation of this work in the poster session at the VII Quantum Computing Workshop at the Federal University of Santa Catarina, in 2024.'}</p>
+            <a href="https://drive.google.com/file/d/1a1lqUwoiqM0VEnr8iPAEngYyk7MuJLrO/view" target="_blank" rel="noopener noreferrer">{pt ? 'Abrir certificado de apresentação do pôster ↗' : 'Open poster presentation certificate ↗'}</a>
+          </div>
         </div>
       </section>
 
@@ -206,6 +228,18 @@ export function QuantumEducationExperience({ locale }: { locale: Locale }) {
           <h2>{copy.academicTitle}</h2>
           <p className="case-story-body">{copy.academicBody}</p>
           <ul className="qe-tag-list">{copy.academicTags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="case-story-section qe-contact">
+        <div className="case-content-column qe-contact-panel">
+          <div className="case-story-label">{pt ? 'PARCERIAS COM ESCOLAS E INSTITUIÇÕES' : 'SCHOOLS AND INSTITUTIONAL PARTNERSHIPS'}</div>
+          <h2>{pt ? 'Vamos avaliar uma POC para a sua instituição?' : 'Explore an education pilot for your institution'}</h2>
+          <p className="case-story-body">{pt ? 'Escolas e instituições de ensino podem entrar em contato diretamente com Leonardo para conversar sobre uma POC específica: objetivos pedagógicos, público, formato de aplicação e possíveis adaptações de um jogo. Se houver interesse em levar a metodologia a mais turmas ou unidades, o Instituto Foton pode participar da conversa sobre uma implementação mais abrangente e sua possível escala institucional.' : 'Schools and education institutions can contact Leonardo directly to discuss a focused pilot: learning goals, audience, delivery format and possible game adaptations. If there is interest in reaching more classes or campuses, Instituto Foton can join the discussion about a broader implementation and possible institutional scale.'}</p>
+          <div className="qe-actions">
+            <a className="button" href={contactEmail}>{pt ? 'Falar diretamente com Leonardo' : 'Contact Leonardo directly'}</a>
+            <a className="button button-secondary" href={instituteContact} target="_blank" rel="noopener noreferrer">{pt ? 'Conversar com o Instituto Foton' : 'Contact Instituto Foton'}</a>
+          </div>
         </div>
       </section>
 

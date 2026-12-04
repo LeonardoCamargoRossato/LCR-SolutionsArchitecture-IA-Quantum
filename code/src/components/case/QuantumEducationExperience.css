@@ -41,3 +41,14 @@
   .qe-hadamard, .qe-cpa-grid { grid-template-columns: 1fr; }
   .qe-actions > .button { justify-content: center; width: 100%; }
 }
+
+.qe-game-cover { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 16px; border: 1px solid var(--border); border-radius: 12px; object-fit: cover; }
+.qe-banner-figure { margin: 24px 0; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.qe-banner-figure img { display: block; width: 100%; height: auto; }
+.qe-banner-figure figcaption { padding: 10px 14px; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+.qe-certificate-card { display: grid; justify-items: start; gap: 10px; margin-top: 22px; padding: clamp(20px, 4vw, 30px); border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.qe-certificate-card h3 { margin: 2px 0 0; color: var(--text); font-size: 18px; line-height: 1.4; }
+.qe-certificate-card p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+.qe-certificate-card a { color: var(--primary); font-size: 14px; text-decoration: none; }
+.qe-certificate-card a:hover { text-decoration: underline; }
+.qe-contact-panel { padding: clamp(22px, 4vw, 36px); border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border)); border-radius: 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 9%, var(--surface)), var(--surface) 75%); }
