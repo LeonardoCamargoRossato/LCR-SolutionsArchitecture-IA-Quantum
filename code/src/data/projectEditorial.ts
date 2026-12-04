@@ -169,14 +169,6 @@ export function enrichPublishedProject(project: Project): Project {
     ...enriched,
     ...citiesComparingContent,
     title: 'Cities Comparison',
-    translations: {
-      ...enriched.translations,
-      'pt-BR': {
-        ...enriched.translations?.['pt-BR'],
-        ...citiesComparingContent.translations['pt-BR'],
-        title: 'Cities Comparison',
-      },
-    },
     links: { ...enriched.links, ...citiesComparingContent.links },
     sections: { ...enriched.sections, ...citiesComparingContent.sections },
     translations: {
@@ -184,6 +176,7 @@ export function enrichPublishedProject(project: Project): Project {
       'pt-BR': {
         ...enriched.translations?.['pt-BR'],
         ...citiesComparingContent.translations['pt-BR'],
+        title: 'Cities Comparison',
         sections: {
           ...enriched.translations?.['pt-BR']?.sections,
           ...citiesComparingContent.translations['pt-BR'].sections,
