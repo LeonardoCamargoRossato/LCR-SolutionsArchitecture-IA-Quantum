@@ -169,10 +169,12 @@ export function enrichPublishedProject(project: Project): Project {
     ...enriched,
     ...citiesComparingContent,
     title: 'Cities Comparison',
-    coverImage: {
-      ...enriched.coverImage,
-      altText: 'Graphical abstract for the Cities Comparison research platform',
-    },
+    coverImage: enriched.coverImage
+      ? {
+          ...enriched.coverImage,
+          altText: 'Graphical abstract for the Cities Comparison research platform',
+        }
+      : undefined,
     links: { ...enriched.links, ...citiesComparingContent.links },
     sections: { ...enriched.sections, ...citiesComparingContent.sections },
     translations: {
