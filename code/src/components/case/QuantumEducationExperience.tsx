@@ -135,15 +135,9 @@ export function QuantumEducationExperience({ locale }: { locale: Locale }) {
           <h2>{copy.demoTitle}</h2>
           <p className="case-story-body">{copy.demoBody}</p>
           <div className="qe-public-panel">
-            <iframe
-              className="qe-game-frame"
-              title={pt ? 'Demonstração interativa do Quantum Balls Brick Breaker' : 'Interactive Quantum Balls Brick Breaker demo'}
-              src={gameUrl}
-              loading="lazy"
-              allow="fullscreen"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
+            <span className="qe-live-badge">{pt ? 'DEMONSTRAÇÃO PÚBLICA' : 'PUBLIC DEMO'}</span>
+            <strong>{pt ? 'Quantum Balls Brick Breaker está disponível para experimentar.' : 'Quantum Balls Brick Breaker is ready to try.'}</strong>
+            <p>{pt ? 'Abra o jogo em uma página própria para interagir com os controles e a campanha.' : 'Open the game on its own page to try the controls and stages.'}</p>
           </div>
           <ul className="qe-game-facts">{copy.demoFacts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
           <p className="qe-note">{copy.note}</p>
