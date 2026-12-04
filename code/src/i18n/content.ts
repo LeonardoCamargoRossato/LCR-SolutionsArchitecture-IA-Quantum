@@ -23,9 +23,8 @@ export function localizedSiteSettings(
 }
 
 export function localizedProject(project: Project, locale: Locale): Project {
-  if (locale === 'en-US') return project
-  const translation = project.translations?.[locale]
-  return {
+  const translation = locale === 'en-US' ? undefined : project.translations?.[locale]
+  const localized = {
     ...project,
     ...(translation ?? {}),
     gallery: project.gallery.map((item) => ({
@@ -38,6 +37,12 @@ export function localizedProject(project: Project, locale: Locale): Project {
       ...(translation?.sections ?? {}),
     },
   }
+
+  // Keep the approved public name stable even if an older CMS translation is loaded.
+  if (localized.slug === 'cities-comparing' || localized.id === 'city-comparing') {
+    return { ...localized, title: 'Cities Comparison' }
+  }
+  return localized
 }
 
 /** Translate standard status badges regardless of project CMS translation coverage. */
