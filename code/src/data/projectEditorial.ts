@@ -168,6 +168,15 @@ export function enrichPublishedProject(project: Project): Project {
   return withLocalSelectedCaseGallery({
     ...enriched,
     ...citiesComparingContent,
+    title: 'Cities Comparison',
+    translations: {
+      ...enriched.translations,
+      'pt-BR': {
+        ...enriched.translations?.['pt-BR'],
+        ...citiesComparingContent.translations['pt-BR'],
+        title: 'Cities Comparison',
+      },
+    },
     links: { ...enriched.links, ...citiesComparingContent.links },
     sections: { ...enriched.sections, ...citiesComparingContent.sections },
     translations: {
