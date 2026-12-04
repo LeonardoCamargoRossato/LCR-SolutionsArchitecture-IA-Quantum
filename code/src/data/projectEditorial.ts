@@ -168,6 +168,13 @@ export function enrichPublishedProject(project: Project): Project {
   return withLocalSelectedCaseGallery({
     ...enriched,
     ...citiesComparingContent,
+    title: 'Cities Comparison',
+    coverImage: enriched.coverImage
+      ? {
+          ...enriched.coverImage,
+          altText: 'Graphical abstract for the Cities Comparison research platform',
+        }
+      : undefined,
     links: { ...enriched.links, ...citiesComparingContent.links },
     sections: { ...enriched.sections, ...citiesComparingContent.sections },
     translations: {
@@ -175,6 +182,7 @@ export function enrichPublishedProject(project: Project): Project {
       'pt-BR': {
         ...enriched.translations?.['pt-BR'],
         ...citiesComparingContent.translations['pt-BR'],
+        title: 'Cities Comparison',
         sections: {
           ...enriched.translations?.['pt-BR']?.sections,
           ...citiesComparingContent.translations['pt-BR'].sections,
