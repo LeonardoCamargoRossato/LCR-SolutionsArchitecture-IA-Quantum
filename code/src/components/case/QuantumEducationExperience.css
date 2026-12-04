@@ -1,0 +1,42 @@
+.qe-case .case-story-section:first-child { padding-top: 46px; }
+.qe-public-panel { overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: #06142f; box-shadow: 0 22px 60px color-mix(in srgb, var(--text) 12%, transparent); }
+.qe-game-frame { display: block; width: 100%; height: clamp(620px, 72vw, 860px); border: 0; background: #06142f; }
+.qe-game-facts, .qe-tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
+.qe-game-facts li, .qe-tag-list li { padding: 9px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); background: var(--surface); font-size: 13px; line-height: 1.45; }
+.qe-note, .qe-privacy { margin: 18px 0; color: var(--text-muted); font-size: 13px; line-height: 1.65; }
+.qe-privacy { margin-top: 30px; padding: 18px 20px; border-left: 3px solid var(--primary); background: color-mix(in srgb, var(--primary) 5%, var(--surface)); }
+.qe-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.qe-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.qe-project-card, .qe-cpa-grid article, .qe-hadamard article { min-width: 0; padding: 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.qe-project-card h3 { margin: 13px 0 9px; color: var(--text); font-size: 18px; line-height: 1.25; }
+.qe-project-card p, .qe-cpa-grid p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+.qe-status { display: inline-flex; padding: 6px 9px; border-radius: 999px; background: color-mix(in srgb, var(--primary) 10%, var(--surface)); color: var(--primary); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.qe-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 28px 0; padding: 0; list-style: none; }
+.qe-flow li { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.qe-flow span, .qe-hadamard article > span { color: var(--primary); font-size: 10px; font-weight: 900; letter-spacing: .08em; }
+.qe-flow strong { color: var(--text); font-size: 14px; }
+.qe-progression { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px; border-radius: 16px; background: color-mix(in srgb, var(--primary) 6%, var(--surface)); }
+.qe-progression-step { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 13px; }
+.qe-progression-step > span { color: var(--primary); font-size: 20px; }
+.qe-subhead { margin: 34px 0 14px; color: var(--text); font-size: 18px; }
+.qe-hadamard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.qe-hadamard article { display: grid; gap: 12px; }
+.qe-hadamard strong { color: var(--text); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.qe-cpa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+.qe-cpa-grid article > strong { color: var(--primary); font-size: 12px; letter-spacing: .08em; }
+.qe-cpa-grid p { margin-top: 10px; }
+.qe-reference-links { display: grid; justify-items: start; gap: 10px; margin-top: 24px; padding: 18px 20px; border-radius: 14px; background: var(--surface); }
+.qe-reference-links span { color: var(--text-muted); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.qe-reference-links a { color: var(--primary); font-size: 14px; text-decoration: none; }
+.qe-reference-links a:hover { text-decoration: underline; }
+.qe-skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.qe-skills li { padding: 9px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); background: var(--surface); font-size: 13px; }
+@media (max-width: 760px) {
+  .qe-game-frame { height: 680px; }
+  .qe-project-grid { grid-template-columns: 1fr; }
+  .qe-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qe-progression { align-items: stretch; flex-direction: column; }
+  .qe-progression-step > span { transform: rotate(90deg); align-self: center; }
+  .qe-hadamard, .qe-cpa-grid { grid-template-columns: 1fr; }
+  .qe-actions > .button { justify-content: center; width: 100%; }
+}
