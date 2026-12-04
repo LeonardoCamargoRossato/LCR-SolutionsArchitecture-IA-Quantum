@@ -79,7 +79,15 @@ export function withLocalSelectedCaseGallery(project: Project): Project {
   const card = getSelectedWork().find(item => item.slug === slug)
   if (!card?.coverImage) throw new Error('Missing approved selected case cover: ' + slug)
   return {
-    ...project, slug, coverImage: card.coverImage, imageType: card.imageType,
+    ...project,
+    slug,
+    coverImage: {
+      ...card.coverImage,
+      altText: slug === 'cities-comparing'
+        ? 'Graphical abstract for the Cities Comparison research platform'
+        : card.coverImage.altText,
+    },
+    imageType: card.imageType,
     gallery: [...(slug === 'cities-comparing' ? citiesComparingCaseGallery : fotonHubCaseGallery)],
   }
 }
