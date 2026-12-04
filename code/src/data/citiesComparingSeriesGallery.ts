@@ -1,6 +1,6 @@
 import type { ProjectGalleryItem } from '../domain/models/Project'
 
-// Reviewed screenshots from the user's original Research Platform Series Compare set.
+// Reviewed screenshots from the user's original Research Platform Cities Comparison set.
 // The repository publishes derived formats together; no Supabase asset duplication.
 // Imported once here so CaseHero, thumbnails and lightbox share canonical paths.
 const directory = `${import.meta.env.BASE_URL}projects/cities-comparing/series-compare`
@@ -65,8 +65,8 @@ export const citiesComparingSeriesGallery: ProjectGalleryItem[] = captions.map((
       thumbnailUrl: cardUrl,
       fullUrl,
     },
-    caption: `Research Platform Series Compare — ${number}`,
-    captionPt: `Research Platform Series Compare — ${number} · ${titlePt}`,
+    caption: `Research Platform Cities Comparison — ${number}`,
+    captionPt: `Research Platform Cities Comparison — ${number} · ${titlePt}`,
     altText: altEn,
     altTextPt: altPt,
     cardUrl,
