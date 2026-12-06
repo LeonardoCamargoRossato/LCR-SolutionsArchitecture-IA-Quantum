@@ -8,10 +8,11 @@ import { metCompBProject } from './metCompBProject'
 import { RETIRED_PROJECT_SLUGS } from '../config/retiredProjects'
 import { researchHubProject } from './researchHubProject'
 import { lcrPortfolioProject } from './lcrPortfolioProject'
+import { operationalExcellenceProject } from './operationalExcellenceProject'
 
 /** Fixed public composition, matching main's priority and final-project rules.
  * Remote records are provenance, not a source of runtime visibility. */
-export const additionalWorkOrder = ["hamlet","webseer","lcr-researchhub","lcr-portfolio","metcompb-landing-page","speaker-portfolio","quantum-education-apps","ce235-real-time-systems","embedded-control-platform"] as const
+export const additionalWorkOrder = ["hamlet","webseer","metcompb-landing-page","speaker-portfolio","quantum-education-apps","operational-excellence","ce235-real-time-systems","lcr-portfolio","lcr-researchhub","embedded-control-platform"] as const
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 function local(value?: string) {
   if (!value) return undefined
@@ -30,7 +31,7 @@ function localGallery(item: ProjectGalleryItem): ProjectGalleryItem {
     cardUrl:local(item.cardUrl),thumbnailUrl:local(item.thumbnailUrl),previewUrl:local(item.previewUrl),fullUrl,
     downloadName:item.downloadName ?? (fullUrl?.endsWith('.webp')?item.id+'.webp':undefined) }
 }
-const sources = [...additionalWorkSnapshot.map(enrichPublishedProject), researchHubProject, lcrPortfolioProject, ce235Project, metCompBProject]
+const sources = [...additionalWorkSnapshot.map(enrichPublishedProject), researchHubProject, lcrPortfolioProject, ce235Project, metCompBProject, operationalExcellenceProject]
 /** Only approved rows; no hidden/retired defaults can enter this catalogue. */
 export const additionalWorkCatalog: readonly Project[] = additionalWorkOrder.map((slug,index)=>{
   const p=sources.find(item=>item.slug===slug)
