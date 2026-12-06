@@ -1,0 +1,235 @@
+{
+  "updated": "2026-12-06",
+  "source": "Author-supplied attachments, approved for portfolio publication in Builder Chat 12",
+  "access": "public",
+  "cv": {
+    "source": "CV_LeonardoRossato2026.pdf",
+    "path": "code/public/assets/documents/cv/CV_LeonardoRossato2026.pdf",
+    "gitBlob": "79110cf93838f0cef9cd2773d52ed052a2700b05",
+    "original": true
+  },
+  "items": [
+    {
+      "id": "pronext/intelligent-document-processing",
+      "route": "/experience/pronext",
+      "source": "01_Intelligent_Document_Processing.png",
+      "classification": "illustration; synthetic data; no client data",
+      "originalFormat": "png",
+      "display": {
+        "path": "code/public/assets/experience/pronext/intelligent-document-processing.webp",
+        "gitBlob": "ad78ddd159863a251e0e8ac403ac77ebe4ceca57"
+      },
+      "full": {
+        "path": "code/public/assets/experience/pronext/intelligent-document-processing.png",
+        "gitBlob": "74b3817d5475160c42f724d7a2cfd65ad8d9bee7"
+      },
+      "conversion": "PNG preserved byte-for-byte; WebP quality 88",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "pronext/enterprise-application",
+      "route": "/experience/pronext",
+      "source": "02_Enterprise_Application.png",
+      "classification": "illustration; synthetic data; no client data",
+      "originalFormat": "png",
+      "display": {
+        "path": "code/public/assets/experience/pronext/enterprise-application.webp",
+        "gitBlob": "fab7a2ac16091bd89411da7ce7e33dbd234692ab"
+      },
+      "full": {
+        "path": "code/public/assets/experience/pronext/enterprise-application.png",
+        "gitBlob": "5017aea8a8031a968bf2c5b808dcd021e2516060"
+      },
+      "conversion": "PNG preserved byte-for-byte; WebP quality 88",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "pronext/workflow-automation",
+      "route": "/experience/pronext",
+      "source": "03_Workflow_Automation.png",
+      "classification": "illustration; synthetic data; no client data",
+      "originalFormat": "png",
+      "display": {
+        "path": "code/public/assets/experience/pronext/workflow-automation.webp",
+        "gitBlob": "ef890a4c8a181f050dc7eeb51fc0dfa2dd96ce33"
+      },
+      "full": {
+        "path": "code/public/assets/experience/pronext/workflow-automation.png",
+        "gitBlob": "1647463f224046e0bc526f5ea9e00edb07ae3efd"
+      },
+      "conversion": "PNG preserved byte-for-byte; WebP quality 88",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "pronext/governance-security",
+      "route": "/experience/pronext",
+      "source": "04_Governance_and_Security.png",
+      "classification": "illustration; synthetic data; no client data",
+      "originalFormat": "png",
+      "display": {
+        "path": "code/public/assets/experience/pronext/governance-security.webp",
+        "gitBlob": "5cd15aaf0c3b4e158ecc61f518b5f223fccd3368"
+      },
+      "full": {
+        "path": "code/public/assets/experience/pronext/governance-security.png",
+        "gitBlob": "ca4494b709d14a39c104b2ae2c464f2c8b8e1b77"
+      },
+      "conversion": "PNG preserved byte-for-byte; WebP quality 88",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "pronext/best-practices",
+      "route": "/experience/pronext",
+      "source": "05_Power_Platform_Best_Practices.png",
+      "classification": "illustration; synthetic data; no client data",
+      "originalFormat": "png",
+      "display": {
+        "path": "code/public/assets/experience/pronext/best-practices.webp",
+        "gitBlob": "ca26a43b844cb55535713d2e07004561f8b0e735"
+      },
+      "full": {
+        "path": "code/public/assets/experience/pronext/best-practices.png",
+        "gitBlob": "a3c6e74c95a2110a8bbdbaf76a1839f257d6021e"
+      },
+      "conversion": "PNG preserved byte-for-byte; WebP quality 88",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "ita/ce235",
+      "route": "/experience/ita",
+      "source": "print_siteCE235.webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/ita/ce235.webp",
+        "gitBlob": "6d0ac941af3020d567b89ce9f21639f87480abe6"
+      },
+      "full": {
+        "path": "code/public/assets/experience/ita/ce235.png",
+        "gitBlob": "61345500c5491f2ff2a948a5730f8282fc5236d8"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "ita/nv-quantum-lab",
+      "route": "/experience/ita",
+      "source": "print_NVQuantumLab.webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/ita/nv-quantum-lab.webp",
+        "gitBlob": "bde0ba26994ce3ca0d4554997d13188b2ec9047e"
+      },
+      "full": {
+        "path": "code/public/assets/experience/ita/nv-quantum-lab.png",
+        "gitBlob": "a2f6d93504416697bf7f02afd172425fea42b410"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "ufrgs/metcompb",
+      "route": "/experience/ufrgs",
+      "source": "print_siteMetCompB.webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/ufrgs/metcompb.webp",
+        "gitBlob": "367fd2a2dd3485c7e1a33aa653c6d420ff19ceb3"
+      },
+      "full": {
+        "path": "code/public/assets/experience/ufrgs/metcompb.png",
+        "gitBlob": "810ceca08e045f97d36670508037bbeb2cd3d1d7"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "ufrgs/cities-comparison",
+      "route": "/experience/ufrgs",
+      "source": "print_siteCitiesComparing.webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/ufrgs/cities-comparison.webp",
+        "gitBlob": "a41538449b64a537172ff9aea8e6f5d36116118d"
+      },
+      "full": {
+        "path": "code/public/assets/experience/ufrgs/cities-comparison.png",
+        "gitBlob": "a1b1904a2ef4bf7b183d7151643a17006578eeea"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "foton/research-hub",
+      "route": "/experience/foton",
+      "source": "print_siteFoton_ResearchHub(1).webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/foton/research-hub.webp",
+        "gitBlob": "f6ff143517a78565701c2111dd6df1dfa859e0be"
+      },
+      "full": {
+        "path": "code/public/assets/experience/foton/research-hub.png",
+        "gitBlob": "3e1adc40df77e56583a45a04f81bebad655521c4"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "foton/researchflow",
+      "route": "/experience/foton",
+      "source": "print_siteFoton_ResearchFlow(1).webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/foton/researchflow.webp",
+        "gitBlob": "740dc9e48053381afc5e1a7aa68f09de9803246c"
+      },
+      "full": {
+        "path": "code/public/assets/experience/foton/researchflow.png",
+        "gitBlob": "acd5ea688cfd1efb041c1fc25faf8e1e449a9ec6"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "foton/foundation",
+      "route": "/experience/foton",
+      "source": "print_siteFoton2(1).webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/foton/foundation.webp",
+        "gitBlob": "d82c6b04c19025dc55fc3c4f63bed18cfff4e39c"
+      },
+      "full": {
+        "path": "code/public/assets/experience/foton/foundation.png",
+        "gitBlob": "48e8bea4eaf92451471b9339bf5d0bf11960d531"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    },
+    {
+      "id": "foton/quantum-manifesto",
+      "route": "/experience/foton",
+      "source": "print_siteFoton3(1).webp",
+      "classification": "author-provided screenshot",
+      "originalFormat": "webp",
+      "display": {
+        "path": "code/public/assets/experience/foton/quantum-manifesto.webp",
+        "gitBlob": "128d2d65026de1980ef8e4aa5d46422468481551"
+      },
+      "full": {
+        "path": "code/public/assets/experience/foton/quantum-manifesto.png",
+        "gitBlob": "1b5854eaf8bf0f2a4301583a17cf8c9d637d3d86"
+      },
+      "conversion": "WebP preserved byte-for-byte; PNG decoded without resampling",
+      "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
+    }
+  ],
+  "excluded": "LinkedIn editor/profile screenshots are editorial references only, not public assets."
+}
