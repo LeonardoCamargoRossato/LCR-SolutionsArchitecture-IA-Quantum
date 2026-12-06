@@ -1,5 +1,98 @@
 import type { Project } from '../domain/models/Project'
 
+const assetRoot = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}assets/projects/operational-excellence/`
+
+const operationalExcellenceSlides = [
+  {
+    id: 'operational-excellence-02-scopus-current-results',
+    stem: 'operational-excellence-02-scopus-current-results',
+    caption: 'Scopus screening dashboard — current results',
+    captionPt: 'Painel de triagem Scopus — resultados atuais',
+    altText: 'Scopus review dashboard showing the current record and screening counts with publication year and thematic area charts',
+    altTextPt: 'Painel da revisão Scopus com contagens atuais de registros e triagem, gráfico de ano de publicação e áreas temáticas',
+  },
+  {
+    id: 'operational-excellence-03-scopus-unique-records',
+    stem: 'operational-excellence-03-scopus-unique-records',
+    caption: 'Scopus screening — unique records and descriptive charts',
+    captionPt: 'Triagem Scopus — registros únicos e gráficos descritivos',
+    altText: 'Scopus screening dashboard showing unique records, publication years, subject areas, and first-author and journal countries',
+    altTextPt: 'Painel da triagem Scopus com registros únicos, anos de publicação, áreas temáticas e países do primeiro autor e do periódico',
+  },
+  {
+    id: 'operational-excellence-04-screening-candidates',
+    stem: 'operational-excellence-04-screening-candidates',
+    caption: 'Scopus screening — candidates for staged review',
+    captionPt: 'Triagem Scopus — candidatos à revisão em etapas',
+    altText: 'Scopus review charts for a candidate set, with publication year, topic, first-author country, and journal country distributions',
+    altTextPt: 'Gráficos da revisão Scopus para um conjunto candidato, com distribuições por ano, tema, país do primeiro autor e país do periódico',
+  },
+  {
+    id: 'operational-excellence-05-seminar-workpaper',
+    stem: 'operational-excellence-05-seminar-workpaper',
+    caption: 'UNIFESP seminar workpaper — research overview',
+    captionPt: 'WorkPaper do seminário UNIFESP — visão geral da pesquisa',
+    altText: 'UNIFESP seminar workpaper summarizing the research question, preliminary review workflow, methods, and areas under investigation',
+    altTextPt: 'WorkPaper do seminário UNIFESP com pergunta de pesquisa, fluxo preliminar da revisão, métodos e áreas investigadas',
+  },
+  {
+    id: 'operational-excellence-06-research-glossary',
+    stem: 'operational-excellence-06-research-glossary',
+    caption: 'Research glossary and key concepts',
+    captionPt: 'Glossário da pesquisa e conceitos fundamentais',
+    altText: 'Research glossary page with searchable concepts, categories, definitions, and their application in the review',
+    altTextPt: 'Página do glossário da pesquisa com busca de conceitos, categorias, definições e aplicações na revisão',
+  },
+  {
+    id: 'operational-excellence-07-screening-dashboard-navigation',
+    stem: 'operational-excellence-07-screening-dashboard-navigation',
+    caption: 'Research platform — screening dashboard navigation',
+    captionPt: 'Plataforma de pesquisa — navegação do painel de triagem',
+    altText: 'Research platform with its navigation drawer open beside the screening results dashboard',
+    altTextPt: 'Plataforma de pesquisa com o menu de navegação aberto ao lado do painel de resultados da triagem',
+  },
+] as const
+
+const operationalExcellenceGallery = operationalExcellenceSlides.map((slide, index) => {
+  const webp = `${assetRoot}WebP/${slide.stem}.webp`
+  const png = `${assetRoot}PNG/${slide.stem}.png`
+  return {
+    id: slide.id,
+    image: {
+      id: slide.id,
+      url: webp,
+      path: webp,
+      name: slide.caption,
+      mimeType: 'image/webp',
+      category: 'Projects' as const,
+      altText: slide.altText,
+      imageType: 'real-screenshot' as const,
+      previewUrl: webp,
+      thumbnailUrl: webp,
+      cardUrl: webp,
+      fullUrl: png,
+    },
+    caption: slide.caption,
+    captionPt: slide.captionPt,
+    altText: slide.altText,
+    altTextPt: slide.altTextPt,
+    previewUrl: webp,
+    thumbnailUrl: webp,
+    cardUrl: webp,
+    fullUrl: png,
+    downloadName: `${slide.stem}.png`,
+    imageClassification: 'real-screenshot' as const,
+    order: index + 2,
+    sortOrder: index + 2,
+    visible: true,
+    placement: 'more' as const,
+    source: 'more' as const,
+  }
+})
+
+const coverWebp = `${assetRoot}WebP/operational-excellence-01-research-hero.webp`
+const coverPng = `${assetRoot}PNG/operational-excellence-01-research-hero.png`
+
 /** Independent case study for the UNIFESP Operational Excellence research in progress. */
 export const operationalExcellenceProject: Project = {
   id: 'operational-excellence',
@@ -8,7 +101,21 @@ export const operationalExcellenceProject: Project = {
   subtitle: 'Quantum Computing & Operational Excellence — Scientific Research',
   category: 'Operational Excellence / Quantitative Research',
   status: 'Research in Progress',
-  imageType: 'illustrative-placeholder',
+  coverImage: {
+    id: 'operational-excellence-01-research-hero',
+    url: coverWebp,
+    path: coverWebp,
+    name: 'Operational Excellence research overview',
+    mimeType: 'image/webp',
+    category: 'Projects',
+    altText: 'Operational Excellence in Quantum Technologies research overview and project hero',
+    imageType: 'real-screenshot',
+    previewUrl: coverWebp,
+    thumbnailUrl: coverWebp,
+    cardUrl: coverWebp,
+    fullUrl: coverPng,
+  },
+  imageType: 'real-screenshot',
   description: 'Ongoing UNIFESP research investigating the relationship between operational excellence and quantum technologies, including how operational practices may support quantum technology industrialization and how quantum technologies may affect management models.',
   technologies: ['Structured Literature Review', 'Scopus', 'Web of Science Core Collection', 'Search Equation Design', 'Bibliographic Screening', 'Quantitative Analysis', 'Data Visualization'],
   sections: {
@@ -56,7 +163,7 @@ export const operationalExcellenceProject: Project = {
     ],
   },
   links: {},
-  gallery: [],
+  gallery: operationalExcellenceGallery,
   order: 6,
   sortOrder: 6,
   visible: true,

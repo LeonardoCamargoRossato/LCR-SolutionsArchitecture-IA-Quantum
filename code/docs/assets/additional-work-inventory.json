@@ -20,7 +20,7 @@
     1,
     1,
     1,
-    0,
+    7,
     8,
     1,
     1,
@@ -507,11 +507,87 @@
       "path": "public/assets/projects/lcr-portfolio/lcr-portfolio-identity.svg",
       "gitBlob": "d5b52722a8816977caba4f42c6b3d208f238f365",
       "bytes": 1768
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/PNG/operational-excellence-01-research-hero.png",
+      "gitBlob": "e7b5b34907da7c493d44b9bb022d5d35ad63ae7d",
+      "bytes": 541958
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/PNG/operational-excellence-02-scopus-current-results.png",
+      "gitBlob": "7487474b5bac0de748b4abd0e8f25a26150009c9",
+      "bytes": 524164
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/PNG/operational-excellence-03-scopus-unique-records.png",
+      "gitBlob": "9aa06e3f855c78f502357286db43185d60d3f586",
+      "bytes": 503319
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/PNG/operational-excellence-04-screening-candidates.png",
+      "gitBlob": "156909d2bd971b7863de8bcf4fb9132c15a78d68",
+      "bytes": 428060
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/PNG/operational-excellence-05-seminar-workpaper.png",
+      "gitBlob": "ebd88523fe4fa646a654d65de36c064baa4ac736",
+      "bytes": 890585
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/PNG/operational-excellence-06-research-glossary.png",
+      "gitBlob": "1100c2b847ab03d5750e34256a4d99a667a0670c",
+      "bytes": 611403
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/PNG/operational-excellence-07-screening-dashboard-navigation.png",
+      "gitBlob": "667bc918abd76d6f49149e5fcc33030c10ebf856",
+      "bytes": 735689
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/WebP/operational-excellence-01-research-hero.webp",
+      "gitBlob": "8e1a7f3a97cc01adb438564c1469f4d63e1eb4b7",
+      "bytes": 60100
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/WebP/operational-excellence-02-scopus-current-results.webp",
+      "gitBlob": "85e5e3f51c4b0126c4eb7b37995a43ab5c9c9a90",
+      "bytes": 70072
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/WebP/operational-excellence-03-scopus-unique-records.webp",
+      "gitBlob": "ae442db80c6b8fedabf2cd1b90da327eacc4bf2a",
+      "bytes": 62382
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/WebP/operational-excellence-04-screening-candidates.webp",
+      "gitBlob": "a2f0b8e9b995c6c0ece9cffa54e92f8594bcf683",
+      "bytes": 53340
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/WebP/operational-excellence-05-seminar-workpaper.webp",
+      "gitBlob": "58bda4231c33eb1f763bd9da5fb38a346dd43f9b",
+      "bytes": 117758
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/WebP/operational-excellence-06-research-glossary.webp",
+      "gitBlob": "f12b170f48638c71204be89c8f9c556bd32e50db",
+      "bytes": 103086
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/WebP/operational-excellence-07-screening-dashboard-navigation.webp",
+      "gitBlob": "fef3545712f038d9c91b84faf8d23e2f00d5d21b",
+      "bytes": 98746
+    },
+    {
+      "path": "public/assets/projects/operational-excellence/originals/printExecelenciaOperacional6.jpg",
+      "gitBlob": "a8ee0eacc7575120f278121f57ed55304e6758f4",
+      "bytes": 145738
     }
   ],
   "notes": [
     "Existing CE235 full WebP assets are approved originals for zoom; no new PNG synthesized.",
     "Existing legacy project paths retained to avoid duplicates; exact BASE_URL paths.",
-    "MetCompB inherits the two published UFRGS affiliations from Cities Comparing."
+    "MetCompB inherits the two published UFRGS affiliations from Cities Comparing.",
+    "Operational Excellence: the six supplied WebP screenshots are retained byte-for-byte as ordered previews; the supplied JPEG source is retained in originals/ and has a WebP preview. All seven slides have full-resolution PNG viewer/download variants. The ordered captions and file mapping are part of operationalExcellenceProject.ts."
   ]
 }
