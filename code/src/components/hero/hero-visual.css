@@ -1140,6 +1140,15 @@
   .portfolio-home .hero-graph-field--v5 .hero-v4-hamnet-scene { top: 22%; }
 }
 @media (max-width: 600px) {
+  .portfolio-home .hero-v3 .hero-scientific-description > span {
+    display: block;
+    white-space: normal;
+  }
+  .portfolio-home .hero-v3 .hero-scientific-description {
+    max-width: 100%;
+    font-size: 11px;
+    overflow-wrap: break-word;
+  }
   .portfolio-home .hero-v3 .hero-description {
     font-size: clamp(12.5px, 3.5vw, 14px);
     line-height: 1.58;
