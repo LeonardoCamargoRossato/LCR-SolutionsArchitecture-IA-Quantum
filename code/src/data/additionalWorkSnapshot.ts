@@ -8,7 +8,7 @@ export const additionalWorkSnapshot: readonly Project[] = [
   {
     "id": "hamlet",
     "slug": "hamlet",
-    "title": "Hamlet — Narrative Universe",
+    "title": "Hamlet AI",
     "subtitle": "RAG-Powered Knowledge & Content Platform",
     "category": "Applied AI / RAG / Knowledge Systems",
     "status": "Live Project",
