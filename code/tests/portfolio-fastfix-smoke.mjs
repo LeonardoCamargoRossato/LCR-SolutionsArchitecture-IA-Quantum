@@ -56,13 +56,13 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.more-projects-grid .project-card').length === 7)
   assert.equal((await more.innerText()).trim(), 'Read more')
 
-  await page.goto(base + '#/projects/cities-comparing')
-  await page.locator('.case-story-hero h1').waitFor()
+  await page.goto(base + '#/projects/cities-comparing', { waitUntil: 'networkidle' })
+  await page.locator('.case-story-hero h1').waitFor({ state: 'visible' })
   const citiesText = await page.locator('.case-story-hero').innerText()
   assert(!/SQL|PostgreSQL|CRUD/.test(citiesText), 'Cities Comparison must not claim SQL/database use')
 
-  await page.goto(base + '#/projects/operational-excellence')
-  await page.locator('.case-story-hero h1').waitFor()
+  await page.goto(base + '#/projects/operational-excellence', { waitUntil: 'networkidle' })
+  await page.locator('.case-story-hero h1').waitFor({ state: 'visible' })
   assert.match(await page.locator('.case-story-hero h1').innerText(), /Operational Excellence/)
   assert.equal(await page.locator('.not-found').count(), 0, 'Operational Excellence route must resolve')
   assert.match((await page.locator('main').innerText()).toLowerCase(), /research in progress|research workflow/)
@@ -75,8 +75,8 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.more-projects-grid .project-card').length === 10)
   assert.equal((await page.locator('.additional-work-toggle').innerText()).trim(), 'Ver menos')
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), 'Mobile layout must not overflow horizontally')
-  await page.goto(base + '#/projects/operational-excellence')
-  await page.locator('.case-story-hero h1').waitFor()
+  await page.goto(base + '#/projects/operational-excellence', { waitUntil: 'networkidle' })
+  await page.locator('.case-story-hero h1').waitFor({ state: 'visible' })
   assert.equal(await page.locator('.not-found').count(), 0)
   console.log('PASS FastFix portfolio smoke: order, collapse, tags, Cities content, Operational Excellence route, PT-BR and mobile')
 } finally {
