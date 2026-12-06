@@ -40,15 +40,18 @@
     margin-top: clamp(30px, 4.5vw, 38px);
     margin-bottom: 56px;
     overflow: visible;
+    padding-bottom: 52px;
+    box-sizing: content-box;
   }
+  .portfolio-home .hero-graph-field--v5 .hero-v4-stage-marker { bottom: 58px; }
   .portfolio-home .hero-graph-field--v5 .hero-v5-stage-selector {
     top: auto;
-    bottom: -44px;
+    bottom: 8px;
     height: 32px;
     box-sizing: border-box;
     right: auto;
-    left: 46px;
-    transform: none;
+    left: calc(50% + 19px);
+    transform: translateX(-50%);
     display: flex;
     width: max-content;
     max-width: calc(100% - 56px);
@@ -63,9 +66,9 @@
   }
   .portfolio-home .hero-graph-field--v5 .hero-graph-motion-control {
     top: auto;
-    left: 8px;
+    left: calc(50% - 134px);
     right: auto;
-    bottom: -44px;
+    bottom: 8px;
     width: 34px;
     height: 34px;
     padding: 0;
