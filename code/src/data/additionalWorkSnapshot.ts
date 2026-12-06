@@ -93,7 +93,7 @@ export const additionalWorkSnapshot: readonly Project[] = [
     "isAcademic": false,
     "translations": {
       "pt-BR": {
-        "title": "Hamlet — Universo Narrativo",
+        "title": "Hamlet AI",
         "subtitle": "Plataforma de Conhecimento e Conteúdo com RAG",
         "category": "IA Aplicada / RAG / Sistemas de Conhecimento",
         "status": "Live Project",
@@ -436,8 +436,8 @@ export const additionalWorkSnapshot: readonly Project[] = [
     "slug": "embedded-control-platform",
     "title": "Embedded Control Platform",
     "category": "Embedded Systems / IoT",
-    "status": "Case Study in Progress",
-    "description": "Web-based system for controlling and monitoring sensors, actuators and electronic components, developed as part of a doctoral course at Instituto Tecnológico de Aeronáutica (ITA). The solution was built end-to-end, integrating physical hardware, ESP32 embedded logic, network communication and a web interface for real-time monitoring and control.",
+    "status": "Academic Project",
+    "description": "Historical academic prototype developed in a doctoral course at Instituto Tecnológico de Aeronáutica (ITA), integrating sensors, actuators, ESP32 embedded logic, network communication and a web interface. Presented as past work; current availability and support are not implied.",
     "technologies": [
       "ESP32",
       "Embedded Systems",
@@ -527,8 +527,8 @@ export const additionalWorkSnapshot: readonly Project[] = [
       "pt-BR": {
         "title": "Plataforma de Controle Embarcado",
         "category": "Sistemas Embarcados / IoT",
-        "status": "Case Study in Progress",
-        "description": "Sistema de controle e monitoramento de sensores, atuadores e componentes eletrônicos desenvolvido no contexto de uma disciplina do doutorado no Instituto Tecnológico de Aeronáutica (ITA). A solução foi construída de ponta a ponta, integrando hardware físico, lógica embarcada em ESP32, comunicação via rede e uma interface web para visualização e controle em tempo real.",
+        "status": "Academic Project",
+        "description": "Protótipo acadêmico histórico desenvolvido em uma disciplina de doutorado no Instituto Tecnológico de Aeronáutica (ITA), integrando sensores, atuadores, lógica embarcada em ESP32, comunicação em rede e uma interface web. É apresentado como trabalho anterior; não implica disponibilidade ou suporte atuais.",
         "technologies": [
           "ESP32",
           "Embedded Systems",
