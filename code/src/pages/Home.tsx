@@ -88,7 +88,7 @@ export function Home() {
               </p>
               <p className="hero-scientific-description">
                 {locale === 'pt-BR' ? (
-                  <>Minha formação em física e computação científica proporciona uma sólida base quantitativa,<br className="hero-scientific-break" /> complementada por pesquisas em tecnologias quânticas e problemas complexos.</>
+                  <><span>Minha formação em física e computação científica proporciona uma sólida base quantitativa,</span><br className="hero-scientific-break" /><span>usando técnicas de matemática e estatística aplicadas resultando em projetos de pesquisa e artigos internacionais.</span></>
                 ) : heroCopy.scientificDescription}
               </p>
             </div>

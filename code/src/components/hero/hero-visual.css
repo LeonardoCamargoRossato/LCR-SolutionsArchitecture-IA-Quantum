@@ -509,6 +509,7 @@
   line-height: 1.45;
   text-wrap: balance;
 }
+.portfolio-home .hero-v3 .hero-scientific-description > span { white-space: nowrap; }
 .portfolio-home .hero-v3-actions { margin-top: 8px; }
 .portfolio-home .hero-v3-actions .hero-specializations { margin-top: 0; }
 .portfolio-home .hero-v3-actions .hero-professional-details { margin-top: 14px; }

@@ -26,7 +26,7 @@ export const PORTFOLIO_HERO_CONTENT = {
     title: 'Engenheiro de IA & Desenvolvedor de Software',
     subtitle: 'Construindo Soluções Inteligentes.',
     description: 'Projeto e desenvolvo ferramentas e softwares inteligentes combinando inteligência artificial, engenharia de dados, RAG híbrido e arquitetura de sistemas.',
-    scientificDescription: 'Minha formação em física e computação científica proporciona uma sólida base quantitativa, complementada por pesquisas em tecnologias quânticas e problemas complexos.',
+    scientificDescription: 'Minha formação em física e computação científica proporciona uma sólida base quantitativa, usando técnicas de matemática e estatística aplicadas resultando em projetos de pesquisa e artigos internacionais.',
     education: 'Pesquisador de doutorado em Engenharia da Computação no ITA | Mestre e bacharel em Física.',
     experience: 'IA Aplicada e Automação Empresarial na ProNext e no Instituto Foton.',
     availability: 'Aberto a oportunidades profissionais.',
