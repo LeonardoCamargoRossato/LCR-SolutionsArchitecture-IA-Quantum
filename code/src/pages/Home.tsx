@@ -79,18 +79,18 @@ export function Home() {
         <div className="site-container hero-main hero-v3-layout">
           <div className="hero-v3-content">
             <div className="hero-v3-copy">
-              <div className="hero-title-block" data-reveal="down" style={{ '--reveal-delay': '80ms' } as CSSProperties}>
+              <div className="hero-title-block">
                 <HeroTypeTitle text={heroCopy.title} />
                 <p className="hero-identity-subtitle">{heroCopy.subtitle}</p>
               </div>
-              <p className="hero-description" data-reveal="left" style={{ '--reveal-delay': '170ms' } as CSSProperties}>
+              <p className="hero-description">
                 {heroCopy.description}
               </p>
               <p className="hero-scientific-description">{heroCopy.scientificDescription}</p>
             </div>
 
             <div className="hero-v3-actions">
-              <div className="hero-specializations tech-list" role="list" aria-label={locale === 'pt-BR' ? 'Especializações profissionais' : 'Professional specializations'} data-reveal="left" style={{ '--reveal-delay': '200ms' } as CSSProperties}>
+              <div className="hero-specializations tech-list" role="list" aria-label={locale === 'pt-BR' ? 'Especializações profissionais' : 'Professional specializations'}>
                 {heroCopy.tags.map((skill) => (
                   <span className="hero-skill-tag" role="listitem" key={skill.full} aria-label={skill.full} title={skill.full}>
                     <span className="hero-tag-full" aria-hidden="true">{skill.full}</span>
@@ -103,7 +103,7 @@ export function Home() {
                 <p><BriefcaseBusiness size={14} aria-hidden="true" />{heroCopy.experience}</p>
               </div>
               <p className="hero-availability"><span aria-hidden="true" />{heroCopy.availability}</p>
-              <div className="hero-actions" data-reveal="left" style={{ '--reveal-delay': '220ms' } as CSSProperties}>
+              <div className="hero-actions">
                 <a
                   className="button"
                   href="#projects"
