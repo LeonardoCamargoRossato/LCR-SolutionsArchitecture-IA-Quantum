@@ -526,6 +526,25 @@
   padding-block: 0;
   line-height: 1.2;
 }
+@media (max-width: 600px) {
+  .portfolio-home .hero-v3-actions .hero-actions .button {
+    min-height: 32px;
+    height: 32px;
+    padding-block: 0;
+  }
+  .portfolio-home .hero-graph-field--v5 .hero-v5-stage-selector {
+    top: auto;
+    right: 50%;
+    bottom: 8px;
+    left: auto;
+    transform: translateX(50%);
+  }
+  .portfolio-home .hero-graph-field--v5 .hero-graph-motion-control {
+    right: auto;
+    left: 12px;
+    bottom: 8px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-graph-field *, .hero-graph-field *::before, .hero-graph-field *::after {
     animation: none !important;
