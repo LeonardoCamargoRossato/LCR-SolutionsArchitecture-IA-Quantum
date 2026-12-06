@@ -103,7 +103,7 @@ export async function verifyAdditionalWork(browser,base,expected,mode,device,the
    await page.waitForFunction(()=>document.querySelectorAll('.more-projects-grid .project-card').length===10)
    assert.equal(await page.locator('.additional-work-toggle').innerText(),locale==='pt-BR'?'Ver menos':'Show less')
    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),inventory.order.map(s=>'#/projects/'+s))
-   const offscreen=await cards.evaluateAll(nodes=>nodes.getBoundingClientRect().top>=innerHeight)
+   const offscreen=await cards.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top>=innerHeight))
    for(let i=0;i<Math.min(expected.length,7);i++)if(offscreen[i]&&expected[i].locales[locale].slides[0])assert(!requests.some(u=>new URL(u).pathname===expected[i].locales[locale].slides[0].src),'Offscreen additional cover requested')
    for(let i=0;i<expected.length;i++){
      const p=expected[i],copy=p.locales[locale],card=cards.nth(i)
