@@ -12,7 +12,7 @@ export function ExperiencePage() {
   const { locale } = useI18n()
   const { content } = useSiteContent()
   const item = professionalExperiences(localizedAbout(content.about, locale).experiences, locale)
-    .find(row => row.id === (id === 'foton' ? 'foton-cto' : id))
+    .find(row => row.id === (id === 'foton' ? 'foton-cto' : id === 'lacq-feynman' ? 'quantum-leagues' : id))
   if (!item) return <NotFound />
   const pt = locale === 'pt-BR'
   return <main className="experience-full-page">

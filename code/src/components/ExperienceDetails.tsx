@@ -67,6 +67,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
           <div className="experience-related-copy">
             {project.private && <small>{pt ? 'Plataforma privada' : 'Private Platform'}</small>}
             <strong>{project.title}</strong><p>{project.description}</p>
+            {full && project.publicUrl && <a className="button button-secondary" href={project.publicUrl} target="_blank" rel="noopener noreferrer">{pt ? "Conhecer o projeto" : "Explore project"} <ExternalLink size={14} aria-hidden="true"/></a>}
             {project.illustrative && <small className="experience-illustrative">{pt ? 'Exemplo ilustrativo — dados fictícios, sem dados de clientes.' : 'Illustrative example — synthetic data, no client data.'}</small>}
           </div>
         </>
