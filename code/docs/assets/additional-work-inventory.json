@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "8b069c2a47c5cae8d30e8e04ac905b403d540d18",
+  "sourceCommit": "e77b633a4edc7b2ef11400ba2569d390e047944f",
   "mainReference": "67e8877b02fc23352306f75c04a40f4085b1f716",
   "order": [
     "hamlet",
     "webseer",
-    "lcr-researchhub",
-    "lcr-portfolio",
     "metcompb-landing-page",
     "speaker-portfolio",
     "quantum-education-apps",
+    "operational-excellence",
     "ce235-real-time-systems",
+    "lcr-portfolio",
+    "lcr-researchhub",
     "embedded-control-platform"
   ],
   "slides": [
@@ -19,9 +20,10 @@
     1,
     1,
     1,
-    1,
-    1,
+    0,
     8,
+    1,
+    1,
     1
   ],
   "excluded": [
