@@ -6802,3 +6802,10 @@ a.case-institution-logo:hover {
 /* Native demand images keep their existing box but do not display broken-image
    icons or text before an actual viewport admission. */
 img[data-demand-pending='true'] { opacity: 0; }
+
+
+.additional-work-toggle-wrap { display:flex; justify-content:center; margin:1.5rem auto 0; }
+.additional-work-toggle { min-height:2.75rem; padding:.65rem 1.25rem; border:1px solid var(--border,rgba(120,140,170,.35)); border-radius:999px; background:transparent; color:var(--text); font:inherit; font-weight:600; cursor:pointer; transition:background-color 160ms ease,border-color 160ms ease,transform 160ms ease; }
+.additional-work-toggle:hover { background:var(--surface,rgba(120,140,170,.08)); border-color:var(--accent,currentColor); }
+.additional-work-toggle:focus-visible { outline:3px solid var(--accent,#2878d0); outline-offset:3px; }
+@media(max-width:680px) { .additional-work-toggle { min-width:8rem; } }

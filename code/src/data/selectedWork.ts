@@ -72,7 +72,7 @@ export const selectedWorkCatalog: ReadonlyArray<Entry> = [
     category: 'Data Engineering / Quantitative Research',
     status: 'Research Software',
     description: 'A research and data platform originating in MSc research in Physics and Econophysics at UFRGS. The project brings together reproducible data pipelines, ETL, statistical analysis, mathematical optimization, clustering and interactive visualization for comparative research.',
-    technologies: ['Data Engineering', 'ETL', 'Python', 'SQL', 'Statistical Analysis', 'Optimization', 'Clustering', 'Interactive Visualization'],
+    technologies: ['Data Engineering', 'ETL', 'Python', 'Statistical Analysis', 'Optimization', 'Clustering', 'Interactive Visualization'],
     links: {
       liveUrl: 'https://leonardocamargorossato.github.io/CitiesComparing-ResearchPlatform/',
       researchUrl: 'https://analysis-socioeconomic-indicators.streamlit.app/',
@@ -86,7 +86,7 @@ export const selectedWorkCatalog: ReadonlyArray<Entry> = [
         category: 'Engenharia de Dados / Pesquisa Quantitativa',
         status: 'Research Software',
         description: 'Plataforma de pesquisa e dados originada no mestrado em Física e Econofísica na UFRGS. O projeto reúne pipelines reprodutíveis, ETL, análise estatística, otimização matemática, clustering e visualização interativa para pesquisa comparativa.',
-        technologies: ['Engenharia de Dados', 'ETL', 'Python', 'SQL', 'Análise Estatística', 'Otimização', 'Clustering', 'Visualização Interativa'],
+        technologies: ['Engenharia de Dados', 'ETL', 'Python', 'Análise Estatística', 'Otimização', 'Clustering', 'Visualização Interativa'],
       },
     },
     media: {

@@ -8,7 +8,7 @@ const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port'
   env: process.env, stdio: 'ignore', detached: true,
 })
 const MAIN = ['Foton Technology Ecosystem', 'AnimeFinder', 'Cities Comparison']
-const MORE = ['Hamlet', 'WebSeer', 'LCR ResearchHub', 'LCR Portfolio', 'MetCompB']
+const MORE = ['Hamlet AI', 'WebSeer', 'MetCompB — Scientific Computing Archive', 'Speaking Portfolio', 'Quantum Education & Games', 'Operational Excellence', 'CE235 — Real-Time Systems & Telemetry']
 const H1 = 'AI Engineering & Software Development'
 const SUBTITLE = 'Building Intelligent Solutions.'
 const report = { tests: [], failures: [] }
@@ -59,10 +59,10 @@ async function checkHomepage(page, label) {
     return !!el && Number(getComputedStyle(el).opacity) > .98
   }, null, { timeout: 4000 })
   assert.deepEqual(info.mainCards, MAIN)
-  assert.equal(info.moreCards[0]?.includes(MORE[0]), true)
-  assert.equal(info.moreCards[1]?.includes(MORE[1]), true)
-  assert.equal(info.moreCards[2]?.includes(MORE[2]), true)
-  assert.equal(info.moreCards[3]?.includes(MORE[3]), true)
+  const expectedMore = info.locale === 'pt-BR'
+    ? ['Hamlet AI', 'WebSeer', 'MetCompB — Acervo de Computação Científica', 'Portfólio de Palestras', 'Educação Quântica & Jogos', 'Operational Excellence', 'CE235 — Sistemas de Tempo Real & Telemetria']
+    : MORE
+  assert.deepEqual(info.moreCards, expectedMore)
   assert.equal(new Set([...info.mainCards, ...info.moreCards]).size, info.mainCards.length + info.moreCards.length)
   assert.deepEqual(info.specializations, info.locale === 'pt-BR' ? ['LLMs e Agentes de IA','RAG e Recuperação Híbrida','Dados e Otimização','Computação Quântica'] : ['LLMs & AI Agents', 'RAG & Hybrid Retrieval', 'Data & Optimization', 'Quantum Computing'])
   assert(info.homeSeo.includes(expectedH1), 'SEO reverted after loading remote content: '+info.homeSeo)
@@ -102,13 +102,14 @@ async function testViewport(name, viewport, reducedMotion) {
   await checkHomepage(page, name+'-reload')
 
   // Case routes must continue to work using the shared existing components.
-  for (const slug of ['animefinder', 'hamlet', 'foton-hub', 'cities-comparing', 'webseer', 'lcr-researchhub', 'lcr-portfolio']) {
+  for (const slug of ['animefinder', 'hamlet', 'foton-hub', 'cities-comparing', 'webseer', 'lcr-researchhub', 'lcr-portfolio', 'operational-excellence']) {
     await page.goto(base + '#/projects/' + slug, { waitUntil: 'domcontentloaded' })
     await page.locator('.case-story-hero h1').waitFor({ timeout: 16000 })
     assert(!(await page.locator('.not-found').count()), 'Case is missing: '+slug)
     const found = await page.locator('.case-story-hero h1').innerText()
     if(slug === 'animefinder') assert(found.includes('AnimeFinder'))
     if(slug === 'hamlet') assert(found.includes('Hamlet'))
+    if(slug === 'operational-excellence') assert(found.includes('Operational Excellence'))
     const seo = await page.title()
     assert(seo.includes('Leonardo Camargo Rossato'), 'SEO case title not updated: '+seo)
     if(slug === 'animefinder') {

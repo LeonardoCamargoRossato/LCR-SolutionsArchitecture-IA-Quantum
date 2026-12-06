@@ -52,11 +52,11 @@ console.log('PASS: 27 selected-case asset blobs; 9 Cities slides and 6 Foton sli
 
 const additional=JSON.parse(await readFile('docs/assets/additional-work-inventory.json','utf8'))
 assert.equal(additional.files.length,95)
-assert.deepEqual(additional.slides,[1,10,1,1,1,1,1,8,1])
+assert.deepEqual(additional.slides,[1,10,1,1,1,0,8,1,1,1])
 for(const item of additional.files){
   const bytes=await readFile(item.path)
   assert.equal(bytes.length,item.bytes,item.path)
   const blob=createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')
   assert.equal(blob,item.gitBlob,'Additional Work Git blob mismatch: '+item.path)
 }
-console.log('PASS: 93 approved Additional Work asset blobs, 7 projects, 23 slides.')
+console.log('PASS: 95 approved Additional Work asset blobs and updated 10-project gallery inventory.')

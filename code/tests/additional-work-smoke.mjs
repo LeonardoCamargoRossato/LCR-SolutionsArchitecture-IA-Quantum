@@ -16,10 +16,11 @@ export async function prepareAdditionalWork(browser,base){
    const expected=await page.evaluate(async base=>{
      const {getAdditionalWork,getAdditionalInstitutions}=await import(base+'src/data/additionalWork.ts')
      const {localizedProject,localizedProjectStatus}=await import(base+'src/i18n/content.ts')
+     const {projectCompetencies}=await import(base+'src/data/projectCompetencies.ts')
      const {buildProjectCarouselImages}=await import(base+'src/estruturas-padroes/carrossel-projetos/carousel-images.ts')
      return getAdditionalWork().map(p=>({slug:p.slug,id:p.id,locales:Object.fromEntries(['en-US','pt-BR'].map(l=>{
        const c=localizedProject(p,l)
-       return [l,{title:c.title,subtitle:c.subtitle,description:c.description,category:c.category,status:localizedProjectStatus(c.status,l),technologies:c.technologies.slice(0,4),links:c.links,reportPdfUrl:c.reportPdfUrl,sections:c.sections,slides:buildProjectCarouselImages(c)}]
+       return [l,{title:c.title,subtitle:c.subtitle,description:c.description,category:c.category,status:localizedProjectStatus(c.status,l),competencies:projectCompetencies[p.slug][l],links:c.links,reportPdfUrl:c.reportPdfUrl,sections:c.sections,slides:buildProjectCarouselImages(c)}]
      })),logos:getAdditionalInstitutions(p.id)}))
    },base)
    assert.deepEqual(expected.map(p=>p.slug),inventory.order)
@@ -93,11 +94,17 @@ export async function verifyAdditionalWork(browser,base,expected,mode,device,the
    await page.goto(base+'#/?portal=skip')
    const cards=page.locator('.more-projects-grid .project-card')
    await cards.first().waitFor({state:'attached',timeout:30000})
-   assert.equal(await cards.count(),inventory.order.length)
    await page.waitForFunction(({theme,locale})=>document.documentElement.dataset.theme===theme&&document.documentElement.lang===locale,{theme,locale})
+   assert.equal(await cards.count(),7,'Seven additional cards must start visible')
+   assert.equal(await page.locator('.additional-work-toggle').innerText(),locale==='pt-BR'?'Ver mais':'Read more')
+   const prematureHiddenRequests=expected.slice(7).flatMap(p=>p.locales[locale].slides).flatMap(slide=>[slide.src,slide.fullSrc,slide.thumbnailSrc,slide.previewSrc].filter(Boolean))
+   assert(!requests.some(url=>prematureHiddenRequests.includes(new URL(url).pathname)),'Collapsed project images were requested before expansion')
+   await page.locator('.additional-work-toggle').click()
+   await page.waitForFunction(()=>document.querySelectorAll('.more-projects-grid .project-card').length===10)
+   assert.equal(await page.locator('.additional-work-toggle').innerText(),locale==='pt-BR'?'Ver menos':'Show less')
    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),inventory.order.map(s=>'#/projects/'+s))
    const offscreen=await cards.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top>=innerHeight))
-   for(let i=0;i<expected.length;i++)if(offscreen[i])assert(!requests.some(u=>new URL(u).pathname===expected[i].locales[locale].slides[0].src),'Offscreen additional cover requested')
+   for(let i=0;i<Math.min(expected.length,7);i++)if(offscreen[i]&&expected[i].locales[locale].slides[0])assert(!requests.some(u=>new URL(u).pathname===expected[i].locales[locale].slides[0].src),'Offscreen additional cover requested')
    for(let i=0;i<expected.length;i++){
      const p=expected[i],copy=p.locales[locale],card=cards.nth(i)
      assert.equal(await card.locator('h3').innerText(),copy.title)
@@ -105,10 +112,17 @@ export async function verifyAdditionalWork(browser,base,expected,mode,device,the
      assert.equal(await card.locator('.project-status').innerText(),copy.status)
      if(copy.subtitle)assert.equal(await card.locator('.project-subtitle').innerText(),copy.subtitle)
      assert.equal(await card.locator('.project-description').innerText(),copy.description.replace(/<[^>]*>/g,' ').trim())
-     assert.deepEqual(await card.locator('.tech-list span').allTextContents(),copy.technologies)
+     assert.deepEqual(await card.locator('.tech-list span').allTextContents(),copy.competencies)
+     assert.equal(copy.competencies.length,3,'Every card must expose exactly three editorial competencies')
      await card.scrollIntoViewIfNeeded()
-     const img=await loaded('.more-projects-grid .project-card:nth-child('+(i+1)+') img.progressive-image-main',copy.slides[0].src)
-     report.cards.push({slug:p.slug,image:img.url})
+     if(copy.slides.length){
+       const img=await loaded('.more-projects-grid .project-card:nth-child('+(i+1)+') img.progressive-image-main',copy.slides[0].src)
+       report.cards.push({slug:p.slug,image:img.url})
+     }else{
+       assert.equal(await card.locator('.project-image-placeholder').count(),1,'No unauthorized screenshot should be fabricated for '+p.slug)
+       assert.equal(await card.locator('img').count(),0,'No cover image exists for '+p.slug)
+       report.cards.push({slug:p.slug,image:null})
+     }
    }
    assert(!requests.some(u=>/\.png(?:$|\?)/i.test(u)),'Original loaded on cards')
    await page.locator('.more-projects-grid').screenshot({path:dir+'/'+name+'-home.png'})
@@ -168,10 +182,14 @@ export async function verifyAdditionalWork(browser,base,expected,mode,device,the
      report.cases.push({slug:p.slug,slides:items,logos:p.logos.length,links:copy.links})
      console.log('PASS Additional Work',name,p.slug,items.length,'slides; downloads byte-identical; local institutions')
      await page.goto(base+'#/?portal=skip');await cards.first().waitFor({state:'attached'})
+     if(await cards.count()===7){
+       await page.locator('.additional-work-toggle').click()
+       await page.waitForFunction(()=>document.querySelectorAll('.more-projects-grid .project-card').length===10)
+     }
    }
    assert.deepEqual(remote,[])
    assert.deepEqual(errors,[])
    if(mode.includes('no-config'))assert.deepEqual(backendRequests,[])
-   console.log('PASS Additional Work',name,'7 cards, 23 slides, no remote project image or institution requests')
+   console.log('PASS Additional Work',name,'10 catalogue cards; seven initially visible; no unauthorized remote assets')
  }finally{await page.unrouteAll({behavior:'wait'});await ctx.close();await writeFile(dir+'/'+name+'.json',JSON.stringify(report,null,2))}
 }

@@ -27,6 +27,7 @@ export function Home() {
   const { content, projects, selectedWork, additionalWork } = useSiteContent()
   const { locale, t } = useI18n()
   const [cvOpen, setCvOpen] = useState(false)
+  const [additionalWorkExpanded, setAdditionalWorkExpanded] = useState(false)
   const homeRef = useRef<HTMLElement>(null)
   const aboutMediaRef = useRef<HTMLDivElement>(null)
   const [aboutReferenceHeight, setAboutReferenceHeight] = useState<number | null>(null)
@@ -151,11 +152,19 @@ export function Home() {
             description={t('moreDescription')}
             reveal="left"
           />
-          <div className="more-projects-grid">
-            {moreProjects.map((project, index) => (
+          <div className="more-projects-grid" id="additional-work-list">
+            {moreProjects.slice(0, additionalWorkExpanded ? 10 : 7).map((project, index) => (
               <MoreProjectCard key={project.id} project={project} revealDelay={Math.min(index * 45, 225)} />
             ))}
           </div>
+          {moreProjects.length > 7 && (
+            <div className="additional-work-toggle-wrap">
+              <button type="button" className="additional-work-toggle" aria-expanded={additionalWorkExpanded}
+                aria-controls="additional-work-list" onClick={() => setAdditionalWorkExpanded((expanded) => !expanded)}>
+                {additionalWorkExpanded ? (locale === 'pt-BR' ? 'Ver menos' : 'Show less') : (locale === 'pt-BR' ? 'Ver mais' : 'Read more')}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

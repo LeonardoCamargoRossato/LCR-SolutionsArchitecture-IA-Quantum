@@ -45,13 +45,14 @@ print(json.dumps(rows))
 `,join(main,'public',diagram+'.png'),historicalWebp,'public/'+diagram+'.webp'],{encoding:'utf8'}))
  const servers=targets.slice(0,2).map(t=>spawn('npm',['run','preview','--','--host','127.0.0.1','--port',String(t.port),'--strictPort'],{cwd:t.cwd,stdio:'ignore',detached:true}))
 const report={mainSha:fixture.mainSha,candidateSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),comparisons:[],differences:[],network:[],authorized:[fixture.authorizedTextCorrection],diagramQuality,diagramOriginalSha256:createHash('sha256').update(historicalPng).digest('hex')}
-const routes=['','projects/foton-hub','projects/cities-comparing','projects/animefinder','projects/hamlet','projects/webseer','projects/metcompb-landing-page','projects/speaker-portfolio','projects/quantum-education-apps','projects/ce235-real-time-systems','projects/embedded-control-platform','workflow','about','admin','test-component-lab']
+const routes=['','projects/foton-hub','projects/cities-comparing','projects/animefinder','projects/hamlet','projects/webseer','projects/metcompb-landing-page','projects/speaker-portfolio','projects/quantum-education-apps','projects/operational-excellence','projects/ce235-real-time-systems','projects/embedded-control-platform','workflow','about','admin','test-component-lab']
 // The user-approved portfolio update intentionally changes the homepage,
 // Foton ecosystem case, Cities Comparison case and experience editorial. Keep
 // candidate/offline equality strict on these routes; only the comparison
 // against the historical main snapshot permits this documented delta.
-const authorizedEditorialRoutes=new Set(['','projects/foton-hub','projects/cities-comparing','about','projects/quantum-education-apps'])
+const authorizedEditorialRoutes=new Set(['','projects/foton-hub','projects/cities-comparing','about','projects/quantum-education-apps','projects/operational-excellence'])
 report.authorized.push({change:'Portfolio editorial update approved in PR #60',routes:[...authorizedEditorialRoutes].filter(route=>route!=='projects/quantum-education-apps'),scope:'main-candidate text, cards, links, controls and pixels; candidate-offline remains exact'})
+report.authorized.push({change:'Operational Excellence case and portfolio organization requested in PR #72',routes:['','projects/operational-excellence'],scope:'case content and intentionally reorganized home cards; candidate-offline remains exact'})
 report.authorized.push({change:'Quantum Education & Games case expansion requested in PR #67',routes:['projects/quantum-education-apps'],scope:'Bilingual case text, content sections and outbound public-game/teleport links; candidate-offline remains exact'})
 const normalized=v=>String(v??'').replace(/\s+/g,' ').trim()
 const approvedMainText=(v,route)=>!route||route==='about'||route==='projects/animefinder'
@@ -337,6 +338,14 @@ async function collect(browser,t,route,viewport,locale,theme){
    await page.goto(url)
    if(route.startsWith('projects/')){
      await page.locator('.case-story-hero').waitFor({timeout:30000})
+     if(route==='projects/cities-comparing'){
+       const caseText=await page.locator('.case-story-hero').innerText()
+       assert(!/SQL|PostgreSQL|CRUD/.test(caseText),'Cities Comparison must not claim SQL or database use')
+     }
+     if(route==='projects/webseer'){
+       const caseText=await page.locator('.case-story-hero').innerText()
+       assert(!/\bRAG\b|embedding|generative AI/i.test(caseText),'WebSeer must not claim unverified AI retrieval capabilities')
+     }
      // Wait for the main CMS refresh and its separate institution request;
      // offline candidate still writes its local content and projects cache.
      await page.waitForFunction(()=>localStorage.getItem('lcr-site-content-v2')&&localStorage.getItem('lcr-projects-v2'))
@@ -361,8 +370,34 @@ async function collect(browser,t,route,viewport,locale,theme){
      const controls=[...document.querySelectorAll('header button,main button,footer button')].filter(el=>el.getClientRects().length).map(el=>({text:clean(el.innerText),label:el.getAttribute('aria-label'),role:el.getAttribute('role'),disabled:el.disabled}))
      return {parts,links,cards,sections,controls,imageCount,galleryCount:document.querySelectorAll('.about-gallery-card').length,lang:document.documentElement.lang,theme:document.documentElement.dataset.theme,width:document.documentElement.scrollWidth,viewport:innerWidth,title:document.title}
    })
+   if(!route&&t.name!=='main'){
+     const initial=await page.evaluate(()=>({
+       selected:document.querySelectorAll('.selected-grid .project-card').length,
+       additional:document.querySelectorAll('.more-projects-grid .project-card').length,
+       tags:[...document.querySelectorAll('.selected-grid .project-card,.more-projects-grid .project-card')].map(card=>card.querySelectorAll('.tech-list span').length),
+       button:document.querySelector('.additional-work-toggle')?.innerText.trim(),
+       initiallyMountedImages:document.querySelectorAll('.more-projects-grid .project-card img').length
+     }))
+     assert.equal(initial.selected,3,'Selected Work must contain three cards')
+     assert.equal(initial.additional,7,'Seven additional cards must be visible initially')
+     assert(initial.tags.every(count=>count===3),'Every initially visible card must have exactly three competency tags')
+     assert(initial.button==='Read more'||initial.button==='Ver mais','Localized Read more control is missing')
+     const moreButton=page.locator('.additional-work-toggle')
+     await moreButton.click()
+     await page.waitForFunction(()=>document.querySelectorAll('.more-projects-grid .project-card').length===10)
+     assert.equal(await moreButton.innerText(),locale==='pt-BR'?'Ver menos':'Show less')
+     const expanded=await page.locator('.selected-grid .project-card,.more-projects-grid .project-card').evaluateAll(cards=>cards.map(card=>card.querySelectorAll('.tech-list span').length))
+     assert(expanded.every(count=>count===3),'Every expanded card must have exactly three competency tags')
+     await moreButton.click()
+     await page.waitForFunction(()=>document.querySelectorAll('.more-projects-grid .project-card').length===7)
+     assert.equal(await moreButton.innerText(),locale==='pt-BR'?'Ver mais':'Read more')
+     assert.equal(await page.locator('.more-projects-grid .project-card img').count(),initial.initiallyMountedImages,'Collapsed project images must be unmounted')
+   }
    assert(state.width<=state.viewport+2,'Horizontal overflow '+route)
-   if(route.startsWith('projects/')){await page.locator('.case-story-cover').scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const im=document.querySelector('.case-story-cover img');return im?.complete&&im.naturalWidth>0})}
+   if(route.startsWith('projects/')&&await page.locator('.case-story-cover img').count()){
+     await page.locator('.case-story-cover').scrollIntoViewIfNeeded()
+     await page.waitForFunction(()=>{const im=document.querySelector('.case-story-cover img');return im?.complete&&im.naturalWidth>0})
+   }
    if(!route||route==='about'){
      // Verify gallery and card images are actually admitted as sections become visible.
      for(const card of await page.locator('.selected-grid .project-card,.more-projects-grid .project-card,.about-gallery-card').all()){

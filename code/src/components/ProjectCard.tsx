@@ -1,4 +1,5 @@
 import { isSelectedWork } from '../data/selectedWork'
+import { projectCompetencies } from '../data/projectCompetencies'
 import { Link } from 'react-router-dom'
 import type { Project } from '../domain/models/Project'
 import { localizedProject, localizedProjectStatus } from '../i18n/content'
@@ -23,7 +24,7 @@ export function ProjectCard({ project, variant = 'primary', reveal, revealDelay 
   const localSelected = isSelectedWork(current)
   const animeFinderAssetsReady = useAnimeFinderAssetsReady(!localSelected && current.slug === 'animefinder')
   const description = (current.description ?? '').replace(/<[^>]*>/g, ' ')
-  const technologies = current.technologies ?? []
+  const competencies = projectCompetencies[current.slug]?.[locale] ?? projectCompetencies[current.slug]?.['en-US'] ?? []
   const originalCover = current.coverImage?.cardUrl || current.coverImage?.url
   const image = !localSelected && current.slug === 'animefinder' && animeFinderAssetsReady
     ? animeFinderAssetPaths(animeFinderScreenshots[0].id).webp
@@ -88,8 +89,8 @@ export function ProjectCard({ project, variant = 'primary', reveal, revealDelay 
 
         <div className="project-footer-row">
           <div className="tech-list">
-            {technologies.slice(0, variant === 'compact' ? 4 : 5).map((technology) => (
-              <span key={technology}>{technology}</span>
+            {competencies.map((competency) => (
+              <span key={competency}>{competency}</span>
             ))}
           </div>
           <span className="view-link">{ctaLabel} ↗</span>
