@@ -22,7 +22,7 @@ export function buildProjectCarouselImages(project: Project): ProjectCarouselIma
     const extension = path?.split(/[?#]/)[0].split('.').pop()?.toLowerCase()
     return extension && /^[a-z0-9]+$/.test(extension) ? extension : fallback
   }
-  const cover = project.coverImage?.cardUrl || project.coverImage?.url || './projects/foton-hub.svg'
+  const cover = project.coverImage?.cardUrl || project.coverImage?.url || (project.imageType === 'illustrative-placeholder' ? '' : './projects/foton-hub.svg')
   const fullCover = project.coverImage?.fullUrl || project.coverImage?.url || cover
   const coverImage: ProjectCarouselImage = {
     src: cover,
@@ -49,8 +49,8 @@ export function buildProjectCarouselImages(project: Project): ProjectCarouselIma
 
   const normalizePath = (path: string) => path.replace(/^\.\//, '/')
   return [
-    coverImage,
-    ...gallery.filter((image) => normalizePath(image.fullSrc) !== normalizePath(cover)),
+    ...(cover ? [coverImage] : []),
+    ...gallery.filter((image) => !cover || normalizePath(image.fullSrc) !== normalizePath(cover)),
   ].map(image => ({ ...image, src: resolvePublicAsset(image.src),
     thumbnailSrc: resolvePublicAsset(image.thumbnailSrc), previewSrc: resolvePublicAsset(image.previewSrc),
     fullSrc: resolvePublicAsset(image.fullSrc, 'full') }))

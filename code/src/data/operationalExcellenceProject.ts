@@ -8,6 +8,7 @@ export const operationalExcellenceProject: Project = {
   subtitle: 'Quantum Computing & Operational Excellence — Scientific Research',
   category: 'Operational Excellence / Quantitative Research',
   status: 'Research in Progress',
+  imageType: 'illustrative-placeholder',
   description: 'Ongoing UNIFESP research investigating the relationship between operational excellence and quantum technologies, including how operational practices may support quantum technology industrialization and how quantum technologies may affect management models.',
   technologies: ['Structured Literature Review', 'Scopus', 'Web of Science Core Collection', 'Search Equation Design', 'Bibliographic Screening', 'Quantitative Analysis', 'Data Visualization'],
   sections: {
