@@ -100,6 +100,10 @@ async function checkPage(name, viewport, mobile) {
 
   // Read-only public UI check: cached legacy Toolkit must never reappear.
   assert.equal(await page.locator('.project-card').filter({ hasText: /Scientific Analysis Toolkit|Toolkit de Análise Científica/i }).count(), 0)
+  const moreToggle = page.locator('.additional-work-toggle')
+  assert.equal(await page.locator('.more-projects-grid .project-card').count(), 7, name + ': expected seven additional cards before expansion')
+  await moreToggle.click()
+  await page.waitForFunction(() => document.querySelectorAll('.more-projects-grid .project-card').length === 10)
   const embedded = await page.locator('.more-projects-grid').innerText()
   assert(/Embedded Control Platform|Plataforma de Controle Embarcado/.test(embedded),
     name + ': embedded-control case was accidentally retired')
