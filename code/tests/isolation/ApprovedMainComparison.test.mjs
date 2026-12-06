@@ -338,6 +338,14 @@ async function collect(browser,t,route,viewport,locale,theme){
    await page.goto(url)
    if(route.startsWith('projects/')){
      await page.locator('.case-story-hero').waitFor({timeout:30000})
+     if(route==='projects/cities-comparing'){
+       const caseText=await page.locator('.case-story-hero').innerText()
+       assert(!/SQL|PostgreSQL|CRUD/.test(caseText),'Cities Comparison must not claim SQL or database use')
+     }
+     if(route==='projects/webseer'){
+       const caseText=await page.locator('.case-story-hero').innerText()
+       assert(!/\bRAG\b|embedding|generative AI/i.test(caseText),'WebSeer must not claim unverified AI retrieval capabilities')
+     }
      // Wait for the main CMS refresh and its separate institution request;
      // offline candidate still writes its local content and projects cache.
      await page.waitForFunction(()=>localStorage.getItem('lcr-site-content-v2')&&localStorage.getItem('lcr-projects-v2'))
