@@ -126,10 +126,13 @@ select:focus-visible,
   line-height: 1.65;
 }
 
-/* Header */
+/* Header: a stable layout slot keeps the fixed navigation above every section. */
+.site-header-space { min-height: 67px; }
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   background: var(--header-bg);
   border-bottom: 1px solid var(--border);

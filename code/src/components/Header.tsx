@@ -211,6 +211,7 @@ export function Header() {
   }
 
   return (
+    <div className="site-header-space">
     <header className="site-header" ref={headerRef}>
       <div className="site-container header-inner">
         <Link to="/" className="brand" aria-label={locale === 'pt-BR' ? 'Início — Leonardo Camargo Rossato' : 'Leonardo Camargo Rossato home'}>
@@ -309,5 +310,6 @@ export function Header() {
         </div>
       </div>
     </header>
+    </div>
   )
 }

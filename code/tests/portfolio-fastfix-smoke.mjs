@@ -23,6 +23,7 @@ try {
   await page.addInitScript(() => {
     localStorage.setItem('portfolio-locale', 'en-US')
     localStorage.setItem('portfolio-theme', 'light')
+    sessionStorage.setItem('lcr-loading-portal-v2-opened', '1')
   })
   await page.goto(base + '#/?portal=skip')
   const header = page.locator('.site-header')
@@ -59,8 +60,17 @@ try {
   assert.equal(await sectionPanel.locator('[aria-current="location"]').getAttribute('data-section-id'), 'hero')
   await sectionPanel.locator('[data-section-id="capabilities"]').click()
   assert.equal(await sectionPanel.count(), 0)
-  await page.waitForFunction(() => Math.abs(document.getElementById('capabilities').getBoundingClientRect().top - 84) < 12)
+  await page.waitForFunction(() => Math.abs(document.getElementById('capabilities').getBoundingClientRect().top - 84) < 3)
+  const navGeometry = () => page.evaluate(() => ({
+    y: window.scrollY,
+    header: document.querySelector('.site-header').getBoundingClientRect().top,
+    capabilities: document.getElementById('capabilities').getBoundingClientRect().top,
+    active: document.querySelector('.section-nav-options [aria-current="location"]')?.getAttribute('data-section-id'),
+  }))
+  console.log('Before reopening menu:', await navGeometry())
+  assert(Math.abs((await navGeometry()).header) < 2, 'Header must remain at top while scrolling')
   await sectionTrigger.click()
+  console.log('After reopening menu:', await navGeometry())
   await page.waitForFunction(() => document.querySelector('.section-nav-options [aria-current="location"]')?.getAttribute('data-section-id') === 'capabilities')
   await page.evaluate(() => document.getElementById('additional-work').scrollIntoView({ behavior: 'instant' }))
   await page.waitForFunction(() => document.querySelector('.section-nav-options [aria-current="location"]')?.getAttribute('data-section-id') === 'additional-work')
