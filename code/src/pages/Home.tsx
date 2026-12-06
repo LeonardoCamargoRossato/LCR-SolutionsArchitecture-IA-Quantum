@@ -86,7 +86,11 @@ export function Home() {
               <p className="hero-description">
                 {heroCopy.description}
               </p>
-              <p className="hero-scientific-description">{heroCopy.scientificDescription}</p>
+              <p className="hero-scientific-description">
+                {locale === 'pt-BR' ? (
+                  <>Minha formação em física e computação científica proporciona uma sólida base quantitativa,<br className="hero-scientific-break" /> complementada por pesquisas em tecnologias quânticas e problemas complexos.</>
+                ) : heroCopy.scientificDescription}
+              </p>
             </div>
 
             <div className="hero-v3-actions">
