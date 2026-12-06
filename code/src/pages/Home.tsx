@@ -116,10 +116,9 @@ export function Home() {
                 </a>
                 <a
                   className="button button-secondary"
-                  href={officialCvUrl}
-                  download="leonardo-camargo-rossato-cv.pdf"
+                  href="/LCR-SolutionsArchitecture-IA-Quantum/about"
                 >
-                  {t('downloadCv')}
+                  {t('viewCv')}
                 </a>
               </div>
             </div>
