@@ -512,6 +512,8 @@
 .portfolio-home .hero-v3-actions .hero-specializations { margin-top: 0; }
 .portfolio-home .hero-v3-actions .hero-professional-details { margin-top: 14px; }
 .portfolio-home .hero-v3-actions .hero-availability { margin-bottom: 0; }
+.portfolio-home .hero-v3-actions .hero-availability { min-height: 17px; align-items: center; }
+.portfolio-home .hero-v3-actions .hero-availability > span { align-self: center; }
 .portfolio-home .hero-v3-actions .hero-actions {
   margin-top: 34px;
 }
