@@ -1,4 +1,5 @@
-import { BookOpenText, X } from 'lucide-react'
+import { BookOpenText, ExternalLink, X } from 'lucide-react'
+import { externalLinks } from '../config/externalLinks'
 import { useRef, type CSSProperties } from 'react'
 import type { Experience } from '../domain/models/About'
 import { useI18n } from '../i18n/I18nProvider'
@@ -97,6 +98,9 @@ export function AboutCompact({
             ))}
           </div>
           {valueProposition && <p className="about-value-proposition">{valueProposition}</p>}
+          <p><a className="about-read-more" href={externalLinks.speaker} target="_blank" rel="noopener noreferrer">
+            {pt ? 'Portfólio de palestras' : 'Speaker Portfolio'} <ExternalLink size={14} aria-hidden="true" />
+          </a></p>
           <AboutHighlights experiences={experiences} />
         </div>
       </dialog>

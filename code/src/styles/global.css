@@ -6816,3 +6816,39 @@ img[data-demand-pending='true'] { opacity: 0; }
 .additional-work-toggle:hover { background:var(--surface,rgba(120,140,170,.08)); border-color:var(--accent,currentColor); }
 .additional-work-toggle:focus-visible { outline:3px solid var(--accent,#2878d0); outline-offset:3px; }
 @media(max-width:680px) { .additional-work-toggle { min-width:8rem; } }
+
+
+/* Home About — one centered icon row and one full email row. */
+.about-contact-compact { margin-top: 12px; min-width: 0; }
+.about-contact-icons {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; border-bottom: 1px solid var(--border);
+}
+.about-contact-icons a {
+  display: grid; place-items: center; flex: 0 1 44px; min-width: 36px;
+  height: 42px; border-radius: 8px; color: var(--text-muted);
+}
+.about-contact-icons a > span { display: grid; place-items: center; }
+.about-contact-icons a:hover, .about-contact-email:hover { color: var(--primary); }
+.about-contact-icons a:hover { background: var(--surface-alt); }
+.about-contact-icons a:focus-visible, .about-contact-email:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+.about-contact-email {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 0 8px; color: var(--text-muted); font-size: 12px;
+}
+.about-contact-email span { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  .home-about { padding-top: 24px; }
+  .home-about .about-mini-footer { gap: 0; padding-top: 6px; }
+  .home-about .about-mini-footer .about-universities-footer {
+    min-height: 44px; padding: 0; align-items: center;
+  }
+  .home-about-grid > .about-gallery-section { margin-top: 12px; padding-top: 12px; }
+  .home-about .about-gallery-heading { margin-bottom: 12px; }
+}
+@media (min-width: 721px) and (max-width: 760px) {
+  .home-about .about-mini-copy--compact { height: auto; }
+  .home-about .about-copy-preview { max-height: 12.5rem; }
+}

@@ -14,7 +14,7 @@ import { MoreProjectCard } from '../components/MoreProjectCard'
 import { ProjectCard } from '../components/ProjectCard'
 import { SectionTitle } from '../components/SectionTitle'
 import { scrollToHomeSection } from '../components/RouteScroll'
-import { SocialLinkList } from '../components/SocialLinks'
+import { AboutContactLinks } from '../components/SocialLinks'
 import { WorkProcessSection } from '../components/WorkProcessSection'
 import { externalLinks } from '../config/externalLinks'
 import { PORTFOLIO_HERO_CONTENT } from '../config/portfolioPositioning'
@@ -203,7 +203,7 @@ export function Home() {
               </button>
             )}
 
-            <SocialLinkList links={content.socialLinks} />
+            <AboutContactLinks links={content.socialLinks} />
           </div>
 
           <AboutCompact

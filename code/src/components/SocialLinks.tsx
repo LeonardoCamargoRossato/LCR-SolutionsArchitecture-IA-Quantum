@@ -1,5 +1,7 @@
 
-import { AtSign, Building2, Github, Globe, Linkedin, Mail } from 'lucide-react'
+import { AtSign, Building2, Github, Globe, GraduationCap, Instagram, Linkedin, Mail } from 'lucide-react'
+import { externalLinks } from '../config/externalLinks'
+import { useI18n } from '../i18n/I18nProvider'
 import type { SocialLink } from '../domain/models/SiteContent'
 
 function SocialIcon({ name, size = 19 }: { name: string; size?: number }) {
@@ -12,6 +14,39 @@ function SocialIcon({ name, size = 19 }: { name: string; size?: number }) {
   return <Globe size={size} />
 }
 
+
+/** Home About: five icon-only destinations and a separate readable email. */
+export function AboutContactLinks({ links }: { links: SocialLink[] }) {
+  const { locale } = useI18n()
+  const items = [
+    { id: 'linkedin', label: 'LinkedIn', url: externalLinks.linkedin, icon: <Linkedin size={20} /> },
+    { id: 'github', label: 'GitHub', url: externalLinks.github, icon: <Github size={20} /> },
+    { id: 'instagram', label: 'Instagram', url: externalLinks.instagram, icon: <Instagram size={20} /> },
+    { id: 'lattes', label: locale === 'pt-BR' ? 'Currículo Lattes' : 'Lattes CV', url: externalLinks.lattes, icon: <GraduationCap size={22} /> },
+    { id: 'foton', label: 'Instituto Foton', url: externalLinks.foton, icon: (
+      <svg width="22" height="24" viewBox="0 0 438 494" aria-hidden="true">
+        <image href={import.meta.env.BASE_URL + 'assets/institutions/svg/instituto-foton.svg'} width="1581" height="494" />
+      </svg>
+    ) },
+  ]
+  return (
+    <div className="about-contact-compact">
+      <div className="about-contact-icons" aria-label={locale === 'pt-BR' ? 'Redes e perfis profissionais' : 'Social and professional profiles'}>
+        {items.map(item => (
+          <a key={item.id} data-social-id={item.id}
+            href={links.find(link => link.id === item.id && link.visible)?.url || item.url}
+            target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label}>
+            <span aria-hidden="true">{item.icon}</span>
+          </a>
+        ))}
+      </div>
+      <a className="about-contact-email" href={externalLinks.email}>
+        <Mail size={17} aria-hidden="true" />
+        <span>leo.c.rossato@gmail.com</span>
+      </a>
+    </div>
+  )
+}
 
 export function SocialLinkList({ links }: { links: SocialLink[] }) {
   return (
