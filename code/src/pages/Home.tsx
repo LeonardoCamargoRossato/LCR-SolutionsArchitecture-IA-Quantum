@@ -1,6 +1,6 @@
 import { officialProfileUrl } from '../assets/public/officialProfile'
 import { DemandImage } from '../components/DemandImage'
-import { FileText, Mail } from 'lucide-react'
+import { BriefcaseBusiness, FileText, GraduationCap, Mail } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AboutGallery } from '../components/AboutGallery'
 import { AboutCompact } from '../components/AboutCompact'
@@ -22,6 +22,7 @@ import { useI18n } from '../i18n/I18nProvider'
 import { useSiteContent } from '../providers/SiteContentProvider'
 import { useHomeEntrance } from '../hooks/useHomeEntrance'
 import { useHomeMotionEnabled } from '../features/home-loading/HomeMotionContext'
+import { officialCvUrl } from '../assets/public/officialCv'
 
 export function Home() {
   const { content, projects, selectedWork, additionalWork } = useSiteContent()
@@ -78,7 +79,6 @@ export function Home() {
         <div className="site-container hero-main hero-v3-layout">
           <div className="hero-v3-content">
             <div className="hero-v3-copy">
-              <div className="eyebrow" data-reveal="down">LEONARDO CAMARGO ROSSATO</div>
               <div className="hero-title-block" data-reveal="down" style={{ '--reveal-delay': '80ms' } as CSSProperties}>
                 <HeroTypeTitle text={heroCopy.title} />
                 <p className="hero-identity-subtitle">{heroCopy.subtitle}</p>
@@ -86,9 +86,23 @@ export function Home() {
               <p className="hero-description" data-reveal="left" style={{ '--reveal-delay': '170ms' } as CSSProperties}>
                 {heroCopy.description}
               </p>
+              <p className="hero-scientific-description">{heroCopy.scientificDescription}</p>
             </div>
 
             <div className="hero-v3-actions">
+              <div className="hero-specializations tech-list" role="list" aria-label={locale === 'pt-BR' ? 'Especializações profissionais' : 'Professional specializations'} data-reveal="left" style={{ '--reveal-delay': '200ms' } as CSSProperties}>
+                {heroCopy.tags.map((skill) => (
+                  <span className="hero-skill-tag" role="listitem" key={skill.full} aria-label={skill.full} title={skill.full}>
+                    <span className="hero-tag-full" aria-hidden="true">{skill.full}</span>
+                    <span className="hero-tag-short" aria-hidden="true">{skill.short}</span>
+                  </span>
+                ))}
+              </div>
+              <div className="hero-professional-details">
+                <p><GraduationCap size={15} aria-hidden="true" />{heroCopy.education}</p>
+                <p><BriefcaseBusiness size={14} aria-hidden="true" />{heroCopy.experience}</p>
+              </div>
+              <p className="hero-availability"><span aria-hidden="true" />{heroCopy.availability}</p>
               <div className="hero-actions" data-reveal="left" style={{ '--reveal-delay': '220ms' } as CSSProperties}>
                 <a
                   className="button"
@@ -102,22 +116,11 @@ export function Home() {
                 </a>
                 <a
                   className="button button-secondary"
-                  href="#contact"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }}
+                  href={officialCvUrl}
+                  download="leonardo-camargo-rossato-cv.pdf"
                 >
-                  {t('heroContact')}
+                  {t('downloadCv')}
                 </a>
-              </div>
-              <div className="hero-specializations tech-list" role="list" aria-label={locale === 'pt-BR' ? 'Especializações profissionais' : 'Professional specializations'} data-reveal="left" style={{ '--reveal-delay': '270ms' } as CSSProperties}>
-                {heroCopy.tags.map((skill) => (
-                  <span className="hero-skill-tag" role="listitem" key={skill.full} aria-label={skill.full} title={skill.full}>
-                    <span className="hero-tag-full" aria-hidden="true">{skill.full}</span>
-                    <span className="hero-tag-short" aria-hidden="true">{skill.short}</span>
-                  </span>
-                ))}
               </div>
             </div>
           </div>
@@ -144,7 +147,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section section-soft additional-work-section">
+      <section className="section section-soft additional-work-section" id="additional-work">
         <div className="site-container">
           <SectionTitle
             eyebrow="02 / Portfolio"

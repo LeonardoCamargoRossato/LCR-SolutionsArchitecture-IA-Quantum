@@ -7,9 +7,13 @@ import type { Locale } from '../i18n/types'
  */
 export const PORTFOLIO_HERO_CONTENT = {
   'en-US': {
-    title: 'AI Engineering & Software Development',
+    title: 'AI Engineer & Software Developer',
     subtitle: 'Building Intelligent Solutions.',
-    description: 'I design and build intelligent software, combining AI, data, hybrid RAG, and systems architecture.',
+    description: 'I design and build intelligent software combining AI, data engineering, hybrid RAG and systems architecture.',
+    scientificDescription: 'My background in physics and scientific computing provides a strong quantitative foundation, complemented by research in quantum technologies and complex systems.',
+    education: 'PhD Researcher in Computer Engineering at ITA | MSc & BSc in Physics',
+    experience: 'Applied AI & Enterprise Automation at ProNext and Instituto Foton',
+    availability: 'Open to professional opportunities',
     positioning: 'AI Engineer | Software Development | Applied AI | Systems Architecture',
     tags: [
       { full: 'LLMs & AI Agents', short: 'LLMs & Agents' },
@@ -19,9 +23,13 @@ export const PORTFOLIO_HERO_CONTENT = {
     ],
   },
   'pt-BR': {
-    title: 'Engenheiro de IA e Desenvolvimento de Software',
+    title: 'Engenheiro de IA & Desenvolvedor de Software',
     subtitle: 'Construindo Soluções Inteligentes.',
-    description: 'Projeto e desenvolvo software inteligente, combinando IA, dados, RAG híbrido e arquitetura de sistemas.',
+    description: 'Projeto e desenvolvo softwares inteligentes combinando inteligência artificial, engenharia de dados, RAG híbrido e arquitetura de sistemas.',
+    scientificDescription: 'Minha formação em física e computação científica proporciona uma sólida base quantitativa, complementada por pesquisas em tecnologias quânticas e sistemas complexos.',
+    education: 'Pesquisador de doutorado em Engenharia da Computação no ITA | Mestre e bacharel em Física.',
+    experience: 'IA Aplicada e Automação Empresarial na ProNext e no Instituto Foton.',
+    availability: 'Aberto a oportunidades profissionais.',
     positioning: 'Engenheiro de IA | Desenvolvimento de Software | IA Aplicada | Arquitetura de Sistemas',
     tags: [
       { full: 'LLMs e Agentes de IA', short: 'LLMs e Agentes' },
@@ -34,6 +42,10 @@ export const PORTFOLIO_HERO_CONTENT = {
   title: string
   subtitle: string
   description: string
+  scientificDescription: string
+  education: string
+  experience: string
+  availability: string
   positioning: string
   tags: ReadonlyArray<{ full: string; short: string }>
 }>

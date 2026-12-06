@@ -60,7 +60,22 @@
   margin-top: 22px;
 }
 .hero-specializations span { font-size: 12px; line-height: 1.4; }
+.hero-v3 .hero-v3-content { transform: translateY(-18px); }
+.hero-v3 .hero-v3-copy { max-width: 780px; }
+.hero-v3 .hero-description { max-width: 760px; margin: 9px 0 0; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.55; }
+.hero-scientific-description { max-width: 740px; margin: 7px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.5; font-weight: 400; }
+.hero-professional-details { display: grid; gap: 4px; margin-top: 10px; color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+.hero-professional-details p { display: flex; align-items: center; gap: 7px; margin: 0; }
+.hero-professional-details svg { flex: 0 0 auto; opacity: .8; }
+.hero-availability { display: flex; align-items: center; gap: 8px; margin: 13px 0 0; color: #087f36; font-size: 13px; font-weight: 700; }
+.hero-availability > span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #078a39; }
+[data-theme='dark'] .hero-availability { color: #22ff76; }
+[data-theme='dark'] .hero-availability > span { background: #22ff76; }
+.hero-v3-actions .hero-actions { margin-top: 12px; }
+.hero-v3-actions .hero-specializations { margin-top: 14px; }
 @media (max-width: 600px) {
+  .hero-v3 .hero-v3-content { transform: none; }
+  .hero-professional-details { font-size: 11px; }
   .hero-positioning .hero-type-title {
     white-space: normal;
     font-size: clamp(2rem, 8.4vw, 3.25rem);

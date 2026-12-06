@@ -3,10 +3,12 @@ import { Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink } from 'luc
 import { resourcesForExperience } from '../data/experienceResources'
 import type { Experience } from '../domain/models/About'
 import { useI18n } from '../i18n/I18nProvider'
+import { useLocation } from 'react-router-dom'
 import { fotonCtoEditorial, proNextEditorial } from '../data/proNextEditorial'
 
 export function ExperienceSection({ experiences }: { experiences?: Experience[] }) {
   const { t, locale } = useI18n()
+  const location = useLocation()
   const prefix = useId()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [horizontal, setHorizontal] = useState(() => window.matchMedia('(max-width: 760px)').matches)
@@ -37,6 +39,11 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
     media.addEventListener('change', update)
     return () => media.removeEventListener('change', update)
   }, [])
+
+  useEffect(() => {
+    const requested = (location.state as { experienceId?: string } | null)?.experienceId
+    if (requested && experienceRows.some((experience) => experience.id === requested)) setSelectedId(requested)
+  }, [location.key])
 
   if (!selected) return null
 
@@ -141,7 +148,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
                 <button
                   className={`experience-tab${item.id === 'pronext' ? ' experience-tab-featured' : ''}`}
                   key={item.id}
-                  id={tabId(item.id)}
+                  id={`${prefix}-experience-${item.id}`}
                   type="button"
                   role="tab"
                   aria-selected={selected.id === item.id}
