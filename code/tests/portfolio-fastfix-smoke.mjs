@@ -68,7 +68,7 @@ try {
   assert.match((await page.locator('main').innerText()).toLowerCase(), /research in progress|research workflow/)
 
   await page.locator('.language-picker-trigger').click()
-  await page.getByRole('button', { name: 'PT BR' }).click()
+  await page.locator('.language-picker-option').filter({ hasText: 'PT BR' }).click()
   await page.waitForFunction(() => document.documentElement.lang === 'pt-BR')
   assert.equal((await page.locator('.additional-work-toggle').innerText()).trim(), 'Ver mais')
   await page.setViewportSize({ width: 390, height: 844 })
