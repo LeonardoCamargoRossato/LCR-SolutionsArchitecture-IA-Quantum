@@ -105,7 +105,7 @@ export function Home() {
               <p className="hero-availability"><span aria-hidden="true" />{heroCopy.availability}</p>
               <div className="hero-actions">
                 <a
-                  className="button"
+                  className="button button-secondary"
                   href="#projects"
                   onClick={(event) => {
                     event.preventDefault()
