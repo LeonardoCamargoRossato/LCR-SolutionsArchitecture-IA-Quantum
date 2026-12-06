@@ -38,11 +38,16 @@
    * shorter control bar. Leave ample space for the three scene artworks. */
   .portfolio-home .hero-v3 > .hero-graph-field--v5 {
     margin-top: clamp(30px, 4.5vw, 38px);
+    margin-bottom: 56px;
+    overflow: visible;
   }
   .portfolio-home .hero-graph-field--v5 .hero-v5-stage-selector {
-    top: 2px;
-    right: clamp(7px, 2vw, 16px);
-    left: auto;
+    top: auto;
+    bottom: -44px;
+    height: 32px;
+    box-sizing: border-box;
+    right: auto;
+    left: 46px;
     transform: none;
     display: flex;
     width: max-content;
@@ -57,10 +62,10 @@
     line-height: 1.1;
   }
   .portfolio-home .hero-graph-field--v5 .hero-graph-motion-control {
-    top: 3px;
-    left: clamp(7px, 2vw, 16px);
+    top: auto;
+    left: 8px;
     right: auto;
-    bottom: auto;
+    bottom: -44px;
     width: 34px;
     height: 34px;
     padding: 0;
