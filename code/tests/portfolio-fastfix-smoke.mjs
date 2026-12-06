@@ -50,7 +50,7 @@ try {
   const allTags = await page.locator('.selected-grid .project-card,.more-projects-grid .project-card')
     .evaluateAll(cards => cards.map(card => card.querySelectorAll('.tech-list span').length))
   assert(allTags.every(count => count === 3), 'All expanded cards must have exactly three competencies')
-  const webseer = additional.locator('a[href="#/projects/webseer"]')
+  const webseer = page.locator('.more-projects-grid .project-card[href="#/projects/webseer"]')
   assert.deepEqual(await webseer.locator('.tech-list span').allTextContents(), ['Text Mining', 'Graph Analysis', 'Visual Analytics'])
   await more.click()
   await page.waitForFunction(() => document.querySelectorAll('.more-projects-grid .project-card').length === 7)
