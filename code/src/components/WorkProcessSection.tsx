@@ -280,7 +280,7 @@ function CompactWorkflow({ pt }: { pt: boolean }) {
   return <section className="section section-soft workflow-compact" id="how-i-work">
     <div className="site-container">
       <div className="workflow-compact-heading">
-        <div><div className="eyebrow">05 / {pt ? 'Sistema de trabalho' : 'Working system'}</div><h2>LCR Workflow</h2><p>{pt ? 'Um processo com decisões humanas explícitas, implementação verificável e registro do resultado.' : 'A process with explicit human decisions, verifiable implementation and a recorded outcome.'}</p></div>
+        <div><div className="eyebrow">06 / {pt ? 'Sistema de trabalho' : 'Working system'}</div><h2>LCR Workflow</h2><p>{pt ? 'Um processo com decisões humanas explícitas, implementação verificável e registro do resultado.' : 'A process with explicit human decisions, verifiable implementation and a recorded outcome.'}</p></div>
         <Link className="button button-secondary" to="/workflow">{pt ? 'Conhecer o LCR Workflow' : 'Explore the LCR Workflow'} →</Link>
       </div>
       <ol className="workflow-compact-rail">{phases.map(([number, title, description]) => <li key={number}><span>{number}</span><div><strong>{title}</strong><p>{description}</p></div></li>)}</ol>

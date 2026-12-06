@@ -43,11 +43,11 @@ export function CapabilitiesSection({ capabilities, projects }: { capabilities?:
   }).slice(0, 3)
 
   return (
-    <section className="section capabilities-section">
+    <section className="section capabilities-section" id="capabilities">
       <div className="site-container">
         <div className="section-title section-title-stacked" data-reveal="right">
           <div>
-            <div className="eyebrow">03 / {t('capabilitiesEyebrow')}</div>
+            <div className="eyebrow">04 / {t('capabilitiesEyebrow')}</div>
             <h2>{t('whatIBuild')}</h2>
           </div>
         </div>

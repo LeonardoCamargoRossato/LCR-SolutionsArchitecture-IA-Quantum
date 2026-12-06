@@ -126,3 +126,42 @@
   }
   .site-header .language-picker-options { right: 0; }
 }
+
+/* Home section disclosure: same surface and tokens as Experience. */
+.site-header .section-nav-picker { position: relative; display: inline-flex; }
+.site-header .section-nav-trigger {
+  display: inline-grid; place-items: center; width: 36px; min-height: 38px;
+  padding: 0; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-muted); cursor: pointer;
+}
+.site-header .section-nav-trigger:hover,
+.site-header .section-nav-trigger[aria-expanded='true'] { background: var(--surface-alt); color: var(--text); }
+.site-header .section-nav-options {
+  position: absolute; z-index: 120; top: calc(100% + 8px); left: 0;
+  display: grid; gap: 3px; width: max-content; min-width: 258px;
+  padding: 7px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.site-header .section-nav-options button {
+  display: grid; grid-template-columns: 24px 1fr 8px; align-items: center; gap: 8px;
+  min-height: 42px; padding: 0 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--text-muted); text-align: left;
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.site-header .section-nav-number { font-size: 11px; font-variant-numeric: tabular-nums; }
+.site-header .section-nav-options button:hover,
+.site-header .section-nav-options button[aria-current='location'] { background: var(--surface-alt); color: var(--text); }
+.site-header .section-nav-options button[aria-current='location'] { font-weight: 650; }
+.site-header .section-nav-options button[aria-current='location'] .section-nav-number { color: var(--primary); }
+.site-header .section-nav-options button[aria-current='location'] .section-nav-indicator { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+.site-header .section-nav-trigger:focus-visible,
+.site-header .section-nav-options button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 980px) {
+  .site-header .nav { max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .site-header .section-nav-picker { display: block; }
+  .site-header .section-nav-trigger { display: none; }
+  .site-header .section-nav-options { position: static; width: auto; min-width: 0; border: 0; padding: 0; box-shadow: none; }
+  .site-header .section-nav-options button { min-height: 44px; }
+  .site-header .experience-nav-picker { display: grid; }
+  .site-header .experience-nav-options { position: static; min-width: 0; box-shadow: none; }
+}

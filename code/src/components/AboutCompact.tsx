@@ -14,7 +14,7 @@ type Props = {
 }
 
 /**
- * Compact, responsive version of section 06.
+ * Compact, responsive version of section 07.
  *
  * Desktop: the left profile/contact column is the sole height reference.
  * The biography preview uses the remaining space; all details remain
@@ -45,7 +45,7 @@ export function AboutCompact({
       data-about-compact
       style={matchingHeight === null ? undefined : { '--about-column-height': `${matchingHeight}px` } as CSSProperties}
     >
-      <div className="eyebrow">06 / {t('about')}</div>
+      <div className="eyebrow">07 / {t('about')}</div>
       <h2>Leonardo Rossato</h2>
       <p className="about-headline">{professionalTitle}</p>
       <div className="about-copy-preview" aria-label={pt ? 'Resumo profissional' : 'Professional summary'}>
@@ -76,7 +76,7 @@ export function AboutCompact({
       >
         <div className="about-details-dialog-header">
           <div>
-            <div className="eyebrow">06 / {t('about')}</div>
+            <div className="eyebrow">07 / {t('about')}</div>
             <h2 id={titleId}>{pt ? 'Trajetória e formação' : 'Background and Education'}</h2>
           </div>
           <button

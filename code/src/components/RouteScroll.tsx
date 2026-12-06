@@ -41,7 +41,10 @@ export function RouteScroll(){
           let id=section
           try{id=decodeURIComponent(section)}catch{/* literal ID */}
           const target=document.getElementById(id)
-          if(target){target.scrollIntoView({block:'start',behavior:'instant'});finish();return}
+          if(target){
+            const smooth=state?.smoothSectionScroll && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            target.scrollIntoView({block:'start',behavior:smooth?'smooth':'instant'});finish();return
+          }
         }else{
           const desired=saved??{x:0,y:0}
           window.scrollTo({left:desired.x,top:desired.y,behavior:'instant'})

@@ -4,7 +4,7 @@ export const ui = {
   'en-US': {
     projects: 'Projects',
     experienceNav: 'Experience',
-    experienceSelectedWork: 'Selected Work',
+    experienceSelectedWork: 'Featured Projects',
     experienceProNext: 'ProNext',
     experienceFoton: 'Instituto Foton',
     experienceAdditionalWork: 'Additional Work',
@@ -21,7 +21,7 @@ export const ui = {
     about: 'About',
     contact: 'Contact',
     admin: 'Admin',
-    selectedWork: 'Selected Work',
+    selectedWork: 'Featured Projects',
     selectedDescription: 'Selected software, AI, data and quantitative solutions with end-to-end engineering.',
     moreProjects: 'Additional Work',
     moreDescription: 'Additional solutions, tools and technical work.',
@@ -70,7 +70,7 @@ export const ui = {
   'pt-BR': {
     projects: 'Projetos',
     experienceNav: 'Experiência',
-    experienceSelectedWork: 'Projetos principais',
+    experienceSelectedWork: 'Projetos em Destaque',
     experienceProNext: 'ProNext',
     experienceFoton: 'Instituto Foton',
     experienceAdditionalWork: 'Projetos adicionais',
