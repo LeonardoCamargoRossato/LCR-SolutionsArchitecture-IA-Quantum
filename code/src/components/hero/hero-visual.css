@@ -495,6 +495,30 @@
   .hero-v4-code-line { font-size: 9px; }
   .hero-v4-chat-bubble p { font-size: 10.5px; }
 }
+
+/* FastFix: compact the left Hero copy and keep actions visibly separated. */
+.portfolio-home .hero-v3 .hero-description {
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.portfolio-home .hero-v3 .hero-scientific-description {
+  margin-top: 16px;
+  max-width: 590px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.portfolio-home .hero-v3-actions { margin-top: 4px; }
+.portfolio-home .hero-v3-actions .hero-specializations { margin-top: 0; }
+.portfolio-home .hero-v3-actions .hero-availability { margin-bottom: 0; }
+.portfolio-home .hero-v3-actions .hero-actions {
+  margin-top: 34px;
+}
+.portfolio-home .hero-v3-actions .hero-actions .button {
+  min-height: 30px;
+  height: 30px;
+  padding-block: 0;
+  line-height: 1.2;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-graph-field *, .hero-graph-field *::before, .hero-graph-field *::after {
     animation: none !important;
