@@ -231,5 +231,13 @@
       "drive": "LCR Portfolio - Experience Assets - 2026-12-06"
     }
   ],
-  "excluded": "LinkedIn editor/profile screenshots are editorial references only, not public assets."
+  "excluded": "LinkedIn editor/profile screenshots are editorial references only, not public assets.",
+  "proNextBrand": {
+    "path": "code/public/assets/institutions/svg/pronext.svg",
+    "source": "https://github.com/LeonardoCamargoRossato/InstitutoFoton.org/blob/main/code/public/assets/03%20-%20Ecossistema%20de%20Parceiros/Logos%20dos%20Parceiros/SVG/assets-svg/LogoProNext.svg",
+    "sourceGitBlob": "304ca114ed461eacd0d863ac7988fe29e1d85ad0",
+    "transformation": "SVG viewport crop only; embedded source artwork unchanged",
+    "role": "ProNext experience brand link",
+    "access": "public"
+  }
 }

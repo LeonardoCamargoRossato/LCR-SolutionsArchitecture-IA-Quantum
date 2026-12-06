@@ -38,18 +38,18 @@ const proNextDescription = {
 }
 const proNextRelated: Record<Locale, Related[]> = {
   'en-US': [
-    { title: 'Intelligent Document Processing | AI Agent', description: 'Developed and improved an AI agent using Microsoft Copilot and Power Automate to interpret invoice and form images and extract structured information.' },
+    { title: 'Intelligent Document Processing | AI Agent', description: 'Developed and improved an AI agent using Microsoft Copilot and Power Automate to interpret invoice and form images and extract structured information for an international company headquartered in Switzerland.' },
     { title: 'End-to-End Enterprise Application | Power Platform', description: 'Built business applications integrating Power Apps, Power Fx, Power Automate, Dataverse, and SharePoint, connecting user interfaces, business logic, workflows, and data management.' },
     { title: 'Enterprise Workflow Automation | Power Automate', description: 'Designed and implemented automation pipelines connecting business applications, approval workflows, data processing, and enterprise data sources using Power Automate, SharePoint, and Dataverse.' },
     { title: 'Power Platform Governance | Security & ALM', description: 'Designed and tested governance solutions for DEV and PROD environments, including access approvals, Microsoft Entra ID security groups, role-based access control, and application lifecycle management practices.' },
-    { title: 'Power Platform Best Practices | Bilingual Learning App', description: 'Developed a bilingual interactive application using Power Apps and Power Fx, combining educational content, low-code development guidelines, and quizzes to support best practices.' },
+    { title: 'Power Platform Best Practices | Bilingual Learning App', description: 'Developed a bilingual interactive application using Power Apps and Power Fx, combining educational content, low-code development guidelines, and quizzes to support best practices for a multinational consulting and auditing company originally headquartered in Brazil.' },
   ],
   'pt-BR': [
-    { title: 'Intelligent Document Processing | AI Agent', description: 'Desenvolvimento e aprimoramento de agente de IA com Microsoft Copilot e Power Automate para interpretar imagens de faturas e formulários e extrair informações estruturadas.' },
+    { title: 'Intelligent Document Processing | AI Agent', description: 'Desenvolvimento e aprimoramento de agente de IA com Microsoft Copilot e Power Automate para interpretar imagens de faturas e formulários e extrair informações estruturadas para uma empresa internacional sediada na Suíça.' },
     { title: 'End-to-End Enterprise Application | Power Platform', description: 'Aplicações empresariais integrando Power Apps, Power Fx, Power Automate, Dataverse e SharePoint, conectando interfaces, lógica, fluxos e gestão de dados.' },
     { title: 'Enterprise Workflow Automation | Power Automate', description: 'Pipelines de automação conectando aplicações, aprovações, processamento e fontes corporativas de dados com Power Automate, SharePoint e Dataverse.' },
     { title: 'Power Platform Governance | Security & ALM', description: 'Governança DEV/PROD, aprovações de acesso, grupos Microsoft Entra ID, controle de acesso baseado em papéis e práticas de ALM.' },
-    { title: 'Power Platform Best Practices | Bilingual Learning App', description: 'Aplicação interativa bilíngue com Power Apps e Power Fx, conteúdo educacional, boas práticas low-code e quizzes.' },
+    { title: 'Power Platform Best Practices | Bilingual Learning App', description: 'Aplicação interativa bilíngue com Power Apps e Power Fx, conteúdo educacional, boas práticas low-code e quizzes para uma multinacional de consultoria e auditoria originalmente sediada no Brasil.' },
   ],
 }
 
@@ -64,6 +64,7 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
   })
   const pronext: ProfessionalExperience = {
     ...defaults('pronext', 1), id: 'pronext', order: 1, institution: 'ProNext', organization: 'ProNext',
+    organizationUrl: 'https://pronext.solutions/pt-br', logo: asset + 'pronext.svg',
     title: pt ? 'Estagiário em Desenvolvimento de Software e Automação Empresarial' : 'Software Development & Enterprise Automation Intern',
     affiliation: pt ? 'Estágio · Remoto' : 'Internship · Remote',
     period: pt ? 'mar. 2026 – dez. 2026' : 'Mar 2026 – Dec 2026', duration: pt ? '10 meses' : '10 months',
