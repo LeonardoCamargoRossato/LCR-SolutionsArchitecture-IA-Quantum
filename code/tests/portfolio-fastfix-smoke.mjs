@@ -106,7 +106,7 @@ try {
   assert.equal(await page.locator('.not-found').count(), 0, 'Operational Excellence route must resolve')
   assert.match((await page.locator('main').innerText()).toLowerCase(), /research in progress|research workflow/)
   const operationalCarousel = page.locator('[data-standard-structure="project-carousel"]')
-  await operationalCarousel.scrollIntoViewIfNeeded()
+  await operationalCarousel.locator('.case-story-cover').scrollIntoViewIfNeeded()
   const operationalPreview = operationalCarousel.locator('.case-story-cover img.progressive-image-main')
   await operationalPreview.waitFor({ state: 'visible' })
   assert.match(await operationalPreview.getAttribute('src'), /operational-excellence-01-research-hero\.webp$/)
