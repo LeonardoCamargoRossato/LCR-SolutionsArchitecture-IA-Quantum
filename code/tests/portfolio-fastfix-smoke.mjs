@@ -67,7 +67,8 @@ try {
   assert.equal(await page.locator('.not-found').count(), 0, 'Operational Excellence route must resolve')
   assert.match((await page.locator('main').innerText()).toLowerCase(), /research in progress|research workflow/)
 
-  await page.evaluate(() => { localStorage.setItem('portfolio-locale', 'pt-BR'); location.hash = '/?portal=skip' })
+  await page.locator('.language-picker-trigger').click()
+  await page.getByRole('button', { name: 'PT BR' }).click()
   await page.waitForFunction(() => document.documentElement.lang === 'pt-BR')
   assert.equal((await page.locator('.additional-work-toggle').innerText()).trim(), 'Ver mais')
   await page.setViewportSize({ width: 390, height: 844 })
