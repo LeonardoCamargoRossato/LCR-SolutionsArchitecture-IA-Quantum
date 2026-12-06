@@ -504,9 +504,10 @@
 }
 .portfolio-home .hero-v3 .hero-scientific-description {
   margin-top: 16px;
-  max-width: 70ch;
-  font-size: 12px;
+  max-width: 66ch;
+  font-size: 11px;
   line-height: 1.45;
+  text-wrap: balance;
 }
 .portfolio-home .hero-v3-actions { margin-top: 8px; }
 .portfolio-home .hero-v3-actions .hero-specializations { margin-top: 0; }
