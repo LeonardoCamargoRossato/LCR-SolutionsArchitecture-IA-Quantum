@@ -98,3 +98,16 @@
     transition: none !important;
   }
 }
+@media (max-width: 600px) {
+  .portfolio-home .hero-v3 .hero-v3-actions .hero-actions { margin-top: 10px; }
+  .portfolio-home .hero-v3 .hero-actions a.button { min-height: 27px; height: 27px; padding-block: 0; }
+  .portfolio-home .hero-v3 > .hero-graph-field--v5 { margin-top: 8px; }
+  .portfolio-home .hero-graph-field--v5[data-phase='neural'] .hero-v4-mobile { inset: 0 1% 25%; }
+  .portfolio-home .hero-graph-field--v5 .hero-v13-particle-wave { translate: 0 -18%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio-home .hero-graph-field--v5[data-playing='true'] .hero-v13-particle-wave {
+      animation: mobile-wave-rise 4s ease-in-out infinite alternate;
+    }
+  }
+}
+@keyframes mobile-wave-rise { to { translate: 0 -32%; } }
