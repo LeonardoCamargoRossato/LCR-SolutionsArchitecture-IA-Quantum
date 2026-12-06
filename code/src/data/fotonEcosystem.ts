@@ -134,27 +134,27 @@ export const selectedCaseEditorial = {
     },
   },
   'cities-comparing': {
-    title: 'Series Compare',
+    title: 'Cities Comparison',
     subtitle: 'Data Engineering, Quantitative Analysis & Interactive Comparison',
     category: 'Data Engineering / Quantitative Research',
     status: 'Research Software' as const,
     description: 'Research software originating in MSc research in Physics and Econophysics at UFRGS, combining data engineering, ETL, statistical analysis, mathematical optimization, clustering and interactive comparative visualization.',
-    technologies: ['Python', 'SQL', 'ETL', 'Pandas', 'Streamlit', 'Jupyter', 'Statistical Analysis', 'Optimization', 'Clustering', 'Plotly', 'Data Engineering'],
+    technologies: ['Python', 'ETL', 'Pandas', 'Streamlit', 'Jupyter', 'Statistical Analysis', 'Optimization', 'Clustering', 'Plotly', 'Data Engineering'],
     sections: {
-      overview: ['Series Compare is the research-software track derived from the MSc research in Physics and Econophysics at UFRGS. It retains the historical Series Compare route and research-platform links.'],
+      overview: ['Cities Comparison is research software derived from MSc research in Physics and Econophysics at UFRGS. It combines data engineering, quantitative and statistical methods, optimization, clustering and interactive visualization.'],
       approach: ['The research process includes data engineering, ETL, quantitative and statistical analysis, optimization, clustering and interactive visualization. The work emphasizes reproducibility and preserves the academic provenance of the project.'],
       context: { title: 'Academic origin', body: 'Developed from the MSc research in Physics and Econophysics at the Federal University of Rio Grande do Sul (UFRGS).' },
     },
     translations: {
       'pt-BR': {
-        title: 'Series Compare',
+        title: 'Cities Comparison',
         subtitle: 'Engenharia de Dados, Análise Quantitativa e Comparação Interativa',
         category: 'Engenharia de Dados / Pesquisa Quantitativa',
         status: 'Research Software' as const,
         description: 'Software de pesquisa originado no mestrado em Física e Econofísica na UFRGS, combinando engenharia de dados, ETL, análise estatística, otimização matemática, clustering e visualização comparativa interativa.',
-        technologies: ['Python', 'SQL', 'ETL', 'Pandas', 'Streamlit', 'Jupyter', 'Análise Estatística', 'Otimização', 'Clustering', 'Plotly', 'Engenharia de Dados'],
+        technologies: ['Python', 'ETL', 'Pandas', 'Streamlit', 'Jupyter', 'Análise Estatística', 'Otimização', 'Clustering', 'Plotly', 'Engenharia de Dados'],
         sections: {
-          overview: ['Series Compare é a frente de software de pesquisa derivada do mestrado em Física e Econofísica na UFRGS. Preserva a rota histórica Series Compare e os links da plataforma de pesquisa.'],
+          overview: ['Cities Comparison é um software de pesquisa derivado do mestrado em Física e Econofísica na UFRGS. Combina engenharia de dados, métodos quantitativos e estatísticos, otimização, clustering e visualização interativa.'],
           approach: ['O fluxo de pesquisa envolve engenharia de dados, ETL, análise quantitativa e estatística, otimização, clustering e visualização interativa. O trabalho prioriza reprodutibilidade e preserva a origem acadêmica do projeto.'],
           context: { title: 'Origem acadêmica', body: 'Desenvolvido a partir da pesquisa de mestrado em Física e Econofísica na Universidade Federal do Rio Grande do Sul (UFRGS).' },
         },
