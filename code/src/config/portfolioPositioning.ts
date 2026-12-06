@@ -10,7 +10,7 @@ export const PORTFOLIO_HERO_CONTENT = {
     title: 'AI Engineer & Software Developer',
     subtitle: 'Building Intelligent Solutions.',
     description: 'I design and build intelligent software combining AI, data engineering, hybrid RAG and systems architecture.',
-    scientificDescription: 'My background in physics and scientific computing provides a strong quantitative foundation, complemented by research in quantum technologies and complex systems.',
+    scientificDescription: 'My background in physics and scientific computing provides a strong quantitative foundation, using applied mathematics and statistics techniques resulting in research projects and international papers.',
     education: 'PhD Researcher in Computer Engineering at ITA | MSc & BSc in Physics',
     experience: 'Applied AI & Enterprise Automation at ProNext and Instituto Foton',
     availability: 'Open to professional opportunities',
