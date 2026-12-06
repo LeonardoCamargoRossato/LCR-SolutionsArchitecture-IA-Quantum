@@ -42,7 +42,7 @@ try {
   assert.match(await hero.locator('.hero-professional-details').innerText(), /PhD Researcher.*ITA.*MSc.*BSc/)
   assert.match(await hero.locator('.hero-professional-details').innerText(), /ProNext and Instituto Foton/)
   assert.match(await hero.locator('.hero-availability').innerText(), /Open to professional opportunities/)
-  assert.deepEqual((await hero.locator('.hero-actions .button').allTextContents()).map(value => value.trim()), ['Explore Projects', 'Download CV'])
+  assert.deepEqual((await hero.locator('.hero-actions .button').allTextContents()).map(value => value.trim()), ['Explore Projects', 'View CV'])
   assert.equal(await hero.locator('.hero-actions .button-secondary').first().getAttribute('href'), '#projects')
   assert.match(await hero.locator('.hero-actions .button-secondary').last().getAttribute('href'), /\/about$/)
   assert.equal(await hero.locator('.hero-specializations .hero-skill-tag').count(), 4)
