@@ -6840,12 +6840,12 @@ img[data-demand-pending='true'] { opacity: 0; }
 }
 .about-contact-email span { min-width: 0; overflow-wrap: anywhere; }
 @media (min-width: 761px) {
-  .home-about { padding-top: 24px; }
+  .portfolio-home > .home-about.section { padding-top: 16px; }
   /* The media column alone sets the first grid track; the biography stretches
      to that track without measuring transformed reveal elements in JavaScript. */
   .home-about-grid { row-gap: 0; }
   .home-about-grid > .about-media {
-    width: min(100%, 300px, clamp(220px, calc((100svh - 360px) * .8), 300px));
+    width: min(100%, clamp(200px, calc((100svh - 440px) * .8), 272px));
     justify-self: center;
   }
   .home-about-grid > .about-mini-copy--compact {
@@ -6858,8 +6858,9 @@ img[data-demand-pending='true'] { opacity: 0; }
   .home-about .about-mini-footer .about-universities-footer {
     height: 44px; min-height: 44px; padding: 0; align-items: center;
   }
-  .home-about-grid > .about-gallery-section { margin-top: 12px; padding-top: 12px; }
-  .home-about .about-gallery-heading { margin-bottom: 12px; }
+  .home-about-grid > .about-gallery-section { margin-top: 8px; padding-top: 8px; }
+  .home-about .about-gallery-heading { margin-bottom: 8px; }
+  .home-about .about-gallery-heading h3 { margin: 3px 0 2px; }
 }
 @media (min-width: 721px) and (max-width: 760px) {
   .home-about .about-mini-copy--compact { height: auto; }

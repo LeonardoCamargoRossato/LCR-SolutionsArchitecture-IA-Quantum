@@ -114,6 +114,12 @@ try {
     const copy = document.querySelector('.about-mini-copy--compact')
     return media && copy && media.getAttribute('data-reveal-state') === 'visible' && copy.getAttribute('data-reveal-state') === 'visible'
   })
+  // Wait for the last smooth navigation to settle at the real fixed-header anchor.
+  await page.waitForFunction(() => Math.abs(document.getElementById('about').getBoundingClientRect().top - 84) < 3)
+  await page.waitForFunction(() => {
+    const image = document.querySelector('.about-gallery-card img')
+    return image && image.complete && image.naturalWidth > 0
+  })
   const geometry = await aboutGeometry()
   console.log('About layout:', JSON.stringify(geometry))
   assert(Math.abs(geometry.media.bottom - geometry.copy.bottom) < 3, 'About columns must share their bottom edge')
