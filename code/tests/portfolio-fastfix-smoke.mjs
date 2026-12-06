@@ -95,14 +95,30 @@ try {
   assert.equal(await aboutContacts.locator('.about-contact-email').getAttribute('href'), 'mailto:leo.c.rossato@gmail.com')
   assert.equal((await aboutContacts.locator('.about-contact-email').innerText()).trim(), 'leo.c.rossato@gmail.com')
   await page.evaluate(() => document.getElementById('about').scrollIntoView({ behavior: 'instant' }))
-  await page.waitForFunction(() => {
-    const media = document.querySelector('.about-media').getBoundingClientRect()
-    const copy = document.querySelector('.about-mini-copy--compact').getBoundingClientRect()
-    const email = document.querySelector('.about-contact-email').getBoundingClientRect()
-    const universities = document.querySelector('.about-mini-footer .about-universities-footer').getBoundingClientRect()
-    const gallery = document.querySelector('.about-gallery-card img').getBoundingClientRect()
-    return Math.abs(media.bottom - copy.bottom) < 3 && Math.abs(email.bottom - universities.bottom) < 3 && gallery.top + 50 < innerHeight
+  const aboutGeometry = () => page.evaluate(() => {
+    const rect = selector => {
+      const el = document.querySelector(selector)
+      if (!el) return null
+      const { top, bottom, height } = el.getBoundingClientRect()
+      return { top, bottom, height }
+    }
+    return {
+      viewport: innerHeight, scroll: scrollY,
+      media: rect('.about-media'), copy: rect('.about-mini-copy--compact'),
+      email: rect('.about-contact-email'), universities: rect('.about-mini-footer .about-universities-footer'),
+      gallery: rect('.about-gallery-card img'), galleryCard: rect('.about-gallery-card')
+    }
   })
+  await page.waitForFunction(() => {
+    const media = document.querySelector('.about-media')
+    const copy = document.querySelector('.about-mini-copy--compact')
+    return media && copy && media.getAttribute('data-reveal-state') === 'visible' && copy.getAttribute('data-reveal-state') === 'visible'
+  })
+  const geometry = await aboutGeometry()
+  console.log('About layout:', JSON.stringify(geometry))
+  assert(Math.abs(geometry.media.bottom - geometry.copy.bottom) < 3, 'About columns must share their bottom edge')
+  assert(Math.abs(geometry.email.bottom - geometry.universities.bottom) < 3, 'Email and universities must align')
+  assert(geometry.gallery && geometry.gallery.top + 50 < geometry.viewport, 'At least 50px of the gallery photo must be visible at 1440x900')
   await page.locator('.about-mini-footer .about-read-more').click()
   const aboutDialog = page.locator('.about-details-dialog')
   assert.equal(await aboutDialog.evaluate(dialog => dialog.open), true)

@@ -31,31 +31,8 @@ export function Home() {
   const [cvOpen, setCvOpen] = useState(false)
   const [additionalWorkExpanded, setAdditionalWorkExpanded] = useState(false)
   const homeRef = useRef<HTMLElement>(null)
-  const aboutMediaRef = useRef<HTMLDivElement>(null)
-  const [aboutReferenceHeight, setAboutReferenceHeight] = useState<number | null>(null)
   const homeMotionEnabled = useHomeMotionEnabled()
   useHomeEntrance(homeRef, homeMotionEnabled)
-
-  // The photo + last contact line is the desktop height reference for About.
-  // The right column never grows the section; its details open on demand.
-  useEffect(() => {
-    const media = aboutMediaRef.current
-    if (!media) return
-    const update = () => {
-      const height = window.matchMedia('(min-width: 721px)').matches
-        ? Math.ceil(media.getBoundingClientRect().height)
-        : null
-      setAboutReferenceHeight((previous) => previous === height ? previous : height)
-    }
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
-    observer?.observe(media)
-    window.addEventListener('resize', update)
-    update()
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener('resize', update)
-    }
-  }, [])
 
   const home = localizedHome(content.home, locale)
   const about = localizedAbout(content.about, locale)
@@ -186,7 +163,7 @@ export function Home() {
 
       <section className="section home-about" id="about">
         <div className="site-container home-about-grid">
-          <div className="about-media" data-reveal="right" ref={aboutMediaRef}>
+          <div className="about-media" data-reveal="right">
             <div className="profile-frame">
               <DemandImage src={officialProfileUrl} alt="Leonardo Rossato" data-testid="official-profile-photo" />
             </div>
@@ -212,7 +189,7 @@ export function Home() {
             bio={about.bio ?? []}
             valueProposition={about.valueProposition}
             experiences={about.experiences ?? []}
-            matchingHeight={aboutReferenceHeight}
+            matchingHeight={null}
           />
           <div className="about-section-closing" aria-hidden="true" />
 
