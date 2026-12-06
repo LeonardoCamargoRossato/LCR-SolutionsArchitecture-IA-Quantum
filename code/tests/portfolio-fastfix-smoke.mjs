@@ -34,6 +34,7 @@ try {
   assert.match(await header.locator('.header-social-link[aria-label="GitHub"]').getAttribute('href'), /github\.com/)
   const hero = page.locator('.hero-v3')
   await hero.locator('.hero-type-title').waitFor()
+  await page.waitForFunction(() => document.querySelector('.hero-type-title')?.getAttribute('data-typing-complete') === 'true')
   assert.match(await hero.locator('.hero-type-title').innerText(), /AI Engineer & Software Developer/)
   assert.equal(await hero.locator('.hero-v3-copy .eyebrow').count(), 0, 'The repeated name must be absent from the Hero')
   assert.match(await hero.locator('.hero-description').innerText(), /data engineering, hybrid RAG/)
