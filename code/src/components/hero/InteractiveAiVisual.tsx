@@ -213,10 +213,9 @@ export function InteractiveAiVisual({ locale }: { locale: 'pt-BR' | 'en-US' }) {
           </button>
         ))}
       </div>
-      <div className="hero-v4-stage-marker" aria-hidden="true">
-        {phase === 'neural' ? (pt ? 'ARQUITETURA NEURAL' : 'NEURAL ARCHITECTURE') : phase === 'code' ? (pt ? 'GERAÇÃO DE SOFTWARE' : 'SOFTWARE GENERATION') : 'HAMLET AI'}
-        {phase === 'neural' && !reduced ? <span className="hero-v4-drag-hint"> · {pt ? 'ARRASTE PARA EXPLORAR' : 'DRAG TO EXPLORE'}</span> : null}
-      </div>
+      {phase !== 'neural' && <div className="hero-v4-stage-marker" aria-hidden="true">
+        {phase === 'code' ? (pt ? 'GERAÇÃO DE SOFTWARE' : 'SOFTWARE GENERATION') : 'HAMLET AI'}
+      </div>}
       <button
         type="button"
         className="hero-graph-motion-control"
