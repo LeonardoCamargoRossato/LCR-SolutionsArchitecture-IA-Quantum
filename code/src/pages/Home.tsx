@@ -13,6 +13,7 @@ import { InteractiveAiVisual } from '../components/hero/InteractiveAiVisual'
 import { MoreProjectCard } from '../components/MoreProjectCard'
 import { ProjectCard } from '../components/ProjectCard'
 import { SectionTitle } from '../components/SectionTitle'
+import { scrollToHomeSection } from '../components/RouteScroll'
 import { SocialLinkList } from '../components/SocialLinks'
 import { WorkProcessSection } from '../components/WorkProcessSection'
 import { externalLinks } from '../config/externalLinks'
@@ -111,14 +112,19 @@ export function Home() {
                   href="#projects"
                   onClick={(event) => {
                     event.preventDefault()
-                    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    scrollToHomeSection('projects')
                   }}
                 >
                   {t('heroViewWork')}
                 </a>
                 <a
                   className="button button-secondary"
-                  href="/LCR-SolutionsArchitecture-IA-Quantum/about"
+                  href="#/about"
+                  onClick={(event) => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+                    event.preventDefault()
+                    scrollToHomeSection('about')
+                  }}
                 >
                   {t('viewCv')}
                 </a>

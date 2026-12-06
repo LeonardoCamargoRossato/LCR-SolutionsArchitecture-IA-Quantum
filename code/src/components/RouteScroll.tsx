@@ -2,6 +2,14 @@
 import { useLayoutEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 
+/** Shared in-page navigation for the header and Hero actions. */
+export function scrollToHomeSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({
+    block: 'start',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  })
+}
+
 const positions=new Map<string,{x:number;y:number}>()
 /** Router-level restoration, including lazy route mounts. Store positions by
  * history entry, not URL. Explicit section navigation overrides top reset.

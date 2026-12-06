@@ -8,6 +8,7 @@ import type { Locale } from '../i18n/types'
 import { officialProfileUrl } from '../assets/public/officialProfile'
 import { useTheme } from '../providers/ThemeProvider'
 import { FlagIcon } from './header/FlagIcon'
+import { scrollToHomeSection } from './RouteScroll'
 import './header/header-controls.css'
 
 const LANGUAGES: ReadonlyArray<{ locale: Locale; label: string }> = [
@@ -25,6 +26,22 @@ const HOME_SECTIONS = [
   { id: 'about', en: 'About Me', pt: 'Sobre Mim' },
   { id: 'contact', en: 'Contact', pt: 'Contato' },
 ] as const
+
+function readActiveSection(header: HTMLElement | null): string {
+  const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom ?? 66)
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+  // Use a reading line inside the visible area, not an exact pixel boundary.
+  const readingLine = Math.max(headerBottom, padding) + Math.min(100, window.innerHeight * .12)
+  let current: string = 'hero'
+  for (const { id } of HOME_SECTIONS) {
+    const section = document.getElementById(id)
+    if (section && section.getBoundingClientRect().top <= readingLine) current = id
+  }
+  const contact = document.getElementById('contact')
+  if (contact && window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
+    && contact.getBoundingClientRect().top < window.innerHeight) current = 'contact'
+  return current
+}
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -62,16 +79,7 @@ export function Header() {
     let home: HTMLElement | null = null
     const update = () => {
       frame = 0
-      const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 66
-      const readingLine = Math.max(headerBottom, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 8
-      let current: string = 'hero'
-      for (const { id } of HOME_SECTIONS) {
-        const section = document.getElementById(id)
-        if (section && section.getBoundingClientRect().top <= readingLine) current = id
-      }
-      const contact = document.getElementById('contact')
-      if (contact && window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
-        && contact.getBoundingClientRect().top < window.innerHeight) current = 'contact'
+      const current = readActiveSection(headerRef.current)
       setActiveSection(previous => previous === current ? previous : current)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -92,14 +100,14 @@ export function Header() {
     observer.observe(document.body, { childList: true, subtree: true })
     if (headerRef.current) resize?.observe(headerRef.current)
     mount()
-    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('scroll', schedule, { passive: true, capture: true })
     window.addEventListener('resize', schedule)
     schedule()
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
       resize?.disconnect()
-      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('scroll', schedule, true)
       window.removeEventListener('resize', schedule)
     }
   }, [location.pathname])
@@ -180,16 +188,14 @@ export function Header() {
   }
 
   const goToSection = (sectionId: string, experienceId?: string) => {
+    setActiveSection(sectionId)
     const scroll = () => {
       window.setTimeout(() => {
         if (experienceId) {
           const tab = document.querySelector<HTMLButtonElement>(`[role="tab"][id$="-experience-${experienceId}"]`)
           tab?.click()
         }
-        document.getElementById(sectionId)?.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-          block: 'start',
-        })
+        scrollToHomeSection(sectionId)
       }, 60)
     }
 
@@ -217,7 +223,7 @@ export function Header() {
         <nav ref={navRef} id="portfolio-primary-navigation" className={`nav ${open ? 'nav-open' : ''}`} aria-label={locale === 'pt-BR' ? 'Navegação principal' : 'Primary navigation'}>
           <div className="section-nav-picker" ref={sectionsRef}>
             <button ref={sectionsButtonRef} type="button" className="section-nav-trigger" aria-label={locale === 'pt-BR' ? 'Navegar pelas seções' : 'Navigate sections'} aria-expanded={sectionsOpen} aria-controls="section-nav-options"
-              onClick={() => { setExperienceOpen(false); setLanguageOpen(false); setSectionsOpen(value => !value) }}>
+              onClick={() => { if (location.pathname === '/') setActiveSection(readActiveSection(headerRef.current)); setExperienceOpen(false); setLanguageOpen(false); setSectionsOpen(value => !value) }}>
               <Menu size={19} aria-hidden="true" />
             </button>
             {(sectionsOpen || (open && !experienceOpen)) && <div className="section-nav-options" id="section-nav-options" aria-label={locale === 'pt-BR' ? 'Seções da página inicial' : 'Home sections'}>
@@ -296,7 +302,7 @@ export function Header() {
             aria-label={locale === 'pt-BR' ? 'Abrir ou fechar menu' : 'Toggle navigation'}
             aria-expanded={open}
             aria-controls="portfolio-primary-navigation"
-            onClick={() => { setLanguageOpen(false); setExperienceOpen(false); setSectionsOpen(false); setOpen(value => !value) }}
+            onClick={() => { if (location.pathname === '/') setActiveSection(readActiveSection(headerRef.current)); setLanguageOpen(false); setExperienceOpen(false); setSectionsOpen(false); setOpen(value => !value) }}
           >
             {open ? <X size={19} /> : <Menu size={19} />}
           </button>
