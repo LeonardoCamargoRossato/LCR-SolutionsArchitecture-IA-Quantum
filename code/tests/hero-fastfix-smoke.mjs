@@ -24,9 +24,9 @@ for (const skill of ['LLMs & AI Agents', 'RAG & Hybrid Retrieval', 'Data & Optim
 }
 
 assert.doesNotMatch(styles, /hero-type-caret|@keyframes hero-caret/)
-assert.match(styles, /\.hero-v3-actions \.hero-specializations\s*\{\s*margin-top:\s*10px;/)
+assert.match(styles, /\.hero-v3-actions \.hero-specializations\s*\{\s*margin-top:\s*4px;/)
 assert.match(styles, /\.hero-v3 \.hero-scientific-description\s*\{[^}]*max-width:\s*590px;[^}]*font-size:\s*12px;/)
-assert.match(styles, /\.hero-v3-actions \.hero-actions\s*\{\s*margin-top:\s*20px;/)
-assert.match(styles, /\.hero-v3-actions \.hero-actions \.button\s*\{\s*min-height:\s*40px;/)
+assert.match(styles, /\.hero-v3-actions \.hero-actions\s*\{\s*margin-top:\s*32px;/)
+assert.match(styles, /\.hero-v3-actions \.hero-actions \.button\s*\{\s*min-height:\s*30px;/)
 
 console.log('PASS lightweight Hero FastFix smoke')

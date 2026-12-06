@@ -46,8 +46,8 @@
 .hero-v3 .hero-v3-copy,
 .hero-v3 .hero-v3-actions { max-width: 720px; }
 .hero-v3 .hero-type-title { max-width: 720px; }
-.hero-v3 .hero-description { max-width: 690px; margin: 12px 0 0; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.55; }
-.hero-v3 .hero-scientific-description { max-width: 590px; margin: 8px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.45; font-weight: 400; }
+.hero-v3 .hero-description { max-width: 690px; margin: 5px 0 0; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.5; }
+.hero-v3 .hero-scientific-description { max-width: 590px; margin: 16px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.45; font-weight: 400; }
 .hero-specializations {
   max-width: 700px;
   display: flex;
@@ -64,9 +64,9 @@
 .hero-availability > span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #078a39; }
 [data-theme='dark'] .hero-availability { color: #22ff76; }
 [data-theme='dark'] .hero-availability > span { background: #22ff76; }
-.hero-v3-actions .hero-actions { margin-top: 20px; }
-.hero-v3-actions .hero-actions .button { min-height: 40px; padding-block: 0; }
-.hero-v3-actions .hero-specializations { margin-top: 10px; }
+.hero-v3-actions .hero-actions { margin-top: 32px; }
+.hero-v3-actions .hero-actions .button { min-height: 30px; height: 30px; padding-block: 0; line-height: 1.2; }
+.hero-v3-actions .hero-specializations { margin-top: 4px; }
 @media (max-width: 600px) {
   .hero-v3 .hero-v3-content { transform: none; }
   .hero-professional-details { font-size: 11px; }
