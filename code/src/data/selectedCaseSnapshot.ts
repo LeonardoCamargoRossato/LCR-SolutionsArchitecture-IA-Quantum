@@ -203,12 +203,9 @@ export const selectedCaseSnapshot: readonly Project[] = [
     "subtitle": "Quantitative & Data Platform",
     "category": "Data Engineering / Quantitative Analysis",
     "status": "Research Software",
-    "description": "Full-stack quantitative and data platform derived from MSc research for socioeconomic analysis, combining data engineering, PostgreSQL/SQL and CRUD, clustering, quantitative methods, statistical analysis and interactive visualization.",
+    "description": "Quantitative research platform derived from MSc work in socioeconomic analysis, combining data engineering, ETL, clustering, quantitative methods, statistical analysis, mathematical optimization and interactive visualization.",
     "technologies": [
       "Python",
-      "PostgreSQL",
-      "SQL",
-      "CRUD",
       "Pandas",
       "Streamlit",
       "Jupyter",
@@ -260,11 +257,9 @@ export const selectedCaseSnapshot: readonly Project[] = [
       },
       "properties": "Geographic comparison, scatter plots, binscatters, histograms, boxplots, DataFrames and scientific modules developed with Python and Jupyter Notebook.",
       "architecture": {
-        "body": "The project connects Python/Jupyter research workflows to data processing, PostgreSQL/SQL and CRUD where implemented, and an interactive Streamlit interface for exploration and comparison.",
+        "body": "The project connects Python/Jupyter research workflows for ETL, preparation, statistical analysis and quantitative methods to an interactive Streamlit interface for exploration and comparison.",
         "items": [
           "ETL / preprocessing",
-          "PostgreSQL / SQL",
-          "CRUD",
           "Clustering",
           "Graph-based methods",
           "Statistical analysis",
@@ -273,9 +268,6 @@ export const selectedCaseSnapshot: readonly Project[] = [
       },
       "technologies": [
         "Python",
-        "PostgreSQL",
-        "SQL",
-        "CRUD",
         "Pandas",
         "Streamlit",
         "Jupyter",
@@ -308,12 +300,9 @@ export const selectedCaseSnapshot: readonly Project[] = [
         "subtitle": "Plataforma Quantitativa & de Dados",
         "category": "Engenharia de Dados / Análise Quantitativa",
         "status": "Research Software",
-        "description": "Plataforma full-stack quantitativa e de dados derivada da pesquisa de mestrado para análise socioeconômica, combinando engenharia de dados, PostgreSQL/SQL e CRUD, clustering, métodos quantitativos, análise estatística e visualização interativa.",
+        "description": "Plataforma de pesquisa quantitativa derivada do mestrado para análise socioeconômica, combinando engenharia de dados, ETL, clustering, métodos quantitativos, análise estatística, otimização matemática e visualização interativa.",
         "technologies": [
           "Python",
-          "PostgreSQL",
-          "SQL",
-          "CRUD",
           "Pandas",
           "Streamlit",
           "Jupyter",
@@ -365,11 +354,9 @@ export const selectedCaseSnapshot: readonly Project[] = [
           },
           "properties": "Comparação geográfica, scatter plots, binscatters, histogramas, boxplots, DataFrames e módulos científicos desenvolvidos em Python e Jupyter Notebook.",
           "architecture": {
-            "body": "O projeto conecta fluxos de pesquisa em Python/Jupyter ao processamento de dados, PostgreSQL/SQL e CRUD onde implementados, além de uma interface Streamlit interativa para exploração e comparação.",
+            "body": "O projeto conecta fluxos de pesquisa em Python/Jupyter para ETL, preparação, análise estatística e métodos quantitativos a uma interface Streamlit interativa para exploração e comparação.",
             "items": [
               "ETL / pré-processamento",
-              "PostgreSQL / SQL",
-              "CRUD",
               "Clustering",
               "Métodos baseados em grafos",
               "Análise estatística",
@@ -378,9 +365,6 @@ export const selectedCaseSnapshot: readonly Project[] = [
           },
           "technologies": [
             "Python",
-            "PostgreSQL",
-            "SQL",
-            "CRUD",
             "Pandas",
             "Streamlit",
             "Jupyter",
