@@ -75,7 +75,7 @@ export function Home() {
   return (
     <main className="portfolio-home" style={portfolioScaleStyle} ref={homeRef}
       data-home-motion={homeMotionEnabled ? 'running' : 'paused'}>
-      <section className="hero hero-positioning hero-v3" aria-label={locale === 'pt-BR' ? 'Apresentação profissional' : 'Professional introduction'}>
+      <section className="hero hero-positioning hero-v3" id="hero" aria-label={locale === 'pt-BR' ? 'Apresentação profissional' : 'Professional introduction'}>
         <div className="site-container hero-main hero-v3-layout">
           <div className="hero-v3-content">
             <div className="hero-v3-copy">
@@ -132,7 +132,7 @@ export function Home() {
       <section className="section selected-section" id="projects">
         <div className="site-container">
           <SectionTitle
-            eyebrow="01 / Portfolio"
+            eyebrow="02 / Portfolio"
             title={t('selectedWork')}
             description={settings.projectsIntro || t('selectedDescription')}
             reveal="right"
@@ -148,10 +148,14 @@ export function Home() {
         </div>
       </section>
 
+      <ExperienceSection experiences={about.experiences} />
+
+      <CapabilitiesSection capabilities={settings.capabilities} projects={projects} />
+
       <section className="section section-soft additional-work-section" id="additional-work">
         <div className="site-container">
           <SectionTitle
-            eyebrow="02 / Portfolio"
+            eyebrow="05 / Portfolio"
             title={t('moreProjects')}
             description={t('moreDescription')}
             reveal="left"
@@ -171,10 +175,6 @@ export function Home() {
           )}
         </div>
       </section>
-
-      <CapabilitiesSection capabilities={settings.capabilities} projects={projects} />
-
-      <ExperienceSection experiences={about.experiences} />
 
       <WorkProcessSection steps={settings.workProcess} compact />
 
@@ -218,7 +218,7 @@ export function Home() {
       <section className="section contact-section" id="contact">
         <div className="site-container contact-grid">
           <div className="contact-copy" data-reveal="left">
-            <div className="eyebrow">07 / {t('contactEyebrow')}</div>
+            <div className="eyebrow">08 / {t('contactEyebrow')}</div>
             <h2>{t('contactTitle')}</h2>
             <p>{settings.contactIntro || t('contactDescription')}</p>
             <div className="contact-contexts" aria-label={t('contactContextsLabel')}>

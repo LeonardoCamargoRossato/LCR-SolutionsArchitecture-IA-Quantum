@@ -87,7 +87,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
       <div className="site-container">
         <div className="section-title section-title-stacked" data-reveal="scale">
           <div>
-            <div className="eyebrow">04 / {t('experienceEyebrow')}</div>
+            <div className="eyebrow">03 / {t('experienceEyebrow')}</div>
             <h2 id={headingId}>{t('experienceTitle')}</h2>
           </div>
         </div>
@@ -146,7 +146,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
             >
               {items.map((item, index) => (
                 <button
-                  className={`experience-tab${item.id === 'pronext' ? ' experience-tab-featured' : ''}`}
+                  className={`experience-tab${['pronext', 'foton-cto'].includes(item.id) ? ' experience-tab-featured' : ''}`}
                   key={item.id}
                   id={`${prefix}-experience-${item.id}`}
                   type="button"
@@ -165,7 +165,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
           </div>
 
           <article
-            className={`experience-panel ${selectedTone}${selected.id === 'pronext' ? ' experience-panel-featured' : ''}`}
+            className={`experience-panel ${selectedTone}${['pronext', 'foton-cto'].includes(selected.id) ? ' experience-panel-featured' : ''}`}
             id={panelId}
             data-experience-id={selected.id}
             role="tabpanel"
