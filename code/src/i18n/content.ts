@@ -57,6 +57,7 @@ export function localizedProjectStatus(status: ProjectStatus, locale: Locale): s
     'Case Study in Progress': 'Estudo de Caso em Desenvolvimento',
     'Coming Soon': 'Em breve',
     'Academic Project': 'Projeto Acadêmico',
+    'Research in Progress': 'Pesquisa em andamento',
     'Projeto Acadêmico': 'Projeto Acadêmico',
   }
   return portuguese[status] ?? status
