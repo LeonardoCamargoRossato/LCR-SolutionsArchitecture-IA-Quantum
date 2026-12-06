@@ -1,8 +1,6 @@
 import type { Experience } from '../domain/models/About'
 import type { Locale } from '../i18n/types'
-import { fotonEcosystemContent } from './fotonEcosystem'
-
-type Related = { title: string; description: string; image?: string; private?: boolean }
+import { experienceMedia, proNextMedia, type Related } from './experienceMedia'
 export type ProfessionalExperience = Experience & {
   institution: string; affiliation?: string; duration?: string; ongoing?: boolean;
   commitment?: string; coursework?: string; logo?: string; tone: 'pronext' | 'foton' | 'neutral';
@@ -11,8 +9,7 @@ export type ProfessionalExperience = Experience & {
 const asset = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'assets/institutions/svg/'
 
 // Author-supplied LinkedIn editorial document (December 2026).
-// The first five documented competencies are not independently verified LinkedIn skill badges.
-// The illustrations require publication approval: no files or client material are imported.
+// December 6: author supplied the public LinkedIn screenshots and approved illustrative media.
 const proNextDescription = {
   'en-US': [
     'Developed end-to-end enterprise applications, automated workflows, and governance solutions within the Microsoft Power Platform ecosystem.',
@@ -61,7 +58,8 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
   const existing = Array.isArray(rows) ? rows : []
   const defaults = (id: string, order: number): Experience => existing.find(row => row.id === id) ?? { id, order, title: '', organization: '', period: '', description: '' }
   const neutral = (row: Experience): ProfessionalExperience => ({
-    ...row, institution: row.organization, tone: 'neutral', skills: [], related: [],
+    ...row, institution: row.organization, tone: 'neutral', skills: [], related: experienceMedia(row.id,locale),
+    ...(row.id === 'ufrgs' ? { period: pt ? 'nov. 2022 – mai. 2025' : 'Nov 2022 – May 2025', duration: pt ? '2 anos e 7 meses' : '2 years 7 months' } : {}),
     affiliation: ['ufsm','ufrgs'].includes(row.id) ? (pt ? 'Pesquisa acadêmica' : 'Academic research') : row.id === 'quantum-leagues' ? (pt ? 'Voluntariado' : 'Volunteer') : undefined,
   })
   const pronext: ProfessionalExperience = {
@@ -69,19 +67,19 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
     title: pt ? 'Estagiário em Desenvolvimento de Software e Automação Empresarial' : 'Software Development & Enterprise Automation Intern',
     affiliation: pt ? 'Estágio · Remoto' : 'Internship · Remote',
     period: pt ? 'mar. 2026 – dez. 2026' : 'Mar 2026 – Dec 2026', duration: pt ? '10 meses' : '10 months',
-    description: proNextDescription[locale].join('\n\n'),
+    description: proNextDescription[locale].join('\n\n') + '\n\nTechnologies & Competencies: Power Apps - Power Fx - Power Automate - Dataverse - SharePoint - Microsoft Copilot - Entra ID - AI Agents - Intelligent Document Processing - Data Engineering - APIs - SPFx - React - CRUD - RBAC - ALM - Power Platform Governance',
     summary: proNextDescription[locale].slice(0, 3).join('\n\n') + '\n\n' + (pt ? 'Também desenvolvi um agente Copilot integrado ao Power Automate e participei de iniciativas corporativas com clientes nacionais e internacionais.' : 'Also developed a Copilot agent integrated with Power Automate and participated in enterprise initiatives with Brazilian and international clients.'),
-    tone: 'pronext', skills: ['Power Apps', 'Power Fx', 'Power Automate', 'Dataverse', 'SharePoint'], related: proNextRelated[locale],
+    tone: 'pronext', skills: pt ? ['Inteligência artificial','Desenvolvimento de software','Microsoft Power Automate','Microsoft Power Platform','Engenharia de dados'] : ['Artificial Intelligence','Software Development','Microsoft Power Automate','Microsoft Power Platform','Data Engineering'], related: proNextMedia(proNextRelated[locale]),
   }
   const ita: ProfessionalExperience = {
     ...defaults('ita', 2), id: 'ita', order: 2, institution: 'ITA', organization: pt ? 'Instituto Tecnológico de Aeronáutica (ITA)' : 'Aeronautics Institute of Technology (ITA)',
     title: pt ? 'Pesquisador de Doutorado — Engenharia Eletrônica e Computação' : 'PhD Researcher — Electronic Engineering & Computing',
-    period: pt ? '2026 – atual' : '2026 – present', ongoing: true,
+    period: pt ? 'mar. 2026 – atual' : 'Mar 2026 – Present', ongoing: true,
     affiliation: pt ? 'Pesquisa de doutorado' : 'Doctoral research',
     coursework: pt ? 'Todas as disciplinas concluídas' : 'All coursework completed',
     commitment: pt ? 'Somente pesquisa · 2 finais de semana/mês' : 'Research only · 2 weekends/month',
     description: defaults('ita', 2).description || (pt ? 'Pesquisa em navegação autônoma sem GNSS e integração de sensores clássicos e quânticos.' : 'Research in GNSS-denied autonomous navigation and integration of classical and quantum sensors.'),
-    tone: 'neutral', logo: asset + 'ita.svg', skills: [], related: [],
+    tone: 'neutral', logo: asset + 'ita.svg', skills: [], related: experienceMedia('ita',locale),
   }
   const foton: ProfessionalExperience = {
     ...defaults('foton', 3), id: 'foton-cto', order: 3, institution: 'Instituto Foton', organization: 'Instituto Foton',
@@ -90,21 +88,21 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
     period: pt ? 'Presidência: 2024–2026' : 'Presidency: 2024–2026',
     affiliation: pt ? 'VOLUNTÁRIO' : 'VOLUNTEER', ongoing: true,
     commitment: pt ? 'Voluntário · 2 finais de semana/mês' : 'Volunteer · 2 weekends/month',
-    description: (pt ? 'Liderança tecnológica voluntária de uma organização científica sem fins lucrativos, abrangendo estratégia tecnológica, arquitetura de sistemas, desenvolvimento de software, gestão e coordenação do ecossistema tecnológico institucional. Mandato presidencial em encerramento em 2026, com continuidade da atuação tecnológica voluntária.' : 'Volunteer technology leadership for a nonprofit scientific organization, covering technology strategy, systems architecture, software development, management and coordination of the institutional technology ecosystem. The presidential term is concluding in 2026, with continuing volunteer technology work.') + (defaults('foton', 3).description ? '\n\n' + defaults('foton', 3).description : ''),
-    tone: 'foton', logo: asset + 'instituto-foton.svg', skills: [],
-    related: fotonEcosystemContent[locale].components.map(item => ({title: item.name, description: item.problem, image: item.imagePaths[0], private: item.private})),
+    description: pt ? "Liderança em desenvolvimento tecnológico, engenharia de software, P&D e estratégia institucional no Instituto Foton, organização sem fins lucrativos dedicada a tecnologias quânticas e emergentes.\n\nEngenharia de Software e Desenvolvimento Tecnológico\n\n• Site do Instituto Foton — Concepção, desenvolvimento e publicação do site institucional, integrando laboratórios, iniciativas de inovação, parcerias, notícias e conteúdo multilíngue.\n\n• Foton Hub — Arquitetura e desenvolvimento de plataforma de gestão institucional integrando governança, gestão documental, automação e gestão de dados com React, TypeScript, SPFx e Microsoft 365. (Plataforma privada.)\n\n• ResearchFlow Foton — Desenvolvimento em andamento de plataforma segura de gestão de pesquisa, integrando laboratórios, relatórios, gravações de áudio, controle de acesso baseado em papéis e dashboards com React, TypeScript, Supabase e PostgreSQL.\n\n• LCR Research Hub — Desenvolvimento em andamento de plataforma de aquisição de dados científicos, integrando APIs acadêmicas, recuperação automatizada, extração de metadados e exportação bibliográfica.\n\nLiderança, Pesquisa e Inovação\n\n• Liderança de iniciativas multidisciplinares em IA aplicada, computação quântica, engenharia de software e tecnologias emergentes.\n\n• Estabelecimento de fluxos de desenvolvimento envolvendo requisitos, arquitetura, implementação, testes, segurança e publicação.\n\n• Participação em mais de 400 reuniões estratégicas com executivos, representantes governamentais, universidades e ecossistemas de inovação nas cinco macrorregiões do Brasil.\n\n• Fomento de parcerias institucionais, pesquisa aplicada, transferência tecnológica e inovação.\n\nTecnologias: Python · React · TypeScript · SPFx · Microsoft 365 · Supabase · PostgreSQL · REST APIs · IA Aplicada · Engenharia de Dados · Arquitetura de Software · Computação Quântica\n\nMandato presidencial em encerramento em 2026, com continuidade da atuação tecnológica voluntária." : "Lead technology development, software engineering, R&D, and institutional strategy at Instituto Foton, a nonprofit dedicated to quantum and emerging technologies.\n\nSoftware Engineering & Technology Development\n\n• Instituto Foton Website — Designed, developed, and deployed the institutional website, integrating research laboratories, innovation initiatives, partnerships, news, and multilingual content.\n\n• Foton Hub — Architected and developed an institutional management platform integrating governance, document management, automation, and data management using React, TypeScript, SPFx, and Microsoft 365. (Private Platform.)\n\n• ResearchFlow Foton — Currently developing a secure research management platform integrating laboratory management, researcher reports, audio recordings, role-based access control, and dashboards using React, TypeScript, Supabase, and PostgreSQL.\n\n• LCR Research Hub — Currently developing a scientific data acquisition platform integrating academic database APIs, automated data retrieval, metadata extraction, and bibliographic data export.\n\nLeadership, Research & Innovation\n\n• Lead multidisciplinary initiatives involving applied AI, quantum computing, software engineering, and emerging technologies.\n\n• Establish development workflows covering requirements, architecture, implementation, testing, security, and deployment.\n\n• Engaged in 400+ strategic meetings with executives, government representatives, universities, and innovation ecosystems across Brazil's five macro-regions.\n\n• Foster institutional partnerships, applied research, technology transfer, and innovation.\n\nTechnologies: Python · React · TypeScript · SPFx · Microsoft 365 · Supabase · PostgreSQL · REST APIs · Applied AI · Data Engineering · Software Architecture · Quantum Computing\n\nThe presidential term is concluding in 2026, with continuing volunteer technology work.",
+    summary: pt ? 'Liderança em desenvolvimento tecnológico, engenharia de software, P&D e estratégia institucional. Mandato presidencial em encerramento em 2026, com continuidade da atuação tecnológica voluntária.' : 'Lead technology development, software engineering, R&D, and institutional strategy at Instituto Foton. The presidential term is concluding in 2026, with continuing volunteer technology work.',
+    tone: 'foton', logo: asset + 'instituto-foton.svg',
+    skills: pt ? ['Liderança em tecnologia','Gestão de projetos','Desenvolvimento de software','Tecnologias Quânticas','Inteligência artificial'] : ['Technology Leadership','Project Management','Software Development','Quantum Technologies','Artificial Intelligence'],
+    related: experienceMedia('foton-cto',locale),
   }
-  // Preserve the separate national movement and all other existing entries.
-  // The author's May profile confirms LACQ co-founding but not exact dates.
-  const others = existing.filter(row => !['pronext','ita','foton','foton-cto'].includes(row.id)).map(neutral).sort((a,b) => a.order-b.order)
-  if (!others.some(row => /lacq|feynman/i.test(row.id + ' ' + row.organization))) {
-    others.push({
-      id: 'lacq-feynman', order: 999, institution: 'LACQ Feynman', organization: 'LACQ Feynman',
-      title: pt ? 'Cofundador' : 'Co-Founder', period: pt ? 'Período a confirmar' : 'Dates to be confirmed',
-      description: pt ? 'Atuação na formação de talentos e no desenvolvimento do movimento nacional de ligas acadêmicas de computação quântica.' : 'Focused on talent development and building the national movement of quantum computing academic leagues in Brazil.',
-      tone: 'neutral', skills: [], related: [],
-    })
-  }
+  // LinkedIn screenshot identifies the national movement as LACQ Feynman.
+  const others = existing.filter(row => !['pronext','ita','foton','foton-cto','lacq-feynman'].includes(row.id)).map(neutral).sort((a,b) => a.order-b.order)
+  const lacq = others.find(row => row.id === 'quantum-leagues')
+  if (lacq) Object.assign(lacq, {
+    institution: 'LACQ Feynman', organization: 'LACQ Feynman',
+    title: pt ? 'Cofundador e VP | LACQ — Movimento Brasileiro de Ligas Acadêmicas de Computação Quântica (Voluntário)' : 'Co-Founder & VP | LACQ - Brazilian Quantum Computing Academic League Movement (Volunteer)',
+    period: pt ? 'jun. 2024 – mar. 2026' : 'Jun 2024 – Mar 2026', duration: pt ? '1 ano e 10 meses' : '1 year 10 months',
+    affiliation: pt ? 'Voluntariado · Remoto' : 'Volunteer · Remote',
+  })
   return [pronext, ita, foton, ...others]
 }
 export function experiencePath(id: string) {

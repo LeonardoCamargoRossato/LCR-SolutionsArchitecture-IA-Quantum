@@ -59,3 +59,19 @@ a.experience-related-card .experience-related-copy { padding-right:28px; }
   .experience-full-button { margin-left:0; }
 }
 @media(prefers-reduced-motion:reduce) { .experience-section .experience-tab { transition:none; } }
+
+/* Full experience media: alternating image/text, with the shared demand-loaded viewer. */
+.experience-full-page .experience-related-rows { grid-template-columns: minmax(0,1fr); gap: 20px; }
+.experience-full-page .experience-related-rows .experience-related-card { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; gap:20px; padding:14px; }
+.experience-full-page .experience-related-rows .experience-related-card:nth-child(even) .experience-media-open { order:2; }
+.experience-full-page .experience-related-rows .experience-related-copy { padding:12px; }
+.experience-full-page .experience-related-rows .experience-related-copy strong { font-size:clamp(17px,2vw,24px); }
+.experience-full-page .experience-related-rows .experience-related-copy p { font-size:15px; }
+.experience-media-open { position:relative; display:block; width:100%; padding:0; border:0; border-radius:9px; overflow:hidden; background:var(--surface-alt); cursor:zoom-in; }
+.experience-media-open:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+.experience-media-expand { position:absolute; right:8px; bottom:8px; display:grid; place-items:center; width:44px; height:44px; border-radius:8px; background:#14213d; color:#fff; }
+.experience-illustrative { margin-top:10px; }
+@media(max-width:760px) {
+ .experience-full-page .experience-related-rows .experience-related-card { grid-template-columns:minmax(0,1fr); gap:6px; padding:9px; }
+ .experience-full-page .experience-related-rows .experience-related-card:nth-child(even) .experience-media-open { order:0; }
+}

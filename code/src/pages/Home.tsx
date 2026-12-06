@@ -6,7 +6,6 @@ import { AboutGallery } from '../components/AboutGallery'
 import { AboutCompact } from '../components/AboutCompact'
 import { CapabilitiesSection } from '../components/CapabilitiesSection'
 import { ContactForm } from '../components/ContactForm'
-import { CvViewer } from '../components/CvViewer'
 import { ExperienceSection } from '../components/ExperienceSection'
 import { HeroTypeTitle } from '../components/HeroTypeTitle'
 import { InteractiveAiVisual } from '../components/hero/InteractiveAiVisual'
@@ -28,7 +27,6 @@ import { officialCvUrl } from '../assets/public/officialCv'
 export function Home() {
   const { content, projects, selectedWork, additionalWork } = useSiteContent()
   const { locale, t } = useI18n()
-  const [cvOpen, setCvOpen] = useState(false)
   const [additionalWorkExpanded, setAdditionalWorkExpanded] = useState(false)
   const homeRef = useRef<HTMLElement>(null)
   const homeMotionEnabled = useHomeMotionEnabled()
@@ -96,12 +94,9 @@ export function Home() {
                 </a>
                 <a
                   className="button button-secondary"
-                  href="#/about"
-                  onClick={(event) => {
-                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-                    event.preventDefault()
-                    scrollToHomeSection('about')
-                  }}
+                  href={officialCvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {t('viewCv')}
                 </a>
@@ -168,17 +163,10 @@ export function Home() {
               <DemandImage src={officialProfileUrl} alt="Leonardo Rossato" data-testid="official-profile-photo" />
             </div>
 
-            {content.cvUrl && (
-              <button
-                className="button about-cv-button"
-                type="button"
-                onClick={() => setCvOpen(true)}
-                aria-label={t('viewCv')}
-              >
-                <FileText size={16} />
-                {t('viewCv')}
-              </button>
-            )}
+            <a className="button about-cv-button" href={officialCvUrl} target="_blank" rel="noopener noreferrer" aria-label={t('viewCv')}>
+              <FileText size={16} />
+              {t('viewCv')}
+            </a>
 
             <AboutContactLinks links={content.socialLinks} />
           </div>
@@ -219,9 +207,6 @@ export function Home() {
         </div>
       </section>
 
-      {content.cvUrl && (
-        <CvViewer open={cvOpen} url={content.cvUrl} onClose={() => setCvOpen(false)} />
-      )}
     </main>
   )
 }
