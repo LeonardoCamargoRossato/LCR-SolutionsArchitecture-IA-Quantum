@@ -34,11 +34,12 @@ export async function verifySelectedWork(browser,fixtureBase){
   const expected=await catalogPage.evaluate(async base=>{
     const {getSelectedWork}=await import(base+'src/data/selectedWork.ts')
     const {localizedProject,localizedProjectStatus}=await import(base+'src/i18n/content.ts')
+    const {projectCompetencies}=await import(base+'src/data/projectCompetencies.ts')
     return getSelectedWork().map(p=>({
       slug:p.slug,id:p.id,cover:p.coverImage,
       locales:Object.fromEntries(['en-US','pt-BR'].map(locale=>{
         const c=localizedProject(p,locale)
-        return [locale,{title:c.title,subtitle:c.subtitle,category:c.category,description:c.description,status:localizedProjectStatus(c.status,locale),technologies:c.technologies.slice(0,5),featured:c.featured}]
+        return [locale,{title:c.title,subtitle:c.subtitle,category:c.category,description:c.description,status:localizedProjectStatus(c.status,locale),competencies:projectCompetencies[p.slug][locale],featured:c.featured}]
       }))
     }))
   },fixtureBase)
@@ -91,7 +92,8 @@ export async function verifySelectedWork(browser,fixtureBase){
         assert.equal(await c.locator('.project-status').innerText(),copy.status)
         assert.equal(await c.locator('.project-subtitle').innerText(),copy.subtitle)
         assert.equal(await c.locator('.project-description').innerText(),copy.description)
-        assert.deepEqual(await c.locator('.tech-list span').allTextContents(),copy.technologies)
+        assert.equal(copy.competencies.length,3,'Each selected card must have exactly three editorial competencies')
+        assert.deepEqual(await c.locator('.tech-list span').allTextContents(),copy.competencies)
         assert.equal(await c.evaluate(e=>e.classList.contains('project-card-featured-accent')),Boolean(copy.featured))
         await c.scrollIntoViewIfNeeded()
         await page.waitForFunction(({i,path})=>{const im=document.querySelectorAll('.selected-grid .project-card')[i]?.querySelector('img.progressive-image-main');return im?.complete&&im.naturalWidth>0&&new URL(im.currentSrc).pathname===path},{i,path:p.cover.cardUrl},{timeout:30000})
