@@ -58,7 +58,8 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
   const existing = Array.isArray(rows) ? rows : []
   const defaults = (id: string, order: number): Experience => existing.find(row => row.id === id) ?? { id, order, title: '', organization: '', period: '', description: '' }
   const neutral = (row: Experience): ProfessionalExperience => ({
-    ...row, institution: row.organization, tone: 'neutral', skills: [], related: experienceMedia(row.id,locale),
+    ...row, institution: row.id === 'ufrgs' ? 'UFRGS' : row.id === 'ufsm' ? 'UFSM' : row.organization, tone: 'neutral', skills: [], related: experienceMedia(row.id,locale),
+    ...(row.id === 'ufrgs' ? { logo: asset + 'ufrgs.svg', organizationUrl: 'https://www.ufrgs.br/' } : row.id === 'ufsm' ? { organizationUrl: 'https://www.ufsm.br/' } : {}),
     ...(row.id === 'ufrgs' ? { period: pt ? 'nov. 2022 – mai. 2025' : 'Nov 2022 – May 2025', duration: pt ? '2 anos e 7 meses' : '2 years 7 months' } : {}),
     affiliation: ['ufsm','ufrgs'].includes(row.id) ? (pt ? 'Pesquisa acadêmica' : 'Academic research') : row.id === 'quantum-leagues' ? (pt ? 'Voluntariado' : 'Volunteer') : undefined,
   })
@@ -80,7 +81,7 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
     coursework: pt ? 'Todas as disciplinas concluídas' : 'All coursework completed',
     commitment: pt ? 'Somente pesquisa · 2 finais de semana/mês' : 'Research only · 2 weekends/month',
     description: defaults('ita', 2).description || (pt ? 'Pesquisa em navegação autônoma sem GNSS e integração de sensores clássicos e quânticos.' : 'Research in GNSS-denied autonomous navigation and integration of classical and quantum sensors.'),
-    tone: 'neutral', logo: asset + 'ita.svg', skills: [], related: experienceMedia('ita',locale),
+    tone: 'neutral', organizationUrl: 'https://www.ita.br/', logo: asset + 'ita.svg', skills: [], related: experienceMedia('ita',locale),
   }
   const foton: ProfessionalExperience = {
     ...defaults('foton', 3), id: 'foton-cto', order: 3, institution: 'Instituto Foton', organization: 'Instituto Foton',
@@ -99,7 +100,7 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
   const others = existing.filter(row => !['pronext','ita','foton','foton-cto','lacq-feynman'].includes(row.id)).map(neutral).sort((a,b) => a.order-b.order)
   const lacq = others.find(row => row.id === 'quantum-leagues')
   if (lacq) Object.assign(lacq, {
-    institution: 'LACQ Feynman', organization: 'LACQ Feynman',
+    institution: 'LACQ Feynman', organization: 'LACQ Feynman', logo: asset + 'lacq-feynman.svg',
     title: pt ? 'Cofundador e VP | LACQ — Movimento Brasileiro de Ligas Acadêmicas de Computação Quântica (Voluntário)' : 'Co-Founder & VP | LACQ - Brazilian Quantum Computing Academic League Movement (Volunteer)',
     period: pt ? 'jun. 2024 – mar. 2026' : 'Jun 2024 – Mar 2026', duration: pt ? '1 ano e 10 meses' : '1 year 10 months',
     affiliation: pt ? 'Voluntariado · Remoto' : 'Volunteer · Remote',
