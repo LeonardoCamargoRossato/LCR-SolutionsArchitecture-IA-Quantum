@@ -230,6 +230,10 @@ try {
   assert.equal(await experience.locator('.experience-panel.experience-brand-neutral').count(), 1)
   assert.match(await experience.locator('.experience-panel').innerText(), /All coursework completed/)
   await tab('foton-cto').click()
+  assert.match(await tab('foton-cto').innerText(), /Jan 25 – Dec 26/)
+  assert.match(await experience.locator('.experience-panel h3').innerText(), /Tech Lead \/ President \/ AI Engineer/)
+  assert.match(await tab('quantum-leagues').innerText(), /Jun 24 – Mar 26/)
+  assert.match(await tab('quantum-leagues').innerText(), /Tech Lead \/ VP \/ Instructor & Speaker/)
   assert.equal(await experience.locator('.experience-panel.experience-brand-foton').count(), 1)
   assert.equal(await experience.locator('.experience-panel .experience-institution a').getAttribute('href'),'https://ictqfoton.org/')
   assert.equal(await experience.locator('.experience-panel .experience-full-button').evaluate(el => getComputedStyle(el).backgroundColor),'rgb(219, 234, 255)')
@@ -237,6 +241,8 @@ try {
   await experience.locator('.experience-full-button').click()
   await page.locator('main.experience-full-page h1').waitFor()
   assert.match(page.url(), /#\/experience\/foton$/)
+  assert.match(await page.locator('main.experience-full-page h1').innerText(), /Tech Lead \/ President \/ AI Engineer/)
+  assert.match(await page.locator('.experience-editorial-meta').innerText(), /Jan 2025 – Dec 2026/)
   assert.equal(await page.locator('.experience-editorial-brand').getAttribute('href'),'https://ictqfoton.org/')
   assert.equal(await page.locator('.experience-related-card a[href="https://ictqfoton.org/manifesto"]').count(),2)
   assert.equal(await page.locator('.experience-full-page .experience-related-card').count(), 4)
@@ -258,6 +264,8 @@ try {
       assert.match(await page.locator('.experience-editorial-bullets').first().innerText(), /sensor fusion/i)
     }
     if (id === 'quantum-leagues') {
+      assert.match(await page.locator('main.experience-full-page h1').innerText(), /Tech Lead \/ VP \/ Instructor & Speaker/)
+      assert.match(await page.locator('.experience-editorial-meta').innerText(), /Jun 2024 – Mar 2026/)
       assert.equal(await page.locator('.experience-channel-card').count(),4)
       assert.equal(await page.locator('[data-channel="instagram"]').getAttribute('href'),'https://www.instagram.com/lacq_feynman/')
       assert.equal(await page.locator('[data-channel="youtube"]').getAttribute('href'),'https://www.youtube.com/@lacq_feynman')

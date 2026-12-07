@@ -74,8 +74,8 @@ const content: Record<string, Translation> = {
   }
 },
   'foton-cto': {
-    'en-US': {heading:'Technology Leadership',suffix:' / President & Co-Founder',subtitle:'Software Engineering · R&D · Quantum Technologies · Innovation',bullets:['Technology leadership and institutional strategy for a nonprofit quantum technology organization.','Designed and deployed the multilingual Instituto Foton website.','Architected Foton Hub, a private institutional management platform.','Developing ResearchFlow Foton and LCR Research Hub for research management and scientific data acquisition.','Established requirements, architecture, implementation, testing, security and deployment workflows.','Fostered institutional partnerships, applied research and technology transfer.'],context:[{title:'National engagement',description:'400+ strategic meetings with government, industry, universities and innovation ecosystems across ',emphasis:'Brazil’s five macro-regions.'},{title:'Volunteer leadership',description:'Presidential term concluding in 2026; continuing volunteer technology work, ',emphasis:'2 weekends/month.'}]},
-    'pt-BR': {heading:'Liderança em Tecnologia',suffix:' / Presidente e Cofundador',subtitle:'Engenharia de Software · P&D · Tecnologias Quânticas · Inovação',bullets:['Liderança tecnológica e estratégia institucional de organização sem fins lucrativos.','Concepção, desenvolvimento e publicação do site multilíngue do Instituto Foton.','Arquitetura do Foton Hub, plataforma privada de gestão institucional.','Desenvolvimento do ResearchFlow Foton e LCR Research Hub para gestão de pesquisa e aquisição de dados científicos.','Fluxos de requisitos, arquitetura, implementação, testes, segurança e publicação.','Parcerias institucionais, pesquisa aplicada e transferência tecnológica.'],context:[{title:'Articulação nacional',description:'Mais de 400 reuniões estratégicas com governo, indústria, universidades e ecossistemas de inovação nas ',emphasis:'cinco macrorregiões do Brasil.'},{title:'Liderança voluntária',description:'Mandato presidencial em encerramento em 2026; continuidade da atuação tecnológica voluntária, ',emphasis:'2 finais de semana/mês.'}]},
+    'en-US': {heading:'Tech Lead',suffix:' / President / AI Engineer',subtitle:'Software Engineering · R&D · Quantum Technologies · Innovation',bullets:['Co-founder of Instituto Foton, leading technology development, AI engineering and institutional strategy.','Designed and deployed the multilingual Instituto Foton website.','Architected Foton Hub, a private institutional management platform.','Developing ResearchFlow Foton and LCR Research Hub for research management and scientific data acquisition.','Established requirements, architecture, implementation, testing, security and deployment workflows.','Fostered institutional partnerships, applied research and technology transfer.'],context:[{title:'National engagement',description:'400+ strategic meetings with government, industry, universities and innovation ecosystems across ',emphasis:'Brazil’s five macro-regions.'},{title:'Volunteer leadership',description:'Presidential term concluding in 2026; continuing volunteer technology work, ',emphasis:'2 weekends/month.'}]},
+    'pt-BR': {heading:'Tech Lead',suffix:' / Presidente / Engenheiro de IA',subtitle:'Engenharia de Software · P&D · Tecnologias Quânticas · Inovação',bullets:['Cofundador do Instituto Foton, com liderança tecnológica, engenharia de IA e estratégia institucional.','Concepção, desenvolvimento e publicação do site multilíngue do Instituto Foton.','Arquitetura do Foton Hub, plataforma privada de gestão institucional.','Desenvolvimento do ResearchFlow Foton e LCR Research Hub para gestão de pesquisa e aquisição de dados científicos.','Fluxos de requisitos, arquitetura, implementação, testes, segurança e publicação.','Parcerias institucionais, pesquisa aplicada e transferência tecnológica.'],context:[{title:'Articulação nacional',description:'Mais de 400 reuniões estratégicas com governo, indústria, universidades e ecossistemas de inovação nas ',emphasis:'cinco macrorregiões do Brasil.'},{title:'Liderança voluntária',description:'Mandato presidencial em encerramento em 2026; continuidade da atuação tecnológica voluntária, ',emphasis:'2 finais de semana/mês.'}]},
   },
   ufrgs: {
     'en-US': {heading:'Econophysics & Data Science',suffix:' — MSc Researcher',subtitle:'Python · Jupyter · Statistical Physics · Complex Systems',bullets:['End-to-end Python/Jupyter pipelines for heterogeneous socioeconomic datasets.','ETL, cleaning, standardization, integration and data validation/QA.','Graph-based clustering, statistical inference, scikit-learn and reproducible workflows.','Comparative visual analytics of Brazil, the United States and Latin America.'],context:[{title:'Research output',description:'Peer-reviewed econophysics research in ',emphasis:'European Physical Journal B (2024).'}, {title:'Scientific computing',description:'MetCompB and Cities Comparison connect numerical methods, data analysis and visualization.'}]},
@@ -87,8 +87,8 @@ const content: Record<string, Translation> = {
   },
   'quantum-leagues': {
   "en-US": {
-    "heading": "Tech Lead / Co-Founder & Vice-President",
-    "suffix": " — LACQ Feynman",
+    "heading": "Tech Lead / VP",
+    "suffix": " / Instructor & Speaker",
     "subtitle": "Quantum Computing · National Academic Networks · Volunteer Leadership",
     "bullets": [
       "Personally founded the UFRGS, PUCRS (Porto Alegre) and UEA (Manaus) leagues.",
@@ -110,8 +110,8 @@ const content: Record<string, Translation> = {
     ]
   },
   "pt-BR": {
-    "heading": "Tech Lead / Cofundador e Vice-presidente",
-    "suffix": " — LACQ Feynman",
+    "heading": "Tech Lead / VP",
+    "suffix": " / Instrutor e Palestrante",
     "subtitle": "Computação Quântica · Redes Acadêmicas Nacionais · Liderança Voluntária",
     "bullets": [
       "Fundação pessoal das ligas UFRGS, PUCRS (Porto Alegre) e UEA (Manaus).",
