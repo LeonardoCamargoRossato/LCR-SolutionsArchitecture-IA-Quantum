@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { SafeImage } from './SafeImage'
 import { useI18n } from '../i18n/I18nProvider'
 import { resourcesForExperience } from '../data/experienceResources'
-import { experiencePath, type ProfessionalExperience } from '../data/professionalExperiences'
+import { experiencePath, experienceCompact, type ProfessionalExperience } from '../data/professionalExperiences'
 import { externalLinks } from '../config/externalLinks'
 import './ExperienceDetails.css'
 
@@ -39,8 +39,9 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
   const [openImage, setOpenImage] = useState<number | null>(null)
   const [expanded, setExpanded] = useState(false)
   const editorial = experienceEditorial(item, locale)
+  const compact = experienceCompact(item, locale)
   const details = item.description.split(/\n\s*\n/).map(line => line.replace(/^•\s*/, '')).filter(Boolean)
-  const descriptionId = 'experience-full-description-' + item.id
+  const descriptionId = (full ? 'experience-full-description-' : 'experience-home-description-') + item.id
   const resources = resourcesForExperience(item, locale)
   const fullLabel = pt ? 'Ver experiência completa' : 'View Full Experience'
   const related = full ? item.related : item.id === 'pronext' ? item.related.slice(0,1) : item.id === 'quantum-leagues' ? item.related.slice(0,2) : item.related
@@ -49,9 +50,9 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
     {full ? <>
       <header className="experience-editorial-heading">
         {item.organizationUrl ? <a className="experience-editorial-brand" href={item.organizationUrl} target="_blank" rel="noopener noreferrer" title={(pt ? 'Visitar ' : 'Visit ') + item.institution}>
-          {item.logo ? <img src={item.logo} alt={item.institution} width="180" height="60"/> : <strong>{item.institution}</strong>}
+          {item.logo ? <img src={item.logo} alt={item.institution} onError={event => { event.currentTarget.hidden = true }} width="180" height="60"/> : null}<strong>{item.institution}</strong>
           <ExternalLink size={18} aria-hidden="true"/>
-        </a> : <div className="experience-editorial-brand">{item.logo ? <img src={item.logo} alt={item.institution} width="180" height="60"/> : <strong>{item.institution}</strong>}</div>}
+        </a> : <div className="experience-editorial-brand">{item.logo ? <img src={item.logo} alt={item.institution} onError={event => { event.currentTarget.hidden = true }} width="180" height="60"/> : <strong>{item.institution}</strong>}</div>}
         <div className="experience-editorial-heading-copy">
           <h1><span>{editorial.heading}</span>{editorial.suffix}</h1>
           <p>{editorial.subtitle}</p>
@@ -68,7 +69,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
           {editorial.context.map((entry,index) => { const Icon = item.id === 'pronext' && index === 0 ? Bot : index === 0 ? Layers : BookOpen; return <div key={entry.title}><Icon size={28} aria-hidden="true"/><div><strong>{entry.title}</strong><p>{entry.description}{entry.emphasis && <b>{entry.emphasis}</b>}</p></div></div> })}
         </aside>}
       </div>
-      {item.id === 'ita' && !!item.skills.length && <div className="experience-featured-skills experience-editorial-skills"><strong>{pt ? 'Competências de pesquisa' : 'Research competencies'}</strong><div>{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div></div>}
+      {!!item.skills.length && <div className="experience-featured-skills experience-editorial-skills"><strong>{pt ? 'Competências' : 'Competencies'}</strong><div>{item.skills.slice(0,5).map(skill => <span key={skill}>{skill}</span>)}</div></div>}
       {!!details.length && <>
         <div className="experience-editorial-read-more">
           <button type="button" aria-expanded={expanded} aria-controls={descriptionId} onClick={() => setExpanded(value => !value)}>{expanded ? (pt ? 'Ler menos' : 'Read less') : (pt ? 'Ler mais' : 'Read more')} <ChevronDown size={17} aria-hidden="true"/></button>
@@ -78,18 +79,25 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
         </> : <>
     <div className="experience-details-top">
       <div className="experience-institution">
-        {item.logo && <img src={item.logo} alt={item.institution} className="experience-institution-logo" width="116" height="52" />}
-        <span>{item.organizationUrl ? <a href={item.organizationUrl} target="_blank" rel="noopener noreferrer">{item.institution} <ExternalLink size={13} aria-hidden="true"/></a> : item.institution}</span>
+        {item.logo && <img src={item.logo} alt={item.institution} className="experience-institution-logo" onError={event => { event.currentTarget.hidden = true }} />}
+        <span>{item.organizationUrl ? <a href={item.organizationUrl} target="_blank" rel="noopener noreferrer">{item.institution} <ExternalLink size={13} aria-hidden="true"/></a> : item.institution} <small className="experience-tab-date">({compact.period})</small></span>
       </div>
       {!full && <Link className="experience-full-button" to={experiencePath(item.id)}>{fullLabel} <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     </div>
-    {full ? <h1>{item.title}</h1> : <h3>{item.title}</h3>}
+    <h3>{item.title}</h3>
     <ExperienceMeta item={item} />
-    <p className="experience-panel-description">{full ? item.description : item.summary ?? item.description}</p>
+    <p className="experience-panel-description">{compact.summary}</p>
     {!!item.skills.length && <div className="experience-featured-skills">
-      <strong>{pt ? 'Competências documentadas' : 'Documented competencies'}</strong>
-      <div>{item.skills.slice(0,item.id === 'ita' ? item.skills.length : 5).map(skill => <span key={skill}>{skill}</span>)}</div>
+      <strong>{pt ? 'Competências' : 'Competencies'}</strong>
+      <div>{item.skills.slice(0,5).map(skill => <span key={skill}>{skill}</span>)}</div>
     </div>}
+    <div className="experience-home-more">
+      <button type="button" aria-expanded={expanded} aria-controls={descriptionId} onClick={() => setExpanded(value => !value)}>{expanded ? (pt ? 'Ler menos' : 'Read less') : (pt ? 'Ler mais' : 'Read more')} <ChevronDown size={14} aria-hidden="true"/></button>
+      <div id={descriptionId} className="experience-home-extra" hidden={!expanded} tabIndex={expanded ? 0 : undefined}>
+        <ul>{details.map((line,index) => <li key={index}>{line}</li>)}</ul>
+        {!!resources.length && <div className="experience-panel-resources">{resources.map(({url,label}) => <a className="button button-secondary" key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<ExternalLink size={14} aria-hidden="true"/></a>)}</div>}
+      </div>
+    </div>
     </>}
     {!!related.length && <section className="experience-related">
       <h2>{full && <Layers size={23} aria-hidden="true"/>}{item.id === 'quantum-leagues' ? (pt ? 'Canais e atividades' : 'Channels & Activities') : (pt ? 'Projetos Relacionados' : 'Related Projects')}</h2>
@@ -118,7 +126,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
     </section>}
     {full && openImage !== null && <ImageLightbox items={gallery.map(project => ({src: project.fullImage!, alt: project.title, downloadName: project.fullImage!.split('/').at(-1)}))} index={openImage} onClose={() => setOpenImage(null)} onChange={setOpenImage} allowDownload details={<p>{gallery[openImage]?.description}</p>} />}
     {full && resources.length > 0 && <h2 className="experience-editorial-resources-title">{pt ? "Recursos e publicações" : "Resources & Publications"}</h2>}
-    {(full || resources.length > 0) && <div className="experience-panel-resources">
+    {full && <div className="experience-panel-resources">
       {resources.map(({url,label}) => <a className="button button-secondary" key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<ExternalLink size={14} aria-hidden="true"/></a>)}
       {full && <a className="button button-secondary" href={externalLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ExternalLink size={14} aria-hidden="true"/></a>}
     </div>}
