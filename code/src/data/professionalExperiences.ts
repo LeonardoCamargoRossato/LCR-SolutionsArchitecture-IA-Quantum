@@ -158,72 +158,72 @@ const compactEditorial: Record<string, {en: string[]; pt: string[]}> = {
     "en": [
       "Mar 26 – Dec 26",
       "Software Development & Enterprise Automation",
-      "Enterprise applications, Power Platform automation and Copilot AI agents for national and international clients."
+      "Developed enterprise applications, automated workflows and Copilot AI agents using Microsoft Power Platform. Work included system integration, data engineering and governance for Brazilian and international clients."
     ],
     "pt": [
       "Mar 26 – Dez 26",
       "Desenvolvimento de Software e Automação",
-      "Aplicações empresariais, automação Power Platform e agentes Copilot para clientes nacionais e internacionais."
+      "Desenvolvimento de aplicações empresariais, fluxos automatizados e agentes Copilot no Microsoft Power Platform, incluindo integração de sistemas, engenharia de dados e governança para clientes brasileiros e internacionais."
     ]
   },
   "ita": {
     "en": [
       "Mar 26 – Present",
       "PhD Researcher — Electronic Engineering & Computing",
-      "Classical–quantum sensor fusion for GNSS-denied navigation, applied mathematics, AI and 3D digital twins."
+      "Doctoral research on classical–quantum sensor fusion for autonomous navigation without GNSS. Applied mathematics, state estimation and AI support computational modeling and system validation. Developing the NV Quantum Virtual Lab with 3D digital twins, chip and subsystem integration, a traceable technical inventory, international research connections and scientific literature reviews."
     ],
     "pt": [
       "Mar 26 – Atual",
       "Doutorado — Engenharia Eletrônica e Computação",
-      "Fusão sensorial clássico-quântica para navegação sem GNSS, matemática aplicada, IA e gêmeos digitais 3D."
+      "Pesquisa de doutorado em fusão sensorial clássico-quântica para navegação autônoma sem GNSS. Matemática aplicada, estimação de estado e IA apoiam a modelagem computacional e a validação de sistemas. Desenvolvimento do NV Quantum Virtual Lab com gêmeos digitais 3D, integração do chip e subsistemas, inventário rastreável, conexões internacionais e revisões bibliográficas."
     ]
   },
   "foton-cto": {
     "en": [
       "2024 – 2026",
       "Tech Lead / President & Co-Founder",
-      "Technology leadership, software engineering and research platforms for the quantum technology ecosystem."
+      "Technology leadership and software engineering for the quantum ecosystem. Designed and deployed the institutional website, developed research management and scientific data platforms, and supported national partnerships and the Quantum Manifesto."
     ],
     "pt": [
       "2024 – 2026",
       "Tech Lead / Presidente e Cofundador",
-      "Liderança tecnológica, engenharia de software e plataformas de pesquisa para o ecossistema quântico."
+      "Liderança tecnológica e engenharia de software para o ecossistema quântico. Desenvolvimento e publicação do site institucional, plataformas de gestão de pesquisa e dados científicos, articulação nacional e Manifesto Quântico."
     ]
   },
   "quantum-leagues": {
     "en": [
       "Jun 24 – Mar 26",
       "Tech Lead / Co-Founder & VP",
-      "Co-founded the national quantum league movement, contributing to the creation and support of 10+ academic leagues."
+      "Co-founded and led technology for the national quantum computing league movement, contributing to the creation and support of more than ten academic leagues. Founded the UFRGS, PUCRS and Manaus leagues, organized the first UFRGS quantum computing week, supported other universities and built inter-league connections through academic events and science communication."
     ],
     "pt": [
       "Jun 24 – Mar 26",
       "Tech Lead / Cofundador e VP",
-      "Cofundação do movimento nacional de computação quântica, com criação e apoio a mais de 10 ligas acadêmicas."
+      "Cofundação e liderança tecnológica do movimento nacional de computação quântica, contribuindo para a criação e apoio a mais de dez ligas. Fundação das ligas UFRGS, PUCRS e Manaus, organização da primeira semana de computação quântica da UFRGS, apoio a outras universidades e articulação entre ligas por eventos e divulgação científica."
     ]
   },
   "ufrgs": {
     "en": [
       "Nov 22 – May 25",
       "MSc Researcher — Econophysics & Data Science",
-      "Socioeconomic data analysis with Python, graph clustering, statistical modeling and reproducible scientific computing."
+      "MSc research in econophysics and complex systems, combining Python data pipelines, graph clustering and statistical modeling of socioeconomic indicators. Results include a peer-reviewed EPJ B publication, supplementary code and interactive research platforms."
     ],
     "pt": [
       "Nov 22 – Mai 25",
       "Mestrado — Econofísica e Ciência de Dados",
-      "Análise de dados socioeconômicos com Python, agrupamento em grafos, modelagem estatística e computação científica."
+      "Pesquisa de mestrado em econofísica e sistemas complexos, combinando pipelines Python, agrupamento em grafos e modelagem estatística de indicadores socioeconômicos. Resultados incluem artigo no EPJ B, código suplementar e plataformas interativas de pesquisa."
     ]
   },
   "ufsm": {
     "en": [
       "Mar 20 – Aug 22",
       "BSc Physics — Computational Physics",
-      "Applied mathematics, numerical simulation, optimization and scientific programming in condensed matter physics."
+      "Undergraduate research at LABTMC focused on applied mathematics, graph systems, combinatorial optimization and computational physics. Developed numerical simulations of complex physical systems, investigated partial differential equations and optimized scientific code in Fortran and Shell. The work led to a peer-reviewed publication in Physica A (2023) on a bilayer honeycomb Ising model."
     ],
     "pt": [
       "Mar 20 – Ago 22",
       "Bacharelado — Física Computacional",
-      "Matemática aplicada, simulação numérica, otimização e programação científica em física da matéria condensada."
+      "Pesquisa de graduação no LABTMC com foco em matemática aplicada, sistemas de grafos, otimização combinatória e física computacional. Desenvolvimento de simulações numéricas de sistemas físicos complexos, métodos para equações diferenciais parciais e otimização de código científico em Fortran e Shell. O trabalho resultou em artigo na Physica A (2023) sobre o modelo de Ising em bicamada honeycomb."
     ]
   }
 }

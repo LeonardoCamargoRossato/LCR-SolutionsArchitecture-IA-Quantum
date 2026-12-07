@@ -252,7 +252,7 @@
     "ufrgs": [
       "existing two PNG/WebP pairs",
       "projects/cities-comparing/graphical-abstract-card.webp and graphical-abstract-full.webp",
-      "assets/experience/ufrgs/research-code.svg (conceptual illustration, not repository screenshot)"
+      "assets/experience/ufrgs/research-code.webp (display) and research-code.svg (original/full; conceptual illustration)"
     ],
     "ufsm": [
       "assets/experience/ufsm/ising-bilayer.svg (conceptual illustration, not paper figure)",
@@ -260,7 +260,17 @@
     ],
     "format": "Existing WebP/PNG retained; new source-native SVG diagrams scalable without raster conversion",
     "access": "public",
-    "editorialNote": "Removed redundant Cities Comparison card from experience only; retained source gallery assets. ITA projects reordered and research competencies expanded. LACQ author-supplied involvement details; linked official channels and verified event/news routes; no photos added."
+    "editorialNote": "Removed redundant Cities Comparison card from experience only; retained source gallery assets. ITA projects reordered and research competencies expanded. LACQ author-supplied involvement details; linked official channels and verified event/news routes; no photos added.",
+    "researchCodeWebp": {
+      "path": "code/public/assets/experience/ufrgs/research-code.webp",
+      "gitBlob": "e27684dc2a6996a51449544bc7b9dded146157a3",
+      "size": 5080,
+      "width": 320,
+      "height": 180,
+      "source": "code/public/assets/experience/ufrgs/research-code.svg",
+      "sourceGitBlob": "98cb52163758b21d53f3c9a1fc079671d4795bb7",
+      "transformation": "CairoSVG rasterization at 320x180; Pillow WebP quality 70 method 6; original retained for full-size viewer"
+    }
   },
   "ufsmBrand": {
     "source": "https://www.ufsm.br/identidade-institucional",
