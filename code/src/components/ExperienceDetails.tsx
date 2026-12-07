@@ -22,11 +22,11 @@ export function Availability() {
   </div>
 }
 
-export function ExperienceMeta({ item }: { item: ProfessionalExperience }) {
+export function ExperienceMeta({ item, compact = false }: { item: ProfessionalExperience; compact?: boolean }) {
   const { locale } = useI18n()
   return <span className="experience-meta">
-    {item.affiliation && <span>{item.affiliation}</span>}
-    <span>{item.period}{item.duration ? ' · ' + item.duration : ''}</span>
+    {item.affiliation && !(compact && item.id === 'foton-cto') && <span>{item.affiliation}</span>}
+    {compact ? (item.duration && <span>{item.duration}</span>) : <span>{item.period}{item.duration ? ' · ' + item.duration : ''}</span>}
     {item.ongoing && <span className="experience-ongoing">{locale === 'pt-BR' ? 'Em andamento' : 'Ongoing'}</span>}
     {item.commitment && <span>{item.commitment}</span>}
     {item.coursework && <span>{item.coursework}</span>}
@@ -85,7 +85,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
       {!full && <Link className="experience-full-button" to={experiencePath(item.id)}>{fullLabel} <ArrowUpRight size={16} aria-hidden="true"/></Link>}
     </div>
     <h3>{item.title}</h3>
-    <ExperienceMeta item={item} />
+    <ExperienceMeta item={item} compact />
     <p className="experience-panel-description">{compact.summary}</p>
     {!!item.skills.length && <div className="experience-featured-skills">
       <strong>{pt ? 'Competências' : 'Competencies'}</strong>

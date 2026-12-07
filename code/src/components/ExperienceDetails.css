@@ -273,3 +273,5 @@ a.experience-editorial-brand:hover img { outline:2px solid var(--editorial-secon
  #experience .experience-mobile-pager { margin:0; }
  .experience-full-page .experience-editorial-brand { flex-wrap:wrap; }
 }
+
+#experience .experience-featured-skills span, .experience-full-page .experience-editorial-skills > div > span { font-size:clamp(10px,.78vw,11px); }

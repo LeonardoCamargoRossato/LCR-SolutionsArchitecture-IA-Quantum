@@ -140,10 +140,12 @@ try {
   assert.match(await experience.locator('.experience-availability-options > span').last().innerText(), /20h\/week/)
   const tab = id => experience.locator('[role="tab"][id$="-experience-' + id + '"]')
   await tab('pronext').click()
-  assert.match(await experience.locator('.experience-panel').innerText(), /Mar 2026 – Dec 2026 · 10 months/)
+  assert.match(await experience.locator('.experience-panel .experience-tab-date').innerText(), /Mar 26 – Dec 26/)
+  assert.match(await experience.locator('.experience-panel .experience-meta').innerText(), /10 months/)
   assert.equal(await experience.locator('.experience-panel.experience-brand-pronext').count(), 1)
   assert.equal(await experience.locator('.experience-featured-skills span').count(), 5)
   assert.equal(await experience.locator('.experience-related-card').count(), 1)
+  await page.setViewportSize({width:1366,height:768})
   for (const id of ['pronext','ita','foton-cto','quantum-leagues','ufrgs','ufsm']) {
     await tab(id).click()
     assert.equal(await experience.locator('.experience-featured-skills span').count(),5)
@@ -152,6 +154,7 @@ try {
     assert.equal(layout.rows,1, id + ' must keep tags on one row')
     assert(layout.section <= layout.available, id + ' should fit desktop viewport: '+JSON.stringify(layout))
   }
+  await page.setViewportSize({width:1440,height:900})
   await tab('pronext').click()
   const homeMore = experience.getByRole('button',{name:'Read more',exact:true})
   await homeMore.click()
