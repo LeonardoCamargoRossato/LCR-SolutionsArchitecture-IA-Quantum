@@ -1,9 +1,9 @@
 /* Professional Experience only — independent institutional tones. */
-.experience-brand-pronext { --exp-accent: #c65b1d; --exp-bg: color-mix(in srgb, #ed792a 11%, var(--surface)); }
-.experience-brand-foton { --exp-accent: #2563b9; --exp-bg: color-mix(in srgb, #3279d6 11%, var(--surface)); }
+.experience-brand-pronext { --exp-accent: #c65b1d; --exp-bg: var(--surface); }
+.experience-brand-foton { --exp-accent: #2563b9; --exp-bg: var(--surface); }
 .experience-brand-neutral { --exp-accent: var(--text-muted); --exp-bg: var(--surface); }
-[data-theme='dark'] .experience-brand-pronext { --exp-accent: #f5a262; --exp-bg: color-mix(in srgb, #c65b1d 15%, var(--surface)); }
-[data-theme='dark'] .experience-brand-foton { --exp-accent: #7cb5ff; --exp-bg: color-mix(in srgb, #2368c5 18%, var(--surface)); }
+[data-theme='dark'] .experience-brand-pronext { --exp-accent: #f5a262; --exp-bg: var(--surface); }
+[data-theme='dark'] .experience-brand-foton { --exp-accent: #7cb5ff; --exp-bg: var(--surface); }
 .experience-section .experience-tab, .experience-section .experience-panel,
 .experience-section .experience-mobile-trigger, .experience-section .experience-mobile-menu > button,
 .experience-full-page .experience-panel {
@@ -160,3 +160,25 @@ a.experience-editorial-brand:hover img { outline:2px solid var(--editorial-secon
 .experience-full-page [data-experience-id='quantum-leagues'] { --editorial-primary:#007881; --editorial-secondary:#36648a; }
 [data-theme='dark'] .experience-full-page [data-experience-id='quantum-leagues'] { --editorial-primary:#56dbe2; --editorial-secondary:#9dc9f4; }
 @media(max-width:600px) { .experience-full-page .experience-editorial-project-grid:has(> :nth-child(2):last-child) { grid-template-columns:1fr; } }
+
+/* Home experience: single calm palette, orange CTA reserved for ProNext. */
+.experience-section .experience-tab, .experience-section .experience-panel,
+.experience-section .experience-mobile-trigger, .experience-section .experience-mobile-menu > button {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+.experience-section .experience-tab[aria-selected='true'], .experience-section .experience-mobile-menu > button.is-active {
+  border-color:var(--exp-accent) !important;
+  background:color-mix(in srgb,var(--exp-accent) 5%,var(--surface)) !important;
+}
+.experience-section .experience-brand-pronext .experience-tab-institution { color:var(--exp-accent); }
+.experience-section .experience-full-button { background:#dbeaff; color:#183d65; border:1px solid #a9c9eb; }
+.experience-section .experience-full-button:hover, .experience-section .experience-full-button:focus-visible { background:#c4e0ff; color:#143354; }
+.experience-section .experience-brand-pronext .experience-full-button { background:#b94b12; color:#fff; border-color:#b94b12; }
+.experience-section .experience-brand-pronext .experience-full-button:hover { background:#963b0c; color:#fff; }
+.experience-section .experience-institution > img.experience-institution-logo { display:block; flex:0 0 auto; width:116px; height:52px; max-width:100%; object-fit:contain !important; object-position:center; padding:7px; background:#fff; box-sizing:border-box; }
+.experience-full-page .experience-editorial-brand > img { object-fit:contain !important; object-position:center !important; box-sizing:border-box; }
+.experience-full-page [data-experience-id='foton-cto'] .experience-editorial-brand > img { width:180px; height:68px; }
+.experience-full-page [data-experience-id='quantum-leagues'] .experience-editorial-brand > img { width:150px; height:112px; }
+.experience-editorial-project-grid .experience-related-copy strong a { display:inline; color:var(--editorial-primary); }
+.experience-editorial-project-grid .experience-related-copy strong a:hover { text-decoration:underline; }

@@ -44,7 +44,7 @@ export const fotonEcosystemContent: Record<Locale, { label: string; intro: strin
         problem: 'A public portal for scientific and institutional communication.',
         features: ['Responsive frontend', 'Content architecture', 'Asset management', 'Performance and maintenance'],
         technologies: ['React', 'Vite', 'Frontend development'], publicWebsite: true, imagePaths: ecosystemImages.institute,
-        publicUrl: 'https://institutofoton.org/', repositoryUrl: 'https://github.com/LeonardoCamargoRossato/InstitutoFoton.org',
+        publicUrl: 'https://ictqfoton.org/', repositoryUrl: 'https://github.com/LeonardoCamargoRossato/InstitutoFoton.org',
       },
       {
         id: 'researchhub', name: 'LCR ResearchHub', type: 'Scientific Data Acquisition',
@@ -78,7 +78,7 @@ export const fotonEcosystemContent: Record<Locale, { label: string; intro: strin
         problem: 'Portal público de comunicação científica e institucional.',
         features: ['Frontend responsivo', 'Arquitetura de conteúdo', 'Gestão de assets', 'Performance e manutenção'],
         technologies: ['React', 'Vite', 'Desenvolvimento frontend'], publicWebsite: true, imagePaths: ecosystemImages.institute,
-        publicUrl: 'https://institutofoton.org/', repositoryUrl: 'https://github.com/LeonardoCamargoRossato/InstitutoFoton.org',
+        publicUrl: 'https://ictqfoton.org/', repositoryUrl: 'https://github.com/LeonardoCamargoRossato/InstitutoFoton.org',
       },
       {
         id: 'researchhub', name: 'LCR ResearchHub', type: 'Aquisição de Dados Científicos',
