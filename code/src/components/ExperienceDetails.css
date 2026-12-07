@@ -275,3 +275,20 @@ a.experience-editorial-brand:hover img { outline:2px solid var(--editorial-secon
 }
 
 #experience .experience-featured-skills span, .experience-full-page .experience-editorial-skills > div > span { font-size:clamp(10px,.78vw,11px); }
+
+/* Desktop: both experience columns share the same grid row and bottom edge.
+   Content remains natural-height; no clipping or viewport-locked scroll container. */
+@media (min-width:761px) {
+  #experience .experience-browser { align-items:stretch; }
+  #experience .experience-tabs-shell { display:flex; min-width:0; align-self:stretch; }
+  #experience .experience-tabs { flex:1; gap:5px; padding-bottom:0; }
+  #experience .experience-tab { margin-bottom:0; flex:1 0 auto; }
+  #experience .experience-panel { display:flex; flex-direction:column; align-self:stretch; }
+  #experience .experience-home-more { margin-bottom:8px; }
+  #experience .experience-related { margin-top:auto; }
+}
+@media (min-width:1001px) {
+  #experience .experience-browser { min-height:420px; }
+}
+#experience [data-experience-id='ufsm'] .experience-institution > img.experience-institution-logo { height:48px; max-width:46px; padding:2px 4px; }
+.experience-full-page [data-experience-id='ufsm'] .experience-editorial-brand > img { height:58px; max-width:52px; padding:3px 4px; }

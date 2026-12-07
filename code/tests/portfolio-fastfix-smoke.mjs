@@ -144,14 +144,31 @@ try {
   assert.match(await experience.locator('.experience-panel .experience-meta').innerText(), /10 months/)
   assert.equal(await experience.locator('.experience-panel.experience-brand-pronext').count(), 1)
   assert.equal(await experience.locator('.experience-featured-skills span').count(), 5)
-  assert.equal(await experience.locator('.experience-related-card').count(), 1)
+  assert.equal(await experience.locator('.experience-related-card').count(), 4)
   await page.setViewportSize({width:1366,height:768})
   for (const id of ['pronext','ita','foton-cto','quantum-leagues','ufrgs','ufsm']) {
     await tab(id).click()
     assert.equal(await experience.locator('.experience-featured-skills span').count(),5)
     assert.equal(await tab(id).locator('.experience-tab-date').count(),1)
-    const layout = await experience.evaluate(el => { const tags=[...el.querySelectorAll('.experience-featured-skills span')]; const header=document.querySelector('.site-header'); return {section:el.getBoundingClientRect().height,available:innerHeight-(header?.getBoundingClientRect().height??0),rows:new Set(tags.map(x=>Math.round(x.getBoundingClientRect().top))).size} })
+    const layout = await experience.evaluate(el => { const tags=[...el.querySelectorAll('.experience-featured-skills span')]; const header=document.querySelector('.site-header'); const tabs=el.querySelectorAll('.experience-tabs .experience-tab'); const panel=el.querySelector('.experience-panel').getBoundingClientRect(); const first=tabs[0].getBoundingClientRect(); const last=tabs[tabs.length-1].getBoundingClientRect(); return {section:el.getBoundingClientRect().height,available:innerHeight-(header?.getBoundingClientRect().height??0),rows:new Set(tags.map(x=>Math.round(x.getBoundingClientRect().top))).size,topDelta:Math.abs(first.top-panel.top),bottomDelta:Math.abs(last.bottom-panel.bottom)} })
     assert.equal(layout.rows,1, id + ' must keep tags on one row')
+    assert(layout.topDelta <= 2 && layout.bottomDelta <= 2, id + ' panel must align with first and last tab: '+JSON.stringify(layout))
+    if (id === 'ufrgs') {
+      const previews = experience.locator('.experience-related-card .experience-related-image')
+      assert.equal(await previews.count(),4)
+      for (const preview of await previews.all()) {
+        await preview.scrollIntoViewIfNeeded()
+        const img = preview.locator('img.progressive-image-main')
+        await img.waitFor()
+        const src = await img.getAttribute('src')
+        assert.match(src, /\.webp$/)
+        const response = await page.request.get(new URL(src, page.url()).href)
+        assert(response.ok(), 'UFRGS WebP must exist: '+src)
+        const bytes = await response.body()
+        assert.equal(bytes.toString('ascii',0,4),'RIFF')
+        assert.equal(bytes.toString('ascii',8,12),'WEBP')
+      }
+    }
     assert(layout.section <= layout.available, id + ' should fit desktop viewport: '+JSON.stringify(layout))
   }
   await page.setViewportSize({width:1440,height:900})

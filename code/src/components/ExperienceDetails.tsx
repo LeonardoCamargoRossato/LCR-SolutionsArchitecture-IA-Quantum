@@ -44,7 +44,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
   const descriptionId = (full ? 'experience-full-description-' : 'experience-home-description-') + item.id
   const resources = resourcesForExperience(item, locale)
   const fullLabel = pt ? 'Ver experiência completa' : 'View Full Experience'
-  const related = full ? item.related : item.id === 'pronext' ? item.related.slice(0,1) : item.id === 'quantum-leagues' ? item.related.slice(0,2) : item.related
+  const related = full ? item.related : item.id === 'pronext' ? item.related.slice(0,4) : item.id === 'quantum-leagues' ? item.related.slice(0,2) : item.related
   const gallery = related.filter(project => project.fullImage)
   return <>
     {full ? <>
