@@ -182,3 +182,17 @@ a.experience-editorial-brand:hover img { outline:2px solid var(--editorial-secon
 .experience-full-page [data-experience-id='quantum-leagues'] .experience-editorial-brand > img { width:150px; height:112px; }
 .experience-editorial-project-grid .experience-related-copy strong a { display:inline; color:var(--editorial-primary); }
 .experience-editorial-project-grid .experience-related-copy strong a:hover { text-decoration:underline; }
+
+/* LACQ: horizontal, transparent institutional mark with the original icon and wordmark. */
+.experience-section [data-experience-id='quantum-leagues'] .experience-institution > img.experience-institution-logo { width:160px; height:64px; padding:8px; }
+.experience-full-page [data-experience-id='quantum-leagues'] .experience-editorial-brand > img { width:190px; height:80px; padding:8px; }
+.experience-full-page [data-experience-id='quantum-leagues'] .experience-editorial-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.experience-channel-card { display:flex; align-items:center; gap:12px; padding:16px; }
+.experience-channel-card > svg:first-child { flex:0 0 auto; color:var(--editorial-primary,var(--exp-accent)); }
+.experience-channel-card .experience-related-copy { flex:1; min-width:0; padding:0; }
+.experience-channel-arrow { flex:0 0 auto; color:var(--editorial-primary,var(--exp-accent)); }
+.experience-channel-card:hover { border-color:var(--editorial-primary,var(--exp-accent)); }
+.experience-editorial-skills { margin:18px 0 0; }
+.experience-editorial-skills > div { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+.experience-editorial-skills > div > span { border:1px solid color-mix(in srgb,var(--editorial-primary) 30%,var(--border)); border-radius:999px; padding:5px 10px; font-size:12px; color:var(--text); }
+@media(max-width:600px) { .experience-full-page [data-experience-id='quantum-leagues'] .experience-editorial-project-grid { grid-template-columns:1fr; } }

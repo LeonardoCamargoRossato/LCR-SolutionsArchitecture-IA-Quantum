@@ -214,8 +214,23 @@ try {
   for (const id of ['ita','ufrgs','ufsm','quantum-leagues']) {
     await page.goto(base + '#/experience/' + id)
     await page.locator('main.experience-full-page h1').waitFor()
-    assert.equal(await page.locator('.experience-media-open').count(), id === 'ufrgs' ? 5 : ['ita','ufsm'].includes(id) ? 2 : 0)
+    assert.equal(await page.locator('.experience-media-open').count(), id === 'ufrgs' ? 4 : ['ita','ufsm'].includes(id) ? 2 : 0)
     assert.equal(await page.locator('.experience-editorial-heading').count(),1)
+    if (id === 'ita') {
+      assert.match(await page.locator('.experience-related-card').first().innerText(), /NV Quantum Virtual Lab/)
+      assert.match(await page.locator('.experience-related-card').nth(1).innerText(), /CE-235/)
+      assert.equal(await page.locator('.experience-editorial-skills > div > span').count(),12)
+      assert.match(await page.locator('.experience-editorial-bullets').first().innerText(), /sensor fusion/i)
+    }
+    if (id === 'quantum-leagues') {
+      assert.equal(await page.locator('.experience-channel-card').count(),4)
+      assert.equal(await page.locator('[data-channel="instagram"]').getAttribute('href'),'https://www.instagram.com/lacq_feynman/')
+      assert.equal(await page.locator('[data-channel="youtube"]').getAttribute('href'),'https://www.youtube.com/@lacq_feynman')
+      assert.equal(await page.locator('[data-channel="news"]').getAttribute('href'),'https://ictqfoton.org/noticias/lancamento-lacq-pucrs-instituto-foton')
+      await page.waitForFunction(() => document.querySelector('.experience-editorial-brand img')?.naturalWidth > 0)
+      const mark = await page.locator('.experience-editorial-brand img').evaluate(img => { const c=document.createElement('canvas');c.width=338;c.height=140;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,338,140);const p=ctx.getImageData(0,0,338,140).data;let transparent=0,teal=0;for(let i=0;i<p.length;i+=4){if(p[i+3]<20)transparent++;if(p[i+3]>160 && p[i+1]>100 && p[i+2]>100 && p[i+1]>p[i]*1.4)teal++}return {transparent,teal} })
+      assert(mark.transparent > 1000 && mark.teal > 100,'LACQ logo must have transparent background and visible teal symbol')
+    }
     assert(await page.locator('.experience-editorial-bullets').first().locator('li').count() >= 3)
     assert.equal(await page.getByRole('button',{name:'Read more',exact:true}).count(),1)
   }
