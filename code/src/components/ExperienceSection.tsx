@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
-import { professionalExperiences } from '../data/professionalExperiences'
-import { Availability, ExperienceDetails, ExperienceMeta } from './ExperienceDetails'
+import { professionalExperiences, experienceCompact } from '../data/professionalExperiences'
+import { Availability, ExperienceDetails } from './ExperienceDetails'
 import type { Experience } from '../domain/models/About'
 import { useI18n } from '../i18n/I18nProvider'
 import { useLocation } from 'react-router-dom'
@@ -91,9 +91,8 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
               onClick={() => setMobileMenuOpen((open) => !open)}
             >
               <span>
-                <strong>{selected.institution}</strong>
-                <small>{selected.title}</small>
-                <ExperienceMeta item={selected} />
+                <strong>{selected.institution} <span className="experience-tab-date">({experienceCompact(selected,locale).period})</span></strong>
+                <small>{experienceCompact(selected,locale).title}</small>
               </span>
               <ChevronDown
                 className={mobileMenuOpen ? 'is-open' : ''}
@@ -116,9 +115,8 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
                       onClick={() => selectExperience(item.id)}
                     >
                       <span>
-                        <strong>{item.institution}</strong>
-                        <small>{item.title}</small>
-                        <ExperienceMeta item={item} />
+                        <strong>{item.institution} <span className="experience-tab-date">({experienceCompact(item,locale).period})</span></strong>
+                        <small>{experienceCompact(item,locale).title}</small>
                       </span>
                       {active && <Check size={17} aria-hidden="true" />}
                     </button>
@@ -137,7 +135,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
             >
               {items.map((item, index) => (
                 <button
-                  className={`experience-tab experience-brand-${item.tone}`}
+                  className={`experience-tab experience-brand-${item.tone}${index < 3 ? ' experience-tab-priority' : ' experience-tab-compact'}`}
                   key={item.id}
                   id={`${prefix}-experience-${item.id}`}
                   type="button"
@@ -148,9 +146,9 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
                   onClick={() => setSelectedId(item.id)}
                   onKeyDown={(event) => navigateTabs(event, index)}
                 >
-                  <span className="experience-tab-institution">{item.institution}</span>
-                  <span className="experience-tab-title">{item.title}</span>
-                  <ExperienceMeta item={item} />
+                  <span className="experience-tab-institution">{item.institution} <span className="experience-tab-date">({experienceCompact(item,locale).period})</span></span>
+                  <span className="experience-tab-title">{experienceCompact(item,locale).title}</span>
+                  {index < 3 && <span className="experience-tab-note">{item.id === 'pronext' ? (locale === 'pt-BR' ? 'Estágio' : 'Internship') : item.commitment}{item.id === 'ita' && item.coursework ? ' · ' + item.coursework : ''}</span>}
                 </button>
               ))}
             </div>
@@ -177,7 +175,7 @@ export function ExperienceSection({ experiences }: { experiences?: Experience[] 
               else selectPrevious()
             }}
           >
-            <ExperienceDetails item={selected} />
+            <ExperienceDetails key={selected.id} item={selected} />
           </article>
 
           <div className="experience-mobile-pager" aria-label={locale === 'pt-BR' ? 'Navegar pelas experiências' : 'Navigate experiences'}>

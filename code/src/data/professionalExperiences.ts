@@ -53,13 +53,193 @@ const proNextRelated: Record<Locale, Related[]> = {
   ],
 }
 
+
+// Compact home editorial data; long-form research descriptions remain intact.
+const compactSkills: Record<string, {en: string[]; pt: string[]}> = {
+  "pronext": {
+    "en": [
+      "AI",
+      "Software Dev",
+      "Power Apps",
+      "Automation",
+      "Data Engineering"
+    ],
+    "pt": [
+      "IA",
+      "Dev. Software",
+      "Power Apps",
+      "Automação",
+      "Eng. de Dados"
+    ]
+  },
+  "ita": {
+    "en": [
+      "Sensor Fusion",
+      "Applied Math",
+      "AI",
+      "Digital Twins",
+      "3D Modeling"
+    ],
+    "pt": [
+      "Fusão Sensorial",
+      "Matemática",
+      "IA",
+      "Gêmeos Digitais",
+      "Modelagem 3D"
+    ]
+  },
+  "foton-cto": {
+    "en": [
+      "Tech Leadership",
+      "Project Mgmt",
+      "Software Dev",
+      "Quantum Tech",
+      "AI"
+    ],
+    "pt": [
+      "Liderança Tech",
+      "Gestão",
+      "Dev. Software",
+      "Tecn. Quânticas",
+      "IA"
+    ]
+  },
+  "quantum-leagues": {
+    "en": [
+      "Tech Leadership",
+      "Quantum Computing",
+      "Team Leadership",
+      "Networking",
+      "Science Outreach"
+    ],
+    "pt": [
+      "Liderança Tech",
+      "Comp. Quântica",
+      "Liderança",
+      "Articulação",
+      "Divulgação"
+    ]
+  },
+  "ufrgs": {
+    "en": [
+      "Data Science",
+      "Python",
+      "Statistics",
+      "Graph Theory",
+      "Econophysics"
+    ],
+    "pt": [
+      "Ciência de Dados",
+      "Python",
+      "Estatística",
+      "Grafos",
+      "Econofísica"
+    ]
+  },
+  "ufsm": {
+    "en": [
+      "Applied Math",
+      "Modeling",
+      "Optimization",
+      "Scientific Computing",
+      "Fortran / Shell"
+    ],
+    "pt": [
+      "Matemática",
+      "Modelagem",
+      "Otimização",
+      "Comp. Científica",
+      "Fortran / Shell"
+    ]
+  }
+}
+const compactEditorial: Record<string, {en: string[]; pt: string[]}> = {
+  "pronext": {
+    "en": [
+      "Mar 26 – Dec 26",
+      "Software Development & Enterprise Automation",
+      "Enterprise applications, Power Platform automation and Copilot AI agents for national and international clients."
+    ],
+    "pt": [
+      "Mar 26 – Dez 26",
+      "Desenvolvimento de Software e Automação",
+      "Aplicações empresariais, automação Power Platform e agentes Copilot para clientes nacionais e internacionais."
+    ]
+  },
+  "ita": {
+    "en": [
+      "Mar 26 – Present",
+      "PhD Researcher — Electronic Engineering & Computing",
+      "Classical–quantum sensor fusion for GNSS-denied navigation, applied mathematics, AI and 3D digital twins."
+    ],
+    "pt": [
+      "Mar 26 – Atual",
+      "Doutorado — Engenharia Eletrônica e Computação",
+      "Fusão sensorial clássico-quântica para navegação sem GNSS, matemática aplicada, IA e gêmeos digitais 3D."
+    ]
+  },
+  "foton-cto": {
+    "en": [
+      "2024 – 2026",
+      "Tech Lead / President & Co-Founder",
+      "Technology leadership, software engineering and research platforms for the quantum technology ecosystem."
+    ],
+    "pt": [
+      "2024 – 2026",
+      "Tech Lead / Presidente e Cofundador",
+      "Liderança tecnológica, engenharia de software e plataformas de pesquisa para o ecossistema quântico."
+    ]
+  },
+  "quantum-leagues": {
+    "en": [
+      "Jun 24 – Mar 26",
+      "Tech Lead / Co-Founder & VP",
+      "Co-founded the national quantum league movement, contributing to the creation and support of 10+ academic leagues."
+    ],
+    "pt": [
+      "Jun 24 – Mar 26",
+      "Tech Lead / Cofundador e VP",
+      "Cofundação do movimento nacional de computação quântica, com criação e apoio a mais de 10 ligas acadêmicas."
+    ]
+  },
+  "ufrgs": {
+    "en": [
+      "Nov 22 – May 25",
+      "MSc Researcher — Econophysics & Data Science",
+      "Socioeconomic data analysis with Python, graph clustering, statistical modeling and reproducible scientific computing."
+    ],
+    "pt": [
+      "Nov 22 – Mai 25",
+      "Mestrado — Econofísica e Ciência de Dados",
+      "Análise de dados socioeconômicos com Python, agrupamento em grafos, modelagem estatística e computação científica."
+    ]
+  },
+  "ufsm": {
+    "en": [
+      "Mar 20 – Aug 22",
+      "BSc Physics — Computational Physics",
+      "Applied mathematics, numerical simulation, optimization and scientific programming in condensed matter physics."
+    ],
+    "pt": [
+      "Mar 20 – Ago 22",
+      "Bacharelado — Física Computacional",
+      "Matemática aplicada, simulação numérica, otimização e programação científica em física da matéria condensada."
+    ]
+  }
+}
+export function experienceCompact(item: ProfessionalExperience, locale: Locale) {
+  const lang = locale === 'pt-BR' ? 'pt' : 'en'
+  const values = compactEditorial[item.id]?.[lang]
+  return {period: values?.[0] ?? item.period, title: values?.[1] ?? item.title, summary: values?.[2] ?? item.summary ?? item.description}
+}
+
 export function professionalExperiences(rows: Experience[] | undefined, locale: Locale): ProfessionalExperience[] {
   const pt = locale === 'pt-BR'
   const existing = Array.isArray(rows) ? rows : []
   const defaults = (id: string, order: number): Experience => existing.find(row => row.id === id) ?? { id, order, title: '', organization: '', period: '', description: '' }
   const neutral = (row: Experience): ProfessionalExperience => ({
     ...row, institution: row.id === 'ufrgs' ? 'UFRGS' : row.id === 'ufsm' ? 'UFSM' : row.organization, tone: 'neutral', skills: [], related: experienceMedia(row.id,locale),
-    ...(row.id === 'ufrgs' ? { logo: asset + 'ufrgs.svg', organizationUrl: 'https://www.ufrgs.br/' } : row.id === 'ufsm' ? { organizationUrl: 'https://www.ufsm.br/',
+    ...(row.id === 'ufrgs' ? { logo: asset + 'ufrgs.svg', organizationUrl: 'https://www.ufrgs.br/' } : row.id === 'ufsm' ? { organizationUrl: 'https://www.ufsm.br/', logo: 'https://www.ufsm.br/app/uploads/2019/12/Bras%C3%A3o-vertical.png',
       title: pt ? 'Bacharel em Física — Física Computacional e Matéria Condensada' : 'BSc in Physics — Computational Physics & Condensed Matter',
       period: pt ? 'mar. 2020 – ago. 2022' : 'Mar 2020 – Aug 2022',
       description: (pt ? 'Bacharelado em Física com foco em física computacional, modelagem matemática, métodos numéricos e computação científica.\n\nPesquisa de graduação em modelagem computacional, otimização combinatória e desempenho de código em Fortran, incluindo abordagens numéricas para equações diferenciais parciais e sistemas físicos complexos.\n\nDesenvolvimento de algoritmos, resolução de problemas matemáticos, simulações e programação científica.' : 'BSc in Physics with a focus on computational physics, mathematical modeling, numerical methods and scientific computing.\n\nUndergraduate research focused on computational modeling, combinatorial optimization and code performance optimization using Fortran, including numerical approaches to partial differential equations and complex physical systems.\n\nDeveloped a strong foundation in algorithm development, mathematical problem-solving, computational simulations and scientific programming.') + '\n\n' + row.description,
@@ -108,11 +288,11 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
     institution: 'LACQ Feynman', organization: 'LACQ Feynman', organizationUrl: 'https://lacqfeynman.com.br/', logo: asset + 'lacq-feynman.svg',
     description: (pt ? ["Cofundação do movimento brasileiro de ligas acadêmicas de computação quântica como vice-presidente voluntário, contribuindo para a criação e apoio a mais de dez ligas acadêmicas pelo Brasil.","Fundação pessoal da liga da UFRGS e organização da primeira semana acadêmica de computação quântica da UFRGS; fundação pessoal da liga da PUCRS, em Porto Alegre, e da liga de Manaus, na UEA.","Apoio à criação das ligas da USP, UNIFESP e UFCSPA (Universidade Federal de Ciências da Saúde de Porto Alegre), conectando computação quântica e ciências da saúde.","Intermediação e construção de pontes de colaboração com ligas existentes, incluindo a LACIQ da UFPE, no Nordeste, e a liga da UFPel, no Rio Grande do Sul. Distinção entre fundação, apoio direto e articulação entre ligas.","Criação da presença da liga no Instagram e apoio à divulgação científica pelo canal do YouTube da liga, eventos acadêmicos, mentorias e rodas de conversa entre estudantes e pesquisadores."] : ["Co-founded the Brazilian movement of academic quantum computing leagues as volunteer vice-president, contributing to the creation and support of more than ten academic leagues across Brazil.","Personally founded the UFRGS league and organized its first academic quantum computing week; personally founded the PUCRS league in Porto Alegre and the Manaus league at UEA.","Supported the creation of leagues at USP, UNIFESP and UFCSPA (Federal University of Health Sciences of Porto Alegre), connecting quantum computing with the health sciences.","Helped build collaboration bridges with existing academic leagues, including LACIQ at UFPE in the Northeast and the UFPel league in Rio Grande do Sul. Distinguished founding and direct support from inter-league coordination.","Created the league's Instagram presence and supported scientific communication through the league's YouTube channel, academic events, mentoring and discussions connecting students and researchers."]).join('\n\n'),
     summary: pt ? 'Cofundador do movimento nacional, com participação na criação e apoio a mais de dez ligas acadêmicas. Fundação pessoal das ligas UFRGS, PUCRS e UEA (Manaus), organização da primeira Semana LACQ-UFRGS e articulação de uma rede de colaboração científica.' : 'Co-founder of the national movement, contributing to the creation and support of more than ten academic leagues. Personally founded UFRGS, PUCRS and UEA (Manaus) leagues, organized the first UFRGS quantum computing week and built a collaborative scientific network.',
-    title: pt ? 'Cofundador e VP | LACQ — Movimento Brasileiro de Ligas Acadêmicas de Computação Quântica (Voluntário)' : 'Co-Founder & VP | LACQ - Brazilian Quantum Computing Academic League Movement (Volunteer)',
+    title: pt ? 'Tech Lead / Cofundador e VP — LACQ Feynman' : 'Tech Lead / Co-Founder & VP — LACQ Feynman',
     period: pt ? 'jun. 2024 – mar. 2026' : 'Jun 2024 – Mar 2026', duration: pt ? '1 ano e 10 meses' : '1 year 10 months',
-    affiliation: pt ? 'Voluntariado · Remoto' : 'Volunteer · Remote',
+    affiliation: pt ? 'Voluntariado' : 'Volunteer',
   })
-  return [pronext, ita, foton, ...others]
+  return [pronext, ita, foton, ...others].map(item => ({ ...item, skills: compactSkills[item.id]?.[pt ? 'pt' : 'en'] ?? item.skills.slice(0,5) }))
 }
 export function experiencePath(id: string) {
   return '/experience/' + (id === 'foton-cto' ? 'foton' : id)

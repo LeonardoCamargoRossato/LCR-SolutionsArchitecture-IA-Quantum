@@ -236,7 +236,7 @@
     "path": "code/public/assets/institutions/svg/pronext.svg",
     "source": "https://github.com/LeonardoCamargoRossato/InstitutoFoton.org/blob/main/code/public/assets/03%20-%20Ecossistema%20de%20Parceiros/Logos%20dos%20Parceiros/SVG/assets-svg/LogoProNext.svg",
     "sourceGitBlob": "304ca114ed461eacd0d863ac7988fe29e1d85ad0",
-    "transformation": "Direct original colored PNG layer from approved partner SVG; remove incompatible mask; crop to complete PRO/NEXT wordmark, excluding tagline. No recoloring or redrawing. Source preserved in Instituto Foton repository.",
+    "transformation": "Original colored artwork and matching luminance mask, wordmark viewport only; transparent background, no recoloring. Original SVG retained in Foton repository.",
     "role": "ProNext experience brand link",
     "access": "public"
   },
@@ -261,5 +261,11 @@
     "format": "Existing WebP/PNG retained; new source-native SVG diagrams scalable without raster conversion",
     "access": "public",
     "editorialNote": "Removed redundant Cities Comparison card from experience only; retained source gallery assets. ITA projects reordered and research competencies expanded. LACQ author-supplied involvement details; linked official channels and verified event/news routes; no photos added."
+  },
+  "ufsmBrand": {
+    "source": "https://www.ufsm.br/identidade-institucional",
+    "publicUrl": "https://www.ufsm.br/app/uploads/2019/12/Bras%C3%A3o-vertical.png",
+    "role": "Official institutional logo; remote image with text fallback; local copy not retrieved",
+    "access": "public"
   }
 }

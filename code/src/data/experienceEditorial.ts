@@ -87,7 +87,7 @@ const content: Record<string, Translation> = {
   },
   'quantum-leagues': {
   "en-US": {
-    "heading": "Co-Founder & Vice-President",
+    "heading": "Tech Lead / Co-Founder & Vice-President",
     "suffix": " — LACQ Feynman",
     "subtitle": "Quantum Computing · National Academic Networks · Volunteer Leadership",
     "bullets": [
@@ -110,7 +110,7 @@ const content: Record<string, Translation> = {
     ]
   },
   "pt-BR": {
-    "heading": "Cofundador e Vice-presidente",
+    "heading": "Tech Lead / Cofundador e Vice-presidente",
     "suffix": " — LACQ Feynman",
     "subtitle": "Computação Quântica · Redes Acadêmicas Nacionais · Liderança Voluntária",
     "bullets": [
