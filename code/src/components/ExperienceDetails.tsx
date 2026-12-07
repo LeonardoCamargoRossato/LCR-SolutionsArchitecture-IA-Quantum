@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, Maximize2, Briefcase, CalendarDays, ChevronDown, Bot, BookOpen, Layers } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Maximize2, Briefcase, CalendarDays, ChevronDown, Bot, BookOpen, Layers, Instagram, Youtube, Calendar, Newspaper } from 'lucide-react'
 import { useState } from 'react'
 import { experienceEditorial } from '../data/experienceEditorial'
 import { ImageLightbox } from './ImageLightbox'
@@ -43,7 +43,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
   const descriptionId = 'experience-full-description-' + item.id
   const resources = resourcesForExperience(item, locale)
   const fullLabel = pt ? 'Ver experiência completa' : 'View Full Experience'
-  const related = full ? item.related : item.id === 'pronext' ? item.related.slice(0,1) : item.related
+  const related = full ? item.related : item.id === 'pronext' ? item.related.slice(0,1) : item.id === 'quantum-leagues' ? item.related.slice(0,2) : item.related
   const gallery = related.filter(project => project.fullImage)
   return <>
     {full ? <>
@@ -68,6 +68,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
           {editorial.context.map((entry,index) => { const Icon = item.id === 'pronext' && index === 0 ? Bot : index === 0 ? Layers : BookOpen; return <div key={entry.title}><Icon size={28} aria-hidden="true"/><div><strong>{entry.title}</strong><p>{entry.description}{entry.emphasis && <b>{entry.emphasis}</b>}</p></div></div> })}
         </aside>}
       </div>
+      {item.id === 'ita' && !!item.skills.length && <div className="experience-featured-skills experience-editorial-skills"><strong>{pt ? 'Competências de pesquisa' : 'Research competencies'}</strong><div>{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div></div>}
       {!!details.length && <>
         <div className="experience-editorial-read-more">
           <button type="button" aria-expanded={expanded} aria-controls={descriptionId} onClick={() => setExpanded(value => !value)}>{expanded ? (pt ? 'Ler menos' : 'Read less') : (pt ? 'Ler mais' : 'Read more')} <ChevronDown size={17} aria-hidden="true"/></button>
@@ -87,12 +88,16 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
     <p className="experience-panel-description">{full ? item.description : item.summary ?? item.description}</p>
     {!!item.skills.length && <div className="experience-featured-skills">
       <strong>{pt ? 'Competências documentadas' : 'Documented competencies'}</strong>
-      <div>{item.skills.slice(0,5).map(skill => <span key={skill}>{skill}</span>)}</div>
+      <div>{item.skills.slice(0,item.id === 'ita' ? item.skills.length : 5).map(skill => <span key={skill}>{skill}</span>)}</div>
     </div>}
     </>}
     {!!related.length && <section className="experience-related">
-      <h2>{full && <Layers size={23} aria-hidden="true"/>}{pt ? 'Projetos Relacionados' : 'Related Projects'}</h2>
+      <h2>{full && <Layers size={23} aria-hidden="true"/>}{item.id === 'quantum-leagues' ? (pt ? 'Canais e atividades' : 'Channels & Activities') : (pt ? 'Projetos Relacionados' : 'Related Projects')}</h2>
       <div className={`experience-related-grid${full ? " experience-editorial-project-grid" : ""}`}>{related.map(project => {
+        if (project.channel && project.publicUrl) {
+          const ChannelIcon = project.channel === 'instagram' ? Instagram : project.channel === 'youtube' ? Youtube : project.channel === 'event' ? Calendar : Newspaper
+          return <a key={project.title} className="experience-related-card experience-channel-card" data-channel={project.channel} href={project.publicUrl} target="_blank" rel="noopener noreferrer"><ChannelIcon size={30} aria-hidden="true"/><div className="experience-related-copy"><strong>{project.title}</strong><p>{project.description}</p></div><ExternalLink className="experience-channel-arrow" size={17} aria-hidden="true"/></a>
+        }
         const body = <>
           {project.image && (full && project.fullImage ?
             <button type="button" className="experience-media-open" aria-label={(pt ? 'Ampliar imagem: ' : 'Enlarge image: ') + project.title} onClick={() => setOpenImage(gallery.indexOf(project))}>
