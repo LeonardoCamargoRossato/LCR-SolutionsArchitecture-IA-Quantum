@@ -149,18 +149,33 @@ try {
   assert.match(page.url(), /#\/experience\/pronext$/)
   assert.equal(await page.locator('.experience-full-page .experience-related-card').count(), 5)
   const proNextPage = page.locator('main.experience-full-page')
-  assert.equal(await proNextPage.locator('.pronext-bullets').first().locator('li').count(), 6)
-  assert.equal(await proNextPage.locator('.pronext-brand-link').getAttribute('href'), 'https://pronext.solutions/pt-br')
-  await page.waitForFunction(() => document.querySelector('.pronext-brand-link img')?.naturalWidth > 0)
-  assert.match(await proNextPage.locator('.pronext-context').innerText(), /Switzerland[\s\S]*Brazil/)
+  assert.equal(await proNextPage.locator('.experience-editorial-bullets').first().locator('li').count(), 6)
+  assert.equal(await proNextPage.locator('.experience-editorial-brand').getAttribute('href'), 'https://pronext.solutions/pt-br')
+  await page.waitForFunction(() => document.querySelector('.experience-editorial-brand img')?.naturalWidth > 0)
+  assert.match(await proNextPage.locator('.experience-editorial-context').innerText(), /Switzerland[\s\S]*Brazil/)
+  const brandPixels = await proNextPage.locator('.experience-editorial-brand img').evaluate(img => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 360; canvas.height = 72
+    const ctx = canvas.getContext('2d')
+    ctx.drawImage(img,0,0,360,72)
+    const pixels = ctx.getImageData(0,0,360,72).data
+    let orange = 0, blue = 0
+    for(let i=0;i<pixels.length;i+=4) {
+      const [r,g,b,a] = pixels.subarray(i,i+4)
+      if(a>160 && r>150 && g>55 && g<200 && r>g*1.2 && b<100) orange++
+      if(a>160 && b>100 && b>r*1.35 && g>60 && g>r*1.2) blue++
+    }
+    return {orange,blue}
+  })
+  assert(brandPixels.orange > 100 && brandPixels.blue > 100, 'ProNext wordmark must contain both orange and blue artwork')
   const readMore = proNextPage.getByRole('button', {name:'Read more',exact:true})
   assert.equal(await readMore.getAttribute('aria-expanded'), 'false')
-  assert.equal(await proNextPage.locator('#pronext-full-description').isVisible(), false)
+  assert.equal(await proNextPage.locator('#experience-full-description-pronext').isVisible(), false)
   await readMore.click()
-  assert.equal(await proNextPage.locator('#pronext-full-description').isVisible(), true)
+  assert.equal(await proNextPage.locator('#experience-full-description-pronext').isVisible(), true)
   await proNextPage.getByRole('button',{name:'Read less',exact:true}).click()
-  assert.equal(await proNextPage.locator('#pronext-full-description').isVisible(), false)
-  assert.equal(await proNextPage.locator('.pronext-project-grid .experience-related-card').count(),5)
+  assert.equal(await proNextPage.locator('#experience-full-description-pronext').isVisible(), false)
+  assert.equal(await proNextPage.locator('.experience-editorial-project-grid .experience-related-card').count(),5)
   const mediaOpen = page.locator('.experience-media-open').first()
   await mediaOpen.scrollIntoViewIfNeeded()
   await mediaOpen.locator('img').waitFor()
@@ -188,12 +203,17 @@ try {
   assert.match(page.url(), /#\/experience\/foton$/)
   assert.equal(await page.locator('.experience-full-page .experience-related-card').count(), 4)
   assert.equal(await page.locator('.experience-media-open').count(),4)
+  assert.equal(await page.locator('.experience-editorial-heading').count(),1)
+  assert.equal(await page.getByRole('button',{name:'Read more',exact:true}).count(),1)
   await page.getByRole('link', { name: 'Back to Professional Experience' }).click()
   await page.waitForFunction(() => document.querySelector('[role="tab"][id$="-experience-foton-cto"]')?.getAttribute('aria-selected') === 'true')
-  for (const id of ['ita','ufrgs']) {
+  for (const id of ['ita','ufrgs','ufsm','quantum-leagues']) {
     await page.goto(base + '#/experience/' + id)
     await page.locator('main.experience-full-page h1').waitFor()
-    assert.equal(await page.locator('.experience-media-open').count(),2)
+    assert.equal(await page.locator('.experience-media-open').count(), ['ita','ufrgs'].includes(id) ? 2 : 0)
+    assert.equal(await page.locator('.experience-editorial-heading').count(),1)
+    assert(await page.locator('.experience-editorial-bullets').first().locator('li').count() >= 3)
+    assert.equal(await page.getByRole('button',{name:'Read more',exact:true}).count(),1)
   }
   await page.goto(base + '#/?portal=skip')
   await page.locator('#experience').waitFor()

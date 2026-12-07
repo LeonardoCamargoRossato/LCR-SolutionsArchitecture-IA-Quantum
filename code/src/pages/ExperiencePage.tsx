@@ -21,7 +21,7 @@ export function ExperiencePage() {
         <ArrowLeft size={17} aria-hidden="true"/>{pt ? 'Voltar à Experiência Profissional' : 'Back to Professional Experience'}
       </Link>
       <article className={`experience-panel experience-brand-${item.tone}`} data-experience-id={item.id}>
-        <ExperienceDetails item={item} full />
+        <ExperienceDetails key={item.id} item={item} full />
       </article>
     </div>
   </main>
