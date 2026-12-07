@@ -77,7 +77,7 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
         </> : <>
     <div className="experience-details-top">
       <div className="experience-institution">
-        {item.logo && <SafeImage src={item.logo} alt={item.institution} className="experience-institution-logo" />}
+        {item.logo && <img src={item.logo} alt={item.institution} className="experience-institution-logo" width="116" height="52" />}
         <span>{item.organizationUrl ? <a href={item.organizationUrl} target="_blank" rel="noopener noreferrer">{item.institution} <ExternalLink size={13} aria-hidden="true"/></a> : item.institution}</span>
       </div>
       {!full && <Link className="experience-full-button" to={experiencePath(item.id)}>{fullLabel} <ArrowUpRight size={16} aria-hidden="true"/></Link>}
@@ -101,12 +101,13 @@ export function ExperienceDetails({ item, full = false }: { item: ProfessionalEx
             </button> : <SafeImage src={project.image} alt={project.title} className="experience-related-image" loading="lazy"/> )}
           <div className="experience-related-copy">
             {project.private && <small>{pt ? 'Plataforma privada' : 'Private Platform'}</small>}
-            <strong>{project.title}</strong><p>{project.description}</p>
+            <strong>{full && project.directLink && project.publicUrl ? <a href={project.publicUrl} target="_blank" rel="noopener noreferrer">{project.title} <ExternalLink size={13} aria-hidden="true"/></a> : project.title}</strong><p>{project.description}</p>
             {full && project.publicUrl && <a className="button button-secondary" href={project.publicUrl} target="_blank" rel="noopener noreferrer">{pt ? "Conhecer o projeto" : "Explore project"} <ExternalLink size={14} aria-hidden="true"/></a>}
+            {project.diagram && <small className="experience-illustrative">{pt ? "Diagrama conceitual ilustrativo — não representa dados medidos." : "Illustrative conceptual diagram — not measured data."}</small>}
             {project.illustrative && <small className="experience-illustrative">{pt ? 'Exemplo ilustrativo — dados fictícios, sem dados de clientes.' : 'Illustrative example — synthetic data, no client data.'}</small>}
           </div>
         </>
-        return full ? <article className="experience-related-card" key={project.title}>{body}</article> :
+        return full ? <article className="experience-related-card" key={project.title}>{body}</article> : project.directLink && project.publicUrl ? <a className="experience-related-card" href={project.publicUrl} target="_blank" rel="noopener noreferrer" key={project.title}>{body}<ExternalLink className="experience-related-arrow" size={18} aria-hidden="true"/></a> :
           <Link className="experience-related-card" key={project.title} to={experiencePath(item.id)}>{body}<ArrowUpRight className="experience-related-arrow" size={18} aria-hidden="true"/></Link>
       })}</div>
     </section>}

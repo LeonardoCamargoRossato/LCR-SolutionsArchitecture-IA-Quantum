@@ -59,7 +59,11 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
   const defaults = (id: string, order: number): Experience => existing.find(row => row.id === id) ?? { id, order, title: '', organization: '', period: '', description: '' }
   const neutral = (row: Experience): ProfessionalExperience => ({
     ...row, institution: row.id === 'ufrgs' ? 'UFRGS' : row.id === 'ufsm' ? 'UFSM' : row.organization, tone: 'neutral', skills: [], related: experienceMedia(row.id,locale),
-    ...(row.id === 'ufrgs' ? { logo: asset + 'ufrgs.svg', organizationUrl: 'https://www.ufrgs.br/' } : row.id === 'ufsm' ? { organizationUrl: 'https://www.ufsm.br/' } : {}),
+    ...(row.id === 'ufrgs' ? { logo: asset + 'ufrgs.svg', organizationUrl: 'https://www.ufrgs.br/' } : row.id === 'ufsm' ? { organizationUrl: 'https://www.ufsm.br/',
+      title: pt ? 'Bacharel em Física — Física Computacional e Matéria Condensada' : 'BSc in Physics — Computational Physics & Condensed Matter',
+      period: pt ? 'mar. 2020 – ago. 2022' : 'Mar 2020 – Aug 2022',
+      description: (pt ? 'Bacharelado em Física com foco em física computacional, modelagem matemática, métodos numéricos e computação científica.\n\nPesquisa de graduação em modelagem computacional, otimização combinatória e desempenho de código em Fortran, incluindo abordagens numéricas para equações diferenciais parciais e sistemas físicos complexos.\n\nDesenvolvimento de algoritmos, resolução de problemas matemáticos, simulações e programação científica.' : 'BSc in Physics with a focus on computational physics, mathematical modeling, numerical methods and scientific computing.\n\nUndergraduate research focused on computational modeling, combinatorial optimization and code performance optimization using Fortran, including numerical approaches to partial differential equations and complex physical systems.\n\nDeveloped a strong foundation in algorithm development, mathematical problem-solving, computational simulations and scientific programming.') + '\n\n' + row.description,
+      skills: pt ? ['Modelagem computacional','Matemática aplicada','Otimização combinatória','Computação científica','Fortran e Shell'] : ['Computational Modeling','Applied Mathematics','Combinatorial Optimization','Scientific Computing','Fortran & Shell Script'] } : {}),
     ...(row.id === 'ufrgs' ? { period: pt ? 'nov. 2022 – mai. 2025' : 'Nov 2022 – May 2025', duration: pt ? '2 anos e 7 meses' : '2 years 7 months' } : {}),
     affiliation: ['ufsm','ufrgs'].includes(row.id) ? (pt ? 'Pesquisa acadêmica' : 'Academic research') : row.id === 'quantum-leagues' ? (pt ? 'Voluntariado' : 'Volunteer') : undefined,
   })
@@ -85,7 +89,7 @@ export function professionalExperiences(rows: Experience[] | undefined, locale: 
   }
   const foton: ProfessionalExperience = {
     ...defaults('foton', 3), id: 'foton-cto', order: 3, institution: 'Instituto Foton', organization: 'Instituto Foton',
-    organizationUrl: 'https://institutofoton.org/',
+    organizationUrl: 'https://ictqfoton.org/',
     title: pt ? 'Líder de Tecnologia / Presidente e Cofundador' : 'Tech Lead / President & Co-Founder',
     period: pt ? 'Presidência: 2024–2026' : 'Presidency: 2024–2026',
     affiliation: pt ? 'VOLUNTÁRIO' : 'VOLUNTEER', ongoing: true,

@@ -5,6 +5,7 @@ const resourceGroups = [
   {
     match: /\bufsm\b/i,
     links: [
+      { url: 'https://www.ufsm.br/laboratorios/labtmc/', pt: 'LABTMC — UFSM', en: 'LABTMC — UFSM' },
       { url: 'https://doi.org/10.1016/j.physa.2023.128778', pt: 'Artigo do TCC', en: 'Undergraduate research paper' },
       { url: 'https://github.com/LeonardoCamargoRossato/Papers_Supplementary_Info_SI/tree/main/CondensedMatter', pt: 'Matéria Condensada no GitHub', en: 'Condensed Matter on GitHub' },
     ],
@@ -20,7 +21,8 @@ const resourceGroups = [
   {
     match: /\bfoton\b/i,
     links: [
-      { url: 'https://institutofoton.org/', pt: 'Instituto Foton', en: 'Foton Institute' },
+      { url: 'https://ictqfoton.org/', pt: 'Instituto Foton', en: 'Foton Institute' },
+      { url: 'https://ictqfoton.org/manifesto', pt: 'Manifesto Quântico Nacional', en: 'National Quantum Manifesto' },
       { url: 'https://leonardocamargorossato.github.io/LCR-SolutionsArchitecture-IA-Quantum/#/projects/foton-hub', pt: 'Conhecer o Foton Technology Ecosystem', en: 'Explore Foton Technology Ecosystem' },
     ],
   },

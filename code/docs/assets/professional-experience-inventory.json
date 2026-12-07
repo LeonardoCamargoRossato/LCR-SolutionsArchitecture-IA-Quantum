@@ -244,7 +244,22 @@
     "path": "code/public/assets/institutions/svg/lacq-feynman.svg",
     "sourceGitBlob": "051fb2c34a0c0cdb448855e99519bb6037d81271",
     "source": "InstitutoFoton.org/code/public/assets/03 - Ecossistema de Parceiros/Logos dos Parceiros/SVG/assets-svg/LogoLACQFeynman.svg",
-    "transformation": "Original colored embedded layer; viewport crop, no mask or recoloring",
+    "transformation": "Direct colored PNG layer from exact partner SVG; complete intrinsic canvas with no masks or clipping; original retained in Foton repository.",
+    "access": "public"
+  },
+  "academicMediaExpansion": {
+    "source": "Author-provided LinkedIn education screenshots, Dec 6 2026; existing project media and public paper/lab links",
+    "ufrgs": [
+      "existing two PNG/WebP pairs",
+      "projects/cities-comparing/graphical-abstract-card.webp and graphical-abstract-full.webp",
+      "assets/experience/ufrgs/research-code.svg (conceptual illustration, not repository screenshot)",
+      "projects/cities-comparing/series-compare/WebP/Research_Platform_Series_Compare_03.webp and PNG counterpart"
+    ],
+    "ufsm": [
+      "assets/experience/ufsm/ising-bilayer.svg (conceptual illustration, not paper figure)",
+      "assets/experience/ufsm/labtmc.svg (conceptual illustration, not measured data)"
+    ],
+    "format": "Existing WebP/PNG retained; new source-native SVG diagrams scalable without raster conversion",
     "access": "public"
   }
 }
