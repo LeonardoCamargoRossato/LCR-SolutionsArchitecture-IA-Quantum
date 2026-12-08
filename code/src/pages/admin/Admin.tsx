@@ -76,7 +76,7 @@ export function Admin(){
 
  if(!isAdmin)return <main className="admin-login"><div className="admin-login-card"><h1>Access denied.</h1><p>This account is not authorized to access the administration area.</p><button className="button" onClick={()=>void signOut()}>Sign Out</button></div></main>
 
- return <main className="admin-shell"><aside><div><strong>Portfolio Admin</strong><small>{user.email}</small></div><nav>{sections.map(x=><button className={active===x?'active':''} key={x} onClick={()=>changeSection(x)}>{x}</button>)}</nav><button onClick={()=>void signOut()}><LogOut size={16}/> Sign Out</button></aside><section className="admin-content"><header><div><div className="eyebrow">ADMIN</div><h1>{active}</h1></div>{dirty&&<span className="dirty-pill">Unsaved changes</span>}</header>
+ return <AdminWorkspaces signOut={()=>void signOut()}><main className="admin-shell"><aside><div><strong>Portfolio Admin</strong><small>{user.email}</small></div><nav>{sections.map(x=><button className={active===x?'active':''} key={x} onClick={()=>changeSection(x)}>{x}</button>)}</nav><button onClick={()=>void signOut()}><LogOut size={16}/> Sign Out</button></aside><section className="admin-content"><header><div><div className="eyebrow">ADMIN</div><h1>{active}</h1></div>{dirty&&<span className="dirty-pill">Unsaved changes</span>}</header>
  {active==='Overview'&&<Overview projects={adminProjects.length?adminProjects:projects}/>} 
  {active==='Home'&&<HomeEditor initial={content.home} onDirty={setDirty} done={async v=>{await contentService.saveHome(v);await refreshContent()}}/>}
  {active==='About'&&<AboutAdminEditor initial={content.about} socials={content.socialLinks} cvUrl={content.cvUrl} onDirty={setDirty} refresh={refreshContent}/>} 
@@ -87,14 +87,14 @@ export function Admin(){
  {active==='CV'&&<CvAdmin url={content.cvUrl} done={refreshContent}/>} 
  {active==='SEO'&&<SeoEditor initial={content.seo} onDirty={setDirty} done={async v=>{await contentService.saveSeo(v);await refreshContent()}}/>}
  {active==='Settings'&&<SettingsEditor initial={content.siteSettings} done={async v=>{await contentService.saveSiteSettings(v);await refreshContent()}}/>}
- </section><DirtyGuard open={!!pending} onCancel={()=>setPending(undefined)} onDiscard={()=>{setDirty(false);if(pending)setActive(pending);setPending(undefined)}}/></main>
+ </section><DirtyGuard open={!!pending} onCancel={()=>setPending(undefined)} onDiscard={()=>{setDirty(false);if(pending)setActive(pending);setPending(undefined)}}/></main></AdminWorkspaces>
 }
 function Overview({projects}:{projects:Project[]}){
  const visible=projects.filter(project=>project.visible!==false).length
  const hidden=projects.length-visible
  const main=projects.filter(project=>(project.placement??(project.caseStudy?'main':'more'))==='main').length
  const more=projects.length-main
- return <div className="admin-overview"><div className="admin-stats"><div><span>Projects</span><strong>{projects.length}</strong></div><div><span>Visible / Hidden</span><strong>{visible} / {hidden}</strong></div><div><span>Main / More</span><strong>{main} / {more}</strong></div></div><AdminWorkspaces/></div>
+ return <div className="admin-overview"><div className="admin-stats"><div><span>Projects</span><strong>{projects.length}</strong></div><div><span>Visible / Hidden</span><strong>{visible} / {hidden}</strong></div><div><span>Main / More</span><strong>{main} / {more}</strong></div></div></div>
 }
 
 
