@@ -4,6 +4,8 @@ import { isSelectedWork, getSelectedWork } from '../../data/selectedWork'
 import { DemandImage } from '../../components/DemandImage'
 import { useEffect,useMemo,useState } from 'react'
 import { ExternalLink,FileText,LogOut,Save,Trash2,Upload } from 'lucide-react'
+import { AdminWorkspaces } from './AdminWorkspaces'
+import './admin-workspaces.css'
 import { contentService,mediaService,projectService,runtimeInfo } from '../../bootstrap/services'
 import { useSiteContent } from '../../providers/SiteContentProvider'
 import { useToast } from '../../providers/ToastProvider'
@@ -92,7 +94,7 @@ function Overview({projects}:{projects:Project[]}){
  const hidden=projects.length-visible
  const main=projects.filter(project=>(project.placement??(project.caseStudy?'main':'more'))==='main').length
  const more=projects.length-main
- return <div className="admin-stats"><div><span>Projects</span><strong>{projects.length}</strong></div><div><span>Visible / Hidden</span><strong>{visible} / {hidden}</strong></div><div><span>Main / More</span><strong>{main} / {more}</strong></div></div>
+ return <div className="admin-overview"><div className="admin-stats"><div><span>Projects</span><strong>{projects.length}</strong></div><div><span>Visible / Hidden</span><strong>{visible} / {hidden}</strong></div><div><span>Main / More</span><strong>{main} / {more}</strong></div></div><AdminWorkspaces/></div>
 }
 
 
