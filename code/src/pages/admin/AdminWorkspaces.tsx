@@ -1,67 +1,81 @@
-import { ArrowUpRight, BriefcaseBusiness, BookOpen, LayoutDashboard } from 'lucide-react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ArrowRight, BookOpen, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined, Clock3, FileText, History, LayoutDashboard, Plus, Search, Target, Users, X } from 'lucide-react'
+import { asText, isActiveApplication, loadCareersData, requestSheetsAccessToken, updateTrackerRow, type SheetRow, type TrackerData } from './googleSheets'
 
-const trackerUrl = 'https://docs.google.com/spreadsheets/d/1SqNeojYY-66LJqVkG6x77rHsv-ewzh38jpOwYYvJGbo/edit'
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1SqNeojYY-66LJqVkG6x77rHsv-ewzh38jpOwYYvJGbo/edit'
+const REFERENCE_URL = 'https://www.bailalayoub.com/'
+type Workspace = 'tracker' | 'admin' | 'references' | 'home'
+type TrackerSection = 'Dashboard' | 'Agenda' | 'Active Applications' | 'Opportunities' | 'Process Timeline' | 'History' | 'Networking' | 'CV Manager' | 'Skill Gaps' | 'Analytics'
+type Reference = { id: string; creator: string; title: string; objective: string; url: string; overview: string; image: string; analysis: Record<string,string> }
+type ApplicationUpdate = { status: string; stage: string; followUp: string; nextAction: string; notes: string }
+const trackerSections: TrackerSection[] = ['Dashboard','Agenda','Active Applications','Opportunities','Process Timeline','History','Networking','CV Manager','Skill Gaps','Analytics']
+const refFields = ['Creator','Professional Profile','Website Objective','Overview','Main Features','Strengths','Weaknesses','Better than LCR','LCR Advantages','Improvement Ideas','Personal Notes']
+const refSeed: Reference = { id:'01', creator:'Bailal Ayoub', title:'Portfolio and personal website', objective:'Showcase the creator’s professional work and profile.', url:REFERENCE_URL, overview:'The homepage presents an immersive 3D corridor with navigation for portfolio, about and contact.', image:'https://image.thum.io/get/width/1200/crop/850/https://www.bailalayoub.com/', analysis:{} }
+const sectionIcons: Record<TrackerSection, ReactNode> = { Dashboard:<LayoutDashboard/>, Agenda:<CalendarDays/>, 'Active Applications':<BriefcaseBusiness/>, Opportunities:<Search/>, 'Process Timeline':<Clock3/>, History:<History/>, Networking:<Users/>, 'CV Manager':<FileText/>, 'Skill Gaps':<Target/>, Analytics:<ChartNoAxesCombined/> }
 
-export function AdminWorkspaces() {
-  return (
-    <section className="admin-workspaces" aria-labelledby="admin-workspaces-title">
-      <div className="admin-workspaces-heading">
-        <div>
-          <span className="admin-workspaces-kicker">PERSONAL WORKSPACE</span>
-          <h2 id="admin-workspaces-title">Your workspaces</h2>
-          <p>Quick access to portfolio management, career tracking and design references.</p>
-        </div>
-        <span className="admin-workspaces-count">03 AREAS</span>
-      </div>
-
-      <div className="admin-workspaces-grid">
-        <article className="admin-workspace-card is-current">
-          <div className="admin-workspace-topline">
-            <span className="admin-workspace-icon"><LayoutDashboard size={19} aria-hidden="true" /></span>
-            <span className="admin-workspace-status"><span /> CURRENT</span>
-          </div>
-          <div className="admin-workspace-copy">
-            <h3>Portfolio Admin</h3>
-            <p>Manage the public portfolio, projects, media, profile and site settings.</p>
-          </div>
-          <div className="admin-workspace-bottom">
-            <span>Website CMS</span>
-            <span className="admin-workspace-current">You are here</span>
-          </div>
-        </article>
-
-        <a className="admin-workspace-card" href={trackerUrl} target="_blank" rel="noopener noreferrer">
-          <div className="admin-workspace-topline">
-            <span className="admin-workspace-icon"><BriefcaseBusiness size={19} aria-hidden="true" /></span>
-            <span className="admin-workspace-status"><span /> PRIVATE SHEET</span>
-          </div>
-          <div className="admin-workspace-copy">
-            <h3>Careers Job Tracker</h3>
-            <p>Keep applications, interviews, follow-ups and career priorities organized.</p>
-          </div>
-          <div className="admin-workspace-bottom">
-            <span>Google Sheets</span>
-            <span className="admin-workspace-link">Open tracker <ArrowUpRight size={15} aria-hidden="true" /></span>
-          </div>
-        </a>
-
-        <article className="admin-workspace-card admin-workspace-reference">
-          <div className="admin-workspace-topline">
-            <span className="admin-workspace-icon"><BookOpen size={19} aria-hidden="true" /></span>
-            <span className="admin-workspace-status">REFERENCE LIBRARY</span>
-          </div>
-          <div className="admin-workspace-copy">
-            <h3>Portfolio References</h3>
-            <p>A growing collection of portfolio examples and ideas for future iterations.</p>
-          </div>
-          <div className="admin-workspace-bottom">
-            <span>Bailal Ayoub · Initial reference</span>
-            <a className="admin-workspace-link" href="https://www.bailalayoub.com/" target="_blank" rel="noopener noreferrer">
-              Explore site <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-  )
+export function AdminWorkspaces({ children, signOut }: { children: ReactNode; signOut: () => void }) {
+  const [workspace,setWorkspace] = useState<Workspace>('tracker')
+  const [trackerSection,setTrackerSection] = useState<TrackerSection>('Dashboard')
+  const [referenceId,setReferenceId] = useState<string>()
+  const [references,setReferences] = useState<Reference[]>(()=>readReferences())
+  const [showAdd,setShowAdd] = useState(false)
+  const [addName,setAddName] = useState('')
+  const [addUrl,setAddUrl] = useState('')
+  const [zoom,setZoom] = useState(false)
+  const [trackerData,setTrackerData] = useState<TrackerData>({})
+  const [sheetsToken,setSheetsToken] = useState<string>()
+  const [sheetsBusy,setSheetsBusy] = useState(false)
+  const [sheetsError,setSheetsError] = useState('')
+  const [googleReady,setGoogleReady] = useState(false)
+  const clientId = String(import.meta.env.VITE_GOOGLE_SHEETS_CLIENT_ID ?? '').trim()
+  const reference = useMemo(()=>references.find(item=>item.id===referenceId),[references,referenceId])
+  useEffect(()=>{document.body.classList.add('admin-workspace-active');return()=>document.body.classList.remove('admin-workspace-active')},[])
+  useEffect(()=>{
+    if(!clientId)return
+    const existing=document.getElementById('google-identity-services') as HTMLScriptElement|null
+    if(existing){if(window.google?.accounts?.oauth2)setGoogleReady(true);else existing.addEventListener('load',()=>setGoogleReady(true),{once:true});return}
+    const script=document.createElement('script');script.id='google-identity-services';script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;script.onload=()=>setGoogleReady(true);script.onerror=()=>setSheetsError('Google authorization could not load.');document.head.appendChild(script)
+  },[clientId])
+  const saveRefs = (next:Reference[])=>{setReferences(next);localStorage.setItem('lcr-admin-references-v1',JSON.stringify(next))}
+  const addReference=()=>{try{const url=new URL(addUrl);if(!['https:','http:'].includes(url.protocol))return;const next:Reference={id:String(references.length+1).padStart(2,'0'),creator:addName.trim()||'Creator not identified',title:'Professional portfolio',objective:'Not reviewed yet.',url:url.href,overview:'Not reviewed yet.',image:'',analysis:{}};saveRefs([...references,next]);setAddName('');setAddUrl('');setShowAdd(false)}catch{/* Keep form open for correction. */}}
+  const saveAnalysis=(field:string,value:string)=>{if(!reference)return;const next=references.map(item=>item.id===reference.id?{...item,analysis:{...item.analysis,[field]:value}}:item);saveRefs(next)}
+  const connectSheet=async()=>{setSheetsError('');setSheetsBusy(true);try{if(!clientId)throw new Error('Google OAuth client ID is not configured for this GitHub Pages build.');const token=await requestSheetsAccessToken(clientId);const data=await loadCareersData(token);setTrackerData(data);setSheetsToken(token)}catch(error){setSheetsError(error instanceof Error?error.message:'Could not connect to Google Sheets.')}finally{setSheetsBusy(false)}}
+  const disconnectSheet=()=>{setSheetsToken(undefined);setTrackerData({});setSheetsError('')}
+  const saveApplication=async(row:SheetRow,updates:ApplicationUpdate)=>{if(!sheetsToken)throw new Error('Connect the private spreadsheet first.');await updateTrackerRow(sheetsToken,Number(row.__row),updates);const refreshed=await loadCareersData(sheetsToken);setTrackerData(refreshed)}
+  const selectWorkspace=(next:Workspace)=>{setWorkspace(next);setReferenceId(undefined)}
+  return <main className="admin-app-shell">
+    <header className="admin-app-header"><a href="#/" className="admin-app-brand">LCR <span>PRIVATE WORKSPACES</span></a><div className="admin-app-switcher" aria-label="Switch workspace">{(['tracker','admin','references'] as const).map((item)=><button type="button" key={item} className={workspace===item?'active':''} onClick={()=>selectWorkspace(item)}>{item==='tracker'?'Careers Job Tracker':item==='admin'?'Portfolio Admin':'Portfolio References'}</button>)}</div><button className="admin-app-signout" type="button" onClick={signOut}>Sign out</button></header>
+    {workspace==='home'?<WorkspaceHome onSelect={selectWorkspace}/>:workspace==='admin'?<div className="admin-cms-frame"><div className="admin-cms-toolbar"><button type="button" onClick={()=>selectWorkspace('home')}>← Workspaces</button><strong>Portfolio Admin</strong></div>{children}</div>:workspace==='tracker'?<div className="admin-workspace-frame"><aside className="admin-ws-sidebar"><div className="admin-ws-sidehead"><span>PRIVATE WORKSPACE</span><strong>Careers Job Tracker</strong></div><nav aria-label="Careers Job Tracker submenu">{trackerSections.map(item=><button type="button" key={item} className={trackerSection===item?'active':''} onClick={()=>setTrackerSection(item)}>{sectionIcons[item]}{item}</button>)}</nav><button className="admin-ws-back" type="button" onClick={()=>selectWorkspace('home')}>← All workspaces</button></aside><section className="admin-ws-main"><div className="admin-ws-pagehead"><div><span>CAREERS JOB TRACKER</span><h1>{trackerSection}</h1></div><div className="admin-ws-connect"><strong>{sheetsToken?'Google Sheets · Connected':'Google Sheets · Not connected'}</strong><small>{sheetsToken?'Private data loaded for this session.':clientId?'Authorize Google Sheets to load private tracker data.':'OAuth client ID is not configured.'}</small></div>{sheetsToken?<button className="button button-secondary" type="button" onClick={disconnectSheet}>Disconnect</button>:<button className="button button-secondary" type="button" disabled={!clientId||!googleReady||sheetsBusy} onClick={()=>void connectSheet()}>{sheetsBusy?'Connecting…':!clientId?'Configure OAuth':'Connect Google Sheets'}</button>}<a className="button button-secondary" href={SHEET_URL} target="_blank" rel="noopener noreferrer">Open Google Sheets ↗</a></div><div className="admin-ws-content"><TrackerContent section={trackerSection} data={trackerData} connected={!!sheetsToken} error={sheetsError} onSave={saveApplication}/></div></section></div>:referenceId&&reference?<div className="admin-workspace-frame"><aside className="admin-ws-sidebar"><div className="admin-ws-sidehead"><span>REFERENCE {reference.id}</span><strong>{reference.creator}</strong></div><nav><button className="active" type="button">Analysis</button></nav><button className="admin-ws-back" type="button" onClick={()=>setReferenceId(undefined)}>← Reference library</button></aside><section className="admin-ws-main"><div className="admin-ws-pagehead"><div><span>PORTFOLIO REFERENCES · {reference.id}</span><h1>{reference.creator}</h1></div><a className="button button-secondary" href={reference.url} target="_blank" rel="noopener noreferrer">Open Original Website ↗</a></div><div className="admin-ws-detail-grid"><button className="admin-ws-preview" type="button" onClick={()=>setZoom(true)} aria-label="Enlarge website screenshot"><img src={reference.image||`https://image.thum.io/get/width/1200/crop/850/${reference.url}`} alt={`Homepage screenshot of ${reference.creator}`}/><span>Click to enlarge</span></button><div className="admin-ws-analysis"><p className="admin-note">Edit and save notes in this browser. Other devices will not receive these local edits.</p>{refFields.map(field=><label key={field}>{field}<textarea rows={field==='Overview'||field==='Main Features'||field==='Personal Notes'?3:2} value={reference.analysis[field]??(field==='Creator'?reference.creator:field==='Overview'?reference.overview:field==='Website Objective'?reference.objective:'')} onChange={event=>saveAnalysis(field,event.target.value)}/></label>)}</div></div>{zoom&&<div className="admin-ws-lightbox" role="dialog" aria-modal="true" onClick={()=>setZoom(false)}><button type="button" onClick={()=>setZoom(false)}><X/> Close</button><img src={reference.image||`https://image.thum.io/get/width/1600/crop/1200/${reference.url}`} alt={`Expanded homepage screenshot of ${reference.creator}`}/></div>}</section></div>:<div className="admin-workspace-frame"><aside className="admin-ws-sidebar"><div className="admin-ws-sidehead"><span>PRIVATE WORKSPACE</span><strong>Portfolio References</strong></div><nav aria-label="Portfolio References submenu"><button type="button" className="active"><BookOpen/>Reference Library</button></nav><button className="admin-ws-back" type="button" onClick={()=>selectWorkspace('home')}>← All workspaces</button></aside><section className="admin-ws-main"><div className="admin-ws-pagehead"><div><span>PORTFOLIO REFERENCES</span><h1>Reference Library</h1></div><button className="button" type="button" onClick={()=>setShowAdd(!showAdd)}><Plus size={16}/> Add Reference</button></div><div className="admin-ws-content">{showAdd&&<form className="admin-ws-add-form" onSubmit={event=>{event.preventDefault();addReference()}}><label>Creator<input value={addName} onChange={event=>setAddName(event.target.value)} placeholder="Professional or creator name"/></label><label>Website URL<input type="url" value={addUrl} onChange={event=>setAddUrl(event.target.value)} placeholder="https://example.com" required/></label><button className="button" type="submit">Save reference</button></form>}<div className="admin-ws-ref-grid">{references.map(item=><button className="admin-ws-ref-card" key={item.id} type="button" onClick={()=>setReferenceId(item.id)}><div className="admin-ws-ref-image"><img src={item.image||`https://image.thum.io/get/width/900/crop/600/${item.url}`} alt={`Homepage screenshot of ${item.creator}`} loading="lazy"/></div><div className="admin-ws-ref-body"><span>REFERENCE {item.id}</span><h2>{item.creator}</h2><strong>{item.title}</strong><p>{item.objective}</p><small>{item.url}</small><b>View Reference →</b></div></button>)}</div></div></section></div>}
+    {workspace==='home'&&null}
+    {workspace!=='home'&&<button className="admin-ws-home-fab" type="button" onClick={()=>selectWorkspace('home')} aria-label="All workspaces"><LayoutDashboard size={18}/><span>Workspaces</span></button>}
+  </main>
 }
+
+function WorkspaceHome({onSelect}:{onSelect:(id:Workspace)=>void}) { return <section className="admin-ws-home"><div><span>PRIVATE WORKSPACE</span><h1>Your workspaces</h1><p>Switch between your internal portfolio tools.</p></div><div className="admin-ws-home-grid"><HomeCard icon={<BriefcaseBusiness/>} title="Careers Job Tracker" copy="Applications, agenda, timeline, CVs and analytics." onClick={()=>onSelect('tracker')}/><HomeCard icon={<LayoutDashboard/>} title="Portfolio Admin" copy="Manage portfolio content, projects, media and settings." onClick={()=>onSelect('admin')}/><HomeCard icon={<BookOpen/>} title="Portfolio References" copy="A private library of professional websites and notes." onClick={()=>onSelect('references')}/></div></section> }
+function HomeCard({icon,title,copy,onClick}:{icon:ReactNode;title:string;copy:string;onClick:()=>void}) { return <button type="button" className="admin-ws-home-card" onClick={onClick}><span className="admin-ws-home-icon">{icon}</span><span><strong>{title}</strong><small>{copy}</small></span><ArrowRight/></button> }
+function TrackerContent({section,data,connected,error,onSave}:{section:TrackerSection;data:TrackerData;connected:boolean;error:string;onSave:(row:SheetRow,updates:ApplicationUpdate)=>Promise<void>}) {
+  const [selected,setSelected]=useState<SheetRow>()
+  const jobs=data['Job Tracker']??[]
+  const active=jobs.filter(isActiveApplication)
+  const interviews=data.Interviews??[]
+  const actionRows=jobs.filter(row=>asText(row,'Próximo follow-up'))
+  const identified=jobs.filter(row=>asText(row,'Status').toLowerCase()==='identificada')
+  if(!connected)return <article className="admin-ws-panel admin-ws-integration"><div className="admin-ws-panel-title"><div><span>PRIVATE DATA SOURCE</span><h2>{section}</h2></div><span className="admin-ws-status">Not connected</span></div><p>Sign in with a Google account that already has access to the private tracker. No spreadsheet rows are bundled or shown before authorization.</p>{error&&<p role="alert" className="admin-ws-error">{error}</p>}<div className="admin-ws-setup"><strong>Connection setup required</strong><p>Configure a Google OAuth Web client, enable Google Sheets API, add <code>https://leonardocamargorossato.github.io</code> as an authorized JavaScript origin, and set <code>VITE_GOOGLE_SHEETS_CLIENT_ID</code> in the GitHub Pages build environment. The spreadsheet remains private.</p></div><a className="button button-secondary" href={SHEET_URL} target="_blank" rel="noopener noreferrer">Open Google Sheets ↗</a></article>
+  if(section==='Dashboard')return <><div className="admin-ws-metrics"><Metric label="Active processes" value={String(active.length)}/><Metric label="Processes at risk" value={String(active.filter(row=>asText(row,'Prioridade').toLowerCase()==='alta').length)} alert/><Metric label="Upcoming actions" value={String(actionRows.length)}/><Metric label="Interviews" value={String(interviews.length)}/></div><div className="admin-ws-dashboard-grid"><article className="admin-ws-panel"><div className="admin-ws-panel-title"><div><span>ACTIVE APPLICATIONS</span><h2>Current processes</h2></div></div>{active.length?active.map(row=><ApplicationRow key={row.__row} row={row} onClick={()=>setSelected(row)}/>):<p className="admin-note">No rows match active statuses. Historical and identified opportunities are excluded.</p>}</article><article className="admin-ws-panel"><div className="admin-ws-panel-title"><div><span>NEXT ACTIONS</span><h2>Agenda</h2></div></div>{actionRows.slice(0,6).map(row=><ActionRow key={row.__row} row={row}/>)}{!actionRows.length&&<p className="admin-note">No upcoming actions are recorded.</p>}{interviews.slice(0,3).map((row,index)=><div className="admin-ws-action" key={`interview-${index}`}><CalendarDays size={16}/><p>{asText(row,'Empresa')||asText(row,'Empresa / organização')||'Interview'} · {asText(row,'Cargo / vaga')||asText(row,'Vaga')}</p><span>{asText(row,'Data')||asText(row,'Entrevista em')||'Date not set'}</span></div>)}</article></div>{selected&&<ApplicationDetails row={selected} onClose={()=>setSelected(undefined)} onSave={onSave}/>}</>
+  if(section==='Active Applications')return <article className="admin-ws-panel"><h2>Active applications</h2>{active.map(row=><ApplicationRow key={row.__row} row={row} onClick={()=>setSelected(row)}/>)}{!active.length&&<p className="admin-note">No active application records found in the connected source.</p>}{selected&&<ApplicationDetails row={selected} onClose={()=>setSelected(undefined)} onSave={onSave}/>}</article>
+  if(section==='Agenda')return <article className="admin-ws-panel"><h2>Agenda</h2>{actionRows.map(row=><ActionRow key={row.__row} row={row}/>)}{interviews.map((row,index)=><div className="admin-ws-action" key={`interview-${index}`}><CalendarDays size={16}/><p>{asText(row,'Empresa')||asText(row,'Empresa / organização')||'Interview'} · {asText(row,'Cargo / vaga')||asText(row,'Vaga')}</p><span>{asText(row,'Data')||asText(row,'Entrevista em')||'Date not set'}</span></div>)}{!actionRows.length&&!interviews.length&&<p className="admin-note">No agenda entries are recorded.</p>}</article>
+  if(section==='Opportunities')return <DataList title="Opportunities" rows={identified} fields={['Empresa','Cargo / vaga','Área','Prazo de inscrição','Link da vaga']} empty="No identified opportunities found."/>
+  if(section==='Process Timeline')return <><article className="admin-ws-panel"><h2>Select a current process</h2>{active.map(row=><ApplicationRow key={row.__row} row={row} onClick={()=>setSelected(row)}/>)}</article>{selected&&<ApplicationDetails row={selected} onClose={()=>setSelected(undefined)} onSave={onSave}/>}</>
+  if(section==='History')return <DataList title="History" rows={data['Histórico']??[]} fields={Object.keys(data['Histórico']?.[0]??{}).filter(key=>key!=='__row')} empty="No historical entries found."/>
+  if(section==='Networking')return <DataList title="Networking" rows={data.Networking??[]} fields={Object.keys(data.Networking?.[0]??{}).filter(key=>key!=='__row')} empty="No networking entries found."/>
+  if(section==='CV Manager')return <DataList title="CV Manager" rows={data['CV Versions']??[]} fields={Object.keys(data['CV Versions']?.[0]??{}).filter(key=>key!=='__row')} empty="No CV versions found."/>
+  if(section==='Skill Gaps')return <DataList title="Skill Gaps" rows={data['Skill Gaps']??[]} fields={Object.keys(data['Skill Gaps']?.[0]??{}).filter(key=>key!=='__row')} empty="No skill gap records found."/>
+  const counts=new Map<string,number>();jobs.forEach(row=>{const status=asText(row,'Status')||'Unspecified';counts.set(status,(counts.get(status)||0)+1)})
+  return <article className="admin-ws-panel"><h2>Analytics</h2><p>Counts calculated from the connected Google Sheet.</p>{Array.from(counts.entries()).map(([status,count])=><div className="admin-ws-action" key={status}><ChartNoAxesCombined size={16}/><p>{status}</p><span>{count}</span></div>)}</article>
+}
+function Metric({label,value,alert=false}:{label:string;value:string;alert?:boolean}) { return <article className="admin-ws-metric"><span>{label}</span><strong className={alert?'risk':''}>{value}</strong></article> }
+function ApplicationRow({row,onClick}:{row:SheetRow;onClick:()=>void}) { const company=asText(row,'Empresa')||'Company not specified';const role=asText(row,'Cargo / vaga')||'Role not specified';const risky=asText(row,'Prioridade').toLowerCase()==='alta';return <button className="admin-ws-application-row" type="button" onClick={onClick}><span><strong>{company} — {role}</strong><small>{asText(row,'Status')} · {asText(row,'Etapa / último evento')}</small></span><span className={`admin-ws-status ${risky?'risk':''}`}>{risky?'At risk':asText(row,'Prioridade')||'Active'}</span><ArrowRight size={16}/></button> }
+function ActionRow({row}:{row:SheetRow}) { return <div className="admin-ws-action"><CalendarDays size={16}/><p>{asText(row,'Empresa')} — {asText(row,'Próxima ação / observações')||'Follow up'} </p><span>{asText(row,'Próximo follow-up')||'Date not set'}</span></div> }
+function DataList({title,rows,fields,empty}:{title:string;rows:SheetRow[];fields:string[];empty:string}) { return <article className="admin-ws-panel"><h2>{title}</h2>{rows.length?rows.map(row=><div className="admin-ws-data-row" key={row.__row}>{fields.filter(field=>asText(row,field)).slice(0,5).map(field=><span key={field}><small>{field}</small><strong>{asText(row,field)}</strong></span>)}</div>):<p className="admin-note">{empty}</p>}</article> }
+function ApplicationDetails({row,onClose,onSave}:{row:SheetRow;onClose:()=>void;onSave:(row:SheetRow,updates:ApplicationUpdate)=>Promise<void>}) { const [status,setStatus]=useState(asText(row,'Status'));const [stage,setStage]=useState(asText(row,'Etapa / último evento'));const [followUp,setFollowUp]=useState(asText(row,'Próximo follow-up'));const [nextAction,setNextAction]=useState(asText(row,'Próxima ação / observações'));const [notes,setNotes]=useState(asText(row,'Feedback'));const [busy,setBusy]=useState(false);const [error,setError]=useState('');return <section className="admin-ws-app-details"><div className="admin-ws-panel-title"><h2>{asText(row,'Empresa')} — {asText(row,'Cargo / vaga')}</h2><button type="button" className="admin-ws-close" onClick={onClose}>Close</button></div><dl><dt>Summary</dt><dd>{asText(row,'Tipo')} · {asText(row,'Área')} · {asText(row,'Modalidade')}</dd><dt>Prerequisites</dt><dd>{asText(row,'Pré-requisitos / diferenciais')||'Not recorded'}</dd><dt>Submitted CV</dt><dd>{asText(row,'CV submetido (arquivo/ID)')||'Not confirmed in source'}</dd><dt>Original link</dt><dd>{asText(row,'Link da vaga')?<a href={asText(row,'Link da vaga')} target="_blank" rel="noopener noreferrer">Open original opportunity ↗</a>:'Not recorded'}</dd></dl><div className="admin-ws-edit-grid"><label>Personal status<input value={status} onChange={event=>setStatus(event.target.value)}/></label><label>Current stage<input value={stage} onChange={event=>setStage(event.target.value)}/></label><label>Next action<input value={nextAction} onChange={event=>setNextAction(event.target.value)}/></label><label>Next action date<input value={followUp} onChange={event=>setFollowUp(event.target.value)} placeholder="DD/MM/YYYY"/></label><label className="admin-ws-notes-field">Notes<textarea rows={2} value={notes} onChange={event=>setNotes(event.target.value)}/></label></div>{error&&<p role="alert" className="admin-ws-error">{error}</p>}<button className="button" type="button" disabled={busy} onClick={()=>{setBusy(true);setError('');void onSave(row,{status,stage,followUp,nextAction,notes}).then(onClose).catch(value=>setError(value instanceof Error?value.message:'Could not save')).finally(()=>setBusy(false))}}>{busy?'Saving…':'Save changes to Google Sheets'}</button></section> }
+function readReferences():Reference[] { try {const value=JSON.parse(localStorage.getItem('lcr-admin-references-v1')||'[]');if(!Array.isArray(value))return [refSeed];const savedSeed=value.find((item:Reference)=>item.id==='01');return [savedSeed||refSeed,...value.filter((item:Reference)=>item.id!=='01')]}catch{return [refSeed]} }
