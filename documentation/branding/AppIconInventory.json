@@ -1,0 +1,43 @@
+{
+  "asset_id": "app-icon",
+  "app": "LCR Portfolio",
+  "purpose": "Browser favicon and mobile home-screen shortcut",
+  "source": "code/public/projects/logo_LCR_PortifolioApps.png",
+  "origin": "Existing repository identity; preserved and resized",
+  "approval": "Implementation and publication requested by owner; visual acceptance pending",
+  "access": "public",
+  "consumers": [
+    "code/index.html",
+    "code/public/App.webmanifest"
+  ],
+  "derivatives": [
+    {
+      "path": "code/public/assets/branding/app-icon/Icon32V1.png",
+      "sha256": "0c3bb2de7806d69f18889ba3eeba827a3083d48de469ba0469921fed4f45476f"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon48V1.png",
+      "sha256": "0bd5b40733ed1e5d6344b5615f24498133431074c9e967374127644050dc681f"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon180V1.png",
+      "sha256": "10cddbf67309786f410b30e83f5bde6ab10621a7ea006d23293f7c51500bcc90"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon192V1.png",
+      "sha256": "bf44776788ec221ad325b35bd82c82ce297e28beba4ba3852ccdd9f7f72041c6"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon512V1.png",
+      "sha256": "0cc841a7ebe58b577512aa25018795892be50fb7797e57e2bb11894fd3d2c9a9"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/IconMaskable512V1.png",
+      "sha256": "007d60bb78a982fba2ff01576dda0beaefc70a0bd4dd24e92b5b5454516124bf"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/FaviconV1.ico",
+      "sha256": "019bd9fb6bedfe04f532856dd3e6f8feff6222494fe40c361a7018df970d8973"
+    }
+  ]
+}
