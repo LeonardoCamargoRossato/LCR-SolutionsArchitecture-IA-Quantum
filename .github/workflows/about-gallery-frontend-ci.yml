@@ -1,14 +1,6 @@
 name: LCR Gallery PNG/WebP - validation
 
 on:
-  push:
-    branches:
-      - feat/about-gallery-png-webp-20261117
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - '.github/workflows/about-gallery-frontend-ci.yml'
   workflow_dispatch:
 
 permissions:

@@ -1,19 +1,6 @@
 name: LCR Loading Portal V1 — Lab, Approved Assets and Browser QA
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - 'code/src/components/loading-portal/**'
-      - 'code/src/features/test-component-lab/loading-portal/**'
-      - 'code/src/pages/TestComponentLab.tsx'
-      - 'code/public/assets/home/loading-portal/**'
-      - 'code/docs/test-component-lab/loading-portal-v1/**'
-      - 'code/scripts/import_loading_portal_assets.py'
-      - 'code/tests/loading-portal-lab-smoke.mjs'
-      - '.github/workflows/loading-portal-lab-ci.yml'
   workflow_dispatch:
 
 permissions:

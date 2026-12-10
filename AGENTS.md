@@ -20,9 +20,17 @@ Read **only the relevant skill** when a task specifically involves interface des
 4. UI UX Pro Max scripts and data are local; invoke them from the repository root as documented in `code/docs/design-skills/INTEGRATION_GUIDE.md`. Do not overwrite saved design-system files without explicit authorization.
 5. Verify visual changes with existing tests, build, responsive and accessibility checks. Do not claim successful checks without evidence.
 6. Preserve upstream licenses, pinned revisions, and original project files. Do not silently upgrade vendored skills; inventory and review each revision.
-7. This setup-only PR must not modify the Hero, current site design, React/CSS, or application content.
+7. Make only the changes authorized for the current task; do not redesign or introduce unrelated functionality.
 
 ## Test isolation (P0)
 
 - All ordinary browser tests must run with `cd code && npm run test:isolated -- node tests/<script>.mjs` on Linux. No production Supabase variables, external API calls or published-site browser suites in ordinary CI. See [test isolation](code/docs/testing/TEST_ISOLATION.md).
 - The Linux network namespace has only loopback; the fixture server supplies deterministic local REST/Auth/Storage contracts. Do not bypass the guard when fixtures or tests fail. Production build/deploy is separate; real integration remains pending until an authorized environment and budget exist.
+
+## Risk-based delivery (LCR_CICD_STANDARD v1.3)
+
+- Fast Fix: direct Builder, concise scope, mandatory gate and smoke. No separate Planner/Auditor for low-risk changes.
+- Standard: short plan, affected component tests and mandatory gate; include mobile when relevant.
+- Critical: shared or unknown impact, dependencies, Auth/data/security, global routing or CI policy; full suite and independent review when warranted.
+- The Git diff selects scope via code/scripts/ci/risk_policy.py. Unknown paths, deletions and policy edits escalate. Never bypass isolation, integrity, dependency audit or deploy gate.
+- Run focused tests first. Historical suites remain available on demand and scheduled. Verify exact merged SHA and publication smoke. Report only evidence obtained.

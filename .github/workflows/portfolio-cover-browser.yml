@@ -1,14 +1,6 @@
 name: Portfolio cover browser smoke - desktop mobile admin
 
 on:
-  push:
-    branches:
-      - feat/portfolio-cover-webp-20261117
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - '.github/workflows/portfolio-cover-browser.yml'
   workflow_dispatch:
 
 permissions:

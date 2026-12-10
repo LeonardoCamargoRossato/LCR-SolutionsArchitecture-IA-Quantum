@@ -1,15 +1,7 @@
 name: LCR Loading Portal — V1 versus V2 performance evidence
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - 'code/src/features/home-loading/**'
-      - 'code/src/components/loading-portal/v2/**'
-      - 'code/tests/loading-portal-v2-benchmark.mjs'
-      - '.github/workflows/loading-portal-v2-benchmark.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 defaults:

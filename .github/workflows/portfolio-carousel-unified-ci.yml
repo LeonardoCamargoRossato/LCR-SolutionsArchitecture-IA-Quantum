@@ -1,21 +1,6 @@
 name: LCR Standard Structures - shared project carousel and aligned hero
 
 on:
-  push:
-    branches:
-      - fix/lcr-carousel-thumbnail-autocenter-20261117
-  pull_request:
-    branches:
-      - main
-    paths:
-      - code/src/components/case/CaseHero.tsx
-      - code/src/estruturas-padroes/**
-      - code/src/main.tsx
-      - code/docs/adr/**
-      - code/src/styles/global.css
-      - code/tests/cities-carousel-alignment-smoke.mjs
-      - code/tests/portfolio-carousel-unified-smoke.mjs
-      - .github/workflows/portfolio-carousel-unified-ci.yml
   workflow_dispatch:
 
 permissions:

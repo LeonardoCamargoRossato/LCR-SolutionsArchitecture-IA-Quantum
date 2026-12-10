@@ -1,53 +1,6 @@
 name: LCR Hero V13 — Lab Particle Wave and V12 Bilingual Regression
 
 on:
-  push:
-    branches: [feat/hero-v13-lab-particle-wave-20261123]
-  pull_request:
-    branches: [main]
-    paths:
-      - 'code/tests/isolation/**'
-      - 'code/vite.config.ts'
-      - code/src/components/hero/**
-      - code/src/components/test-component-lab/particle-wave/**
-      - code/src/config/heroParticleWave.ts
-      - code/src/config/portfolioPositioning.ts
-      - code/src/data/defaultContent.ts
-      - code/src/data/defaultProjects.ts
-      - code/src/i18n/**
-      - code/src/pages/**
-      - code/src/components/ProjectCard.tsx
-      - code/src/components/case/CaseHero.tsx
-      - code/src/components/SeoSync.tsx
-      - code/src/components/WorkflowManual.tsx
-      - code/src/App.tsx
-      - code/tests/hero-v11-responsive-i18n-smoke.mjs
-      - code/tests/hero-v12-composition-smoke.mjs
-      - code/tests/hero-v13-particle-wave-smoke.mjs
-      - code/src/components/Header.tsx
-      - code/src/components/header/**
-      - code/src/i18n/**
-      - code/src/providers/ThemeProvider.tsx
-      - code/src/styles/global.css
-      - code/index.html
-      - code/tests/hero-v10-header-smoke.mjs
-      - code/src/pages/Home.tsx
-      - code/src/config/portfolioPositioning.ts
-      - code/src/main.tsx
-      - code/tests/hero-v5-smoke.mjs
-      - code/tests/hero-mobile-v9-layout-smoke.mjs
-      - code/public/assets/home/hero/**
-      - code/tests/ai-positioning-smoke.mjs
-      - .github/workflows/hero-v2-ci.yml
-      - code/docs/hero-v5/**
-      - code/docs/hero-v6/**
-      - code/docs/hero-v7/**
-      - code/docs/hero-v8/**
-      - code/docs/hero-v9/**
-      - code/docs/hero-v10/**
-      - code/docs/hero-v11/**
-      - code/docs/hero-v12/**
-      - code/docs/hero-v13/**
   workflow_dispatch:
 
 permissions:

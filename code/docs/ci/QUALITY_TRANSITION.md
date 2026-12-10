@@ -39,3 +39,13 @@ Stable main: `67e8877b02fc23352306f75c04a40f4085b1f716`; healthy deploy [4562540
 - No runtime reference migration, Supabase changes, or production publish in this step. Full local clone was unavailable (DNS); tag creation unavailable in the connected GitHub tools, and no compiled Pages artifact was listed in the healthy run. No claim of full regression success before candidate CI and independent audit.
 
 Stage 04 remains blocked until separate approval, merge, and healthy published deployment.
+
+## Risk-based cutover — 2026-11-30
+
+Pinned stable release: `70b8ca742c478c41323fdfd31890dae37ccc7ab7`, [healthy deploy 46510334029](https://github.com/LeonardoCamargoRossato/LCR-SolutionsArchitecture-IA-Quantum/actions/runs/46510334029) (10m20s from run start to update). The 32 workflows remain. The 25 specialized CI workflows will be manual-only; the central gate selects affected shards. The five published/manual checks and deploy remain unchanged. Critical/manual/weekly runs preserve all historical comparison commands. Deploy gates the exact main SHA and separately builds with production configuration; no fixture artifact or stale PR evidence is promoted.
+
+Every scope retains source/asset and workflow policy, isolated preflight, build, Auth/Contact contract, quick offline route smoke, metadata and dependency audit. Standard selects mapped groups and the existing multi-touch contract when applicable. Unknown/shared paths, CI/test changes and deletions require complete historical gate. The previous structural verifier validates the pinned release; the new verifier permits explicit trigger/core transformations only. Parity recomputes scope and checks SHA-bound evidence. Separate shard builds remain where contexts are not proven equivalent.
+
+Status: candidate implementation, not yet approved or merged. Benchmark savings and rollout require CI and independent review of the critical gate change. Rollback: revert all cutover commits together.
+
+Scheduled/manual runs have distinct concurrency groups from push deploys; only obsolete PR runs may be cancelled. Full release validation remains mandatory for this cutover itself.
